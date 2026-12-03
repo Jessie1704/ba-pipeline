@@ -2,7 +2,7 @@
 name: ba-next
 description: "Tell the business analyst the single best next action for a requirements feature, based on _status.md, open questions, gates and artifact state. Use when the BA asks \"what next?\", \"what should I do now?\", \"status\", or seems unsure how to proceed. Tiếng Việt: việc tiếp theo nên làm là gì? trạng thái hiện tại."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   package: ba-pipeline
 ---
 

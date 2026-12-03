@@ -4,6 +4,16 @@ All notable changes to BA Pipeline and to its predecessors, BA Guardian Angel (1
 follow semantic versioning: a **major** bump changes artifact formats or the audit log in a way existing features
 must migrate; **minor** adds stages, checks or profiles; **patch** fixes wording and bugs.
 
+## 1.2.1 — 2026-12-03 — Kiro updates work
+
+### Fixed
+- **Kiro: *Check for updates* failed** with *"No name was provided for author"*. Kiro updates a power by pulling its
+  own clone (`~/.kiro/powers/repos/<name>/`), and that pull needs a git author the clone doesn't have; every update
+  re-clones without one. When BA Pipeline runs from `~/.kiro/powers/installed/<name>/package`, `ba where`,
+  `ba context` and `ba adhoc` now give that clone a neutral author (*Kiro power updater*) in its own `.git/config` —
+  written directly, no git needed; nothing else is touched. READMEs and both user guides explain it, with the manual
+  command for an update right after a fresh install. 5 new tests (239 in total).
+
 ## 1.2.0 — 2026-12-03 — Word copies of documents
 
 ### Added

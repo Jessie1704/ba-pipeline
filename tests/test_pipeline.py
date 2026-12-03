@@ -57,7 +57,7 @@ class FromGuardianAngel(InstallCase):
     def test_downgrade_within_ba_pipeline_is_still_refused(self):
         self.assertEqual(self.inst("init")[0], 0)
         config = json.loads((self.tmp / ".ba/config.json").read_text(encoding="utf-8"))
-        config["ba_version"] = "1.2.1"
+        config["ba_version"] = "9.9.9"
         (self.tmp / ".ba/config.json").write_text(json.dumps(config), encoding="utf-8")
         code, out = self.inst("update")
         self.assertEqual(code, 1)

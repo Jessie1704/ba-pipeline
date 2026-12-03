@@ -2,7 +2,7 @@
 name: ba-spec
 description: "Produce the detailed functional and non-functional specification for a requirements feature in 07-spec.md — business rules catalogue, data dictionary with validations, screen behaviour rules (linked to 06-ux.md), error and message catalogue, integrations and interface contracts, notifications, reporting, NFRs, migration and compliance. Use after stories are drafted, or when the BA needs rules, fields, validations or NFRs written precisely enough for an AI agent or developer to implement. Tiếng Việt: đặc tả quy tắc nghiệp vụ, dữ liệu, thông báo, tích hợp, NFR. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   package: ba-pipeline
 ---
 

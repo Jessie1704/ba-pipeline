@@ -1,3 +1,29 @@
+# BA Pipeline 1.2.1 — release notes
+
+**Date:** 2026-12-03 · **Tag:** `v1.2.1` · Tiếng Việt bên dưới.
+
+- **Kiro *Check for updates* works.** Kiro's update pulls its own copy of the repository and failed because that copy
+  has no git author. The power now gives that copy a neutral author whenever it is used, so the next *Check for
+  updates* goes through. Only Kiro's copy of this power is changed — never your git settings.
+- **Updating to 1.2.1 itself:** if *Check for updates* does nothing, run once (PowerShell), then check again:
+  `git -C "$env:USERPROFILE\.kiro\powers\repos\kiro-power" config user.name "Kiro power updater"` and the same with
+  `user.email "kiro-power-updater@localhost"` (macOS/Linux: `git -C ~/.kiro/powers/repos/kiro-power config …`). From
+  then on it is automatic.
+- 239 tests (5 new).
+
+---
+
+# BA Pipeline 1.2.1 — ghi chú phát hành (tiếng Việt)
+
+- **Nút *Check for updates* trong Kiro đã chạy được.** Khi cập nhật, Kiro chạy pull trên bản sao repo của nó và bị lỗi
+  vì bản sao đó không có tên tác giả git. Giờ mỗi khi được dùng, power tự đặt một tên trung tính cho bản sao đó, nên
+  lần *Check for updates* sau sẽ chạy. Chỉ bản sao của power này bị thay đổi — không đụng cấu hình git của bạn.
+- **Để lên chính bản 1.2.1:** nếu bấm *Check for updates* không có tác dụng, chạy một lần lệnh trên (PowerShell) rồi
+  bấm lại. Từ đó về sau sẽ tự động.
+- 239 test (5 test mới).
+
+---
+
 # BA Pipeline 1.2.0 — release notes
 
 **Date:** 2026-12-03 · **Tag:** `v1.2.0` · **Upgrades from:** 1.x, BA Guardian Angel 1.x and BA Copilot 0.x · Tiếng

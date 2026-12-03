@@ -6,7 +6,7 @@ keywords: ["business analysis", "BA", "requirements", "user story", "acceptance 
 author: "Jessie1704"
 ---
 
-# BA Pipeline 1.2.0
+# BA Pipeline 1.2.1
 
 AI-assisted business analysis from the first request to the release: build-ready requirements with human gates, an independent review, a live traceability matrix and a tamper-evident audit trail. Tiếng Việt: quy trình BA có AI hỗ trợ từ yêu cầu đầu tiên đến phát hành.
 

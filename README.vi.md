@@ -72,11 +72,12 @@ kèm `POWER.md` cho định dạng power cũ của Kiro). Quy trình chạy từ
 4. Tuỳ chọn: *"cài cố định BA Pipeline vào dự án"* (skill **ba-setup**) để chép quy trình vào `.ba/`, giữ một phiên
    bản cố định cho dự án và thêm file cho các công cụ AI khác.
 
-**Cập nhật:** Powers → BA Pipeline → *Check for updates* → *Install updates*. Nếu bấm mà không có gì xảy ra, log của
-Kiro (*Output* → *Kiro - Powers*) có thể báo *"No name was provided for author"*: bản sao repo mà Kiro giữ không có
-tên tác giả git, trong khi bước cập nhật của Kiro cần nó. Đặt tên rồi bấm kiểm tra lại (lệnh chỉ sửa bản sao của
-Kiro, không đổi cấu hình git của bạn). Mỗi lần cập nhật Kiro clone lại repo từ đầu, nên cần chạy lại lệnh **trước mỗi
-lần cập nhật**:
+**Cập nhật:** Powers → BA Pipeline → *Check for updates* → *Install updates*. Khi cập nhật, Kiro chạy pull trên bản sao
+repo của nó (`~/.kiro/powers/repos/…`), và bước này cần tên tác giả git mà bản sao của Kiro không có; mỗi lần cập nhật
+Kiro lại clone mới, cũng không có tên. Từ bản 1.2.1, mỗi khi bạn dùng power (`ba where`, `ba context`, `ba adhoc`),
+power tự đặt một tên trung tính cho đúng bản sao đó — không đụng cấu hình git của bạn. Nếu *Check for updates* không
+chạy ngay sau khi vừa cài (log *Output* → *Kiro - Powers* báo *"No name was provided for author"*), hãy dùng power
+trong một phiên chat trước, hoặc chạy lệnh:
 
 ```powershell
 git -C "$env:USERPROFILE\.kiro\powers\repos\kiro-power" config user.name "Kiro power updater"; git -C "$env:USERPROFILE\.kiro\powers\repos\kiro-power" config user.email "kiro-power-updater@localhost"

@@ -2,7 +2,7 @@
 name: ba-docs
 description: "Produce formal documents from a feature's artifacts for readers outside the delivery team — a Business Requirements Document (BRD) for sponsors and the business, a User Requirements Document (URD) from the end users' point of view, and a user guide for end users (per role, task by task, only behaviour that passed UAT) — in requirements/<slug>/docs/, each with evidence labels, full source traceability and its own approval. Use when the organisation requires a BRD or URD, when the BA asks for a user guide, user manual or training material, or before go-live. Tiếng Việt: tạo tài liệu chính thức — BRD, URD, tài liệu hướng dẫn sử dụng cho người dùng cuối — có truy vết nguồn và phê duyệt riêng. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   package: ba-pipeline
 ---
 

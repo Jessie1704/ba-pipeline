@@ -2,7 +2,7 @@
 name: ba-pipeline
 description: "Business analysis and requirements work with BA Pipeline: new features or requests, meeting notes, stakeholder questions and answers, scope, process models, user stories with acceptance criteria, UX, specifications, reviews, handoff packs, BRD/URD/user guides, refinement, UAT, release, change requests, learning an existing system, audit questions - in the full workflow or ad-hoc (one skill, no feature). Use for any requirements task when no more specific ba-* skill was named, and read it once per session before any ba-* skill. Tiếng Việt: mọi việc phân tích nghiệp vụ và requirements — feature mới, ghi chú họp, câu hỏi cho stakeholder, phạm vi, user story, đặc tả, review, bàn giao, BRD/URD, UAT, phát hành, thay đổi."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # BA Pipeline — start here

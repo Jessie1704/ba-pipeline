@@ -2,7 +2,7 @@
 name: ba-ux
 description: "UI/UX design step for a requirements feature, run only when the feature has a user interface. Checks applicability, then produces user journeys, screen inventory, navigation map, low-fidelity wireframes, screen states, content/microcopy, responsive and accessibility notes in 06-ux.md, plus an optional clickable HTML prototype. Use after stories are drafted, or when the BA asks for screens, wireframes, mock-ups, user journeys or a prototype. Tiếng Việt: màn hình, wireframe, hành trình người dùng, prototype, mọi trạng thái màn hình. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   package: ba-pipeline
 ---
 

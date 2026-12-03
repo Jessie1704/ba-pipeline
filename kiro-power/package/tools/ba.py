@@ -1098,6 +1098,7 @@ def adhoc_settings(root):
 
 def cmd_adhoc(root, args):
     """Ad-hoc use: is it allowed here, which skills run ad-hoc, and the file a draft goes to."""
+    heal_kiro_clone()  # quietly, as in context: ad-hoc sessions may never run 'ba where'
     s = adhoc_settings(root)
     req = load_config(root)["requirements_dir"].strip("/\\")
     if s["dir"] == req or s["dir"].startswith(req + "/") or s["dir"].startswith(req + "\\"):
@@ -1976,6 +1977,7 @@ def section_text(lines, title):
 
 
 def cmd_context(root, args):
+    heal_kiro_clone()  # quietly: Kiro re-clones the power on every update (see heal_kiro_clone)
     stage = args.stage if args.stage.startswith("ba-") else "ba-" + args.stage
     if stage not in STAGE_SECTIONS and stage not in ("ba-start", "ba-next", "ba-change", "ba-audit", "ba-profile",
                                                      "ba-docs", "ba-discover"):
@@ -3392,12 +3394,48 @@ def ba_command(path):
     return f'python "{Path(path).as_posix()}"'
 
 
+# Kiro updates a power by pulling its clone in ~/.kiro/powers/repos/<name>/, and that pull fails ("No name was provided
+# for author") unless the clone's own .git/config names an author; every update re-clones without one. When this
+# package runs from ~/.kiro/powers/installed/<name>/package, give that clone a neutral author - only that clone.
+KIRO_AUTHOR = ("Kiro power updater", "kiro-power-updater@localhost")
+
+
+def heal_kiro_clone(package_dir=None):
+    """Add a git author to Kiro's clone of this power if it has none. Returns the config path changed, else None.
+    Writes the file directly (no git needed); never raises."""
+    package_dir = Path(package_dir or PACKAGE_DIR)
+    try:
+        installed = package_dir.parent
+        if package_dir.name != "package" or installed.parent.name != "installed" or installed.parent.parent.name != "powers":
+            return None
+        config = installed.parent.parent / "repos" / installed.name / ".git" / "config"
+        if not config.is_file():
+            return None
+        text = config.read_text(encoding="utf-8")
+        section = re.search(r"(?ms)^\[user\][ \t]*\n(.*?)(?=^\[|\Z)", text)
+        if section and re.search(r"(?m)^\s*name\s*=\s*\S", section.group(1)):
+            return None
+        if section:
+            lines = f"\tname = {KIRO_AUTHOR[0]}\n" + ("" if re.search(r"(?m)^\s*email\s*=", section.group(1))
+                                                     else f"\temail = {KIRO_AUTHOR[1]}\n")
+            text = text[:section.start(1)] + lines + text[section.start(1):]
+        else:
+            text = text.rstrip("\n") + f"\n[user]\n\tname = {KIRO_AUTHOR[0]}\n\temail = {KIRO_AUTHOR[1]}\n"
+        with open(config, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+        return config
+    except (OSError, UnicodeDecodeError):
+        return None
+
+
 def cmd_where(root, args):
     """Where the workflow lives for this project: a copy installed in .ba/ (pinned) or this package (e.g. the Kiro
     Power's bundled copy). --save records this package in .ba/config.json so later sessions find it."""
     installed = root / ".ba" / "tools" / "ba.py"
     here = TOOLS_DIR / "ba.py"
     config = load_config(root)
+    if heal_kiro_clone():
+        print("kiro: gave Kiro's copy of this power a git author, so Powers -> Check for updates works")
     if installed.is_file() and installed.resolve() != here.resolve():
         version = (root / ".ba" / "VERSION").read_text(encoding="utf-8").strip() if (root / ".ba" / "VERSION").is_file() else "?"
         print(f"project: {root}\nworkflow: installed in .ba/ (version {version}) - use it, not this copy\n"

@@ -301,6 +301,7 @@ trong phạm vi · `US` story · `AC` tiêu chí chấp nhận (`AC-021.3` = sto
 | `rtm` báo "out of date" | Chạy `python .ba/tools/ba.py rtm <feature>` |
 | `audit verify` báo FAILED | Log đã bị sửa hoặc mất dòng. Khôi phục từ git và tìm nguyên nhân — đừng "sửa" log |
 | Kiro tạo ra "spec" | Dùng phiên chat thường, không dùng chế độ Spec của Kiro |
+| Kiro Power: bấm *Check for updates* không có tác dụng; log *Kiro - Powers* báo "No name was provided for author" | Bản sao repo của Kiro thiếu tên tác giả git. Từ bản 1.2.1 power tự đặt mỗi khi được dùng; ngay sau khi vừa cài thì dùng power trong một phiên chat rồi bấm lại, hoặc chạy `git -C ~/.kiro/powers/repos/kiro-power config user.name "Kiro power updater"` và `… config user.email "kiro-power-updater@localhost"` (trên Windows `~` là `%USERPROFILE%`) |
 | Kiro Power: không tìm thấy package | Chạy một lần trong dự án: `python "<thư mục power>/package/tools/ba.py" where --save`; thư mục power là nơi Kiro lưu power (`~/.kiro/powers/installed/…`) hoặc nơi anh/chị clone repo |
 | "Mode cell says … but the last change approved …" | Chế độ chỉ đổi khi PO hoặc business owner quyết định: ghi `settings.changed` "Mode: …" kèm `D-` của họ (hoặc `ba approve --mode`) |
 
