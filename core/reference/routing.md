@@ -28,6 +28,7 @@ guess. A named stage always wins.
 | "I'm new on this project", "learn the existing system", "how does the current system work?" | "tôi mới vào dự án", "tìm hiểu hệ thống cũ", "hệ thống hiện tại chạy thế nào?" | `ba-discover` |
 | "what next?", "status of the feature", "where are we?" | "làm gì tiếp?", "tình hình feature thế nào?", "đang ở bước nào?" | `ba-next` |
 | "status for the PO", "dashboard", "export to Excel", "KPIs", "traceability matrix" | "báo cáo trạng thái cho PO", "dashboard", "xuất Excel", "KPI", "ma trận truy vết / RTM" | `ba status`, `ba status --html`, `ba export`, `ba kpi`, `ba rtm` (commands, no stage) |
+| "the BRD in Word", "send the URD as a .docx", "export the user guide to Word" | "xuất BRD ra Word", "gửi URD dạng file Word", "xuất hướng dẫn sử dụng ra Word" | `ba export <slug> --doc <brd\|urd\|user-guide>` (`--docs` for all; `--file <path>` for an ad-hoc draft) — the command, no stage; if the document doesn't exist yet, `ba-docs` first |
 | "the PO approved", "approve the gate" | "PO duyệt rồi", "duyệt cổng" | record the PO's decision (`D-`) and evidence (`SRC-`); in controlled mode the PO runs `ba approve` |
 | "who approved…?", "audit report" | "ai đã duyệt…?", "báo cáo audit" | `ba-audit` |
 | "we also do X kind of projects", "skip UX for this feature" | "dự án loại X thì sao?", "bỏ UX cho feature này" | `ba-profile` |

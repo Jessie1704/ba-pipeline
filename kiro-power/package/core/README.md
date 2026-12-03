@@ -147,6 +147,14 @@ its own approver: the BRD the business owner, the URD a user representative and 
 support. A user guide describes **only behaviour that passed UAT**. Your house BRD format goes in
 `.ba/local/templates/docs/brd.md` and wins over the default.
 
+**Need it in Word?** Say *"export the BRD to Word"* (or *"xuất BRD ra Word"*). The AI runs `ba export <feature> --doc
+brd` and gives you `exports/<feature>-brd-v<version>.docx`. Its cover shows the version and the approval as the log
+shows it — *Approved by … on … (D-NN)*, *In review*, *Draft*, or *Changed after approval* if the markdown was edited
+since. To use your company's Word look, save a document in your house template as
+`.ba/local/templates/docs/reference.docx`: headings, body text and tables take its styles (headers, footers and
+logos are not copied). If pandoc is installed it is used automatically; otherwise the built-in converter needs
+nothing extra. Always edit the markdown, never the Word copy — the approval applies to the markdown.
+
 ### New on a running project (`ba-discover`)
 
 Joining a project whose system already exists? Run `ba-discover <system>` (*"I'm new here, help me learn the
@@ -188,8 +196,8 @@ review and in a *Skipped stages & known gaps* box in every handoff pack.
 - **Blocking questions** stop a gate. You can proceed on a stated assumption; the decision records *Revisit at*.
 - **Rounds that don't converge** get a *scope freeze* offer from round 3.
 - **For people who don't read markdown:** `ba export <feature>` writes an Excel workbook (questions, assumptions,
-  decisions, gates, acceptance criteria, rules, RTM); `ba status <feature> --html exports/<feature>.html` writes a
-  one-page dashboard in the feature's language.
+  decisions, gates, acceptance criteria, rules, RTM); `ba export <feature> --doc brd` a Word copy of a document;
+  `ba status <feature> --html exports/<feature>.html` a one-page dashboard in the feature's language.
 
 ## 8. The approach adapts the workflow
 
@@ -266,7 +274,7 @@ requirements/<feature>/
   rtm.md              live traceability matrix (ba rtm)
   handoff/            the packs for each reader
   _audit/             the audit trail — never edit
-exports/              Excel and dashboard copies (ba export, ba status --html)
+exports/              Excel, Word and dashboard copies (ba export, ba status --html)
 .ba/core/             the workflow (replaced on update — don't edit)
 .ba/local/            your own templates, profiles, checklists, glossary (override core)
 ```

@@ -2,7 +2,7 @@
 name: ba-pipeline
 description: "Business analysis and requirements work with BA Pipeline: new features or requests, meeting notes, stakeholder questions and answers, scope, process models, user stories with acceptance criteria, UX, specifications, reviews, handoff packs, BRD/URD/user guides, refinement, UAT, release, change requests, learning an existing system, audit questions - in the full workflow or ad-hoc (one skill, no feature). Use for any requirements task when no more specific ba-* skill was named, and read it once per session before any ba-* skill. Tiếng Việt: mọi việc phân tích nghiệp vụ và requirements — feature mới, ghi chú họp, câu hỏi cho stakeholder, phạm vi, user story, đặc tả, review, bàn giao, BRD/URD, UAT, phát hành, thay đổi."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # BA Pipeline — start here
@@ -355,7 +355,8 @@ Critical or Major),
 Other tools: `ba rtm <slug>` (build or refresh the live RTM — run it after stories or the QA pack change and before
 stages 9–12), `ba kpi <slug>` (release KPIs from the RTM and the log), `ba status <slug> [--html exports/<slug>.html]`
 (plain-language status and a one-page dashboard, in the feature's language), `ba export <slug>` (registers,
-decisions, gates, AC, spec tables and RTM as an Excel workbook for stakeholders).
+decisions, gates, AC, spec tables and RTM as an Excel workbook for stakeholders; `--doc <name>`, `--docs` or `--file
+<path>` for Word copies of documents, their cover showing the approval as logged — the markdown stays the source).
 Edit workflow files with your tool's file editor, not shell scripts.
 
 ## 11. Lean context

@@ -2,7 +2,7 @@
 name: ba-handoff
 description: "Generate role-specific deliverables from a reviewed requirements feature — PO approval one-pager, AI coding agent build brief, QA test pack, designer brief (UI features), plain-language team summary, traceability and the live RTM — in requirements/<slug>/handoff/, plus Excel and dashboard copies for stakeholders. Optionally push stories to Jira/Azure DevOps if a connector is available. Use when review has passed, or when the BA asks to \"hand off\", \"package\", \"send to dev/PO/QA\". Tiếng Việt: bàn giao — gói tài liệu cho PO, dev/AI agent, QA, designer, team; RTM; xuất Excel. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   package: ba-pipeline
 ---
 

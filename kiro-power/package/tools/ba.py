@@ -1601,15 +1601,7 @@ def docs_problems(root, slug, feature):
             continue
         base = name.split("/", 1)[1]
         if word == "Approved":
-            def approves_this(e):
-                text = f"{e.get('summary') or ''} {e.get('decision') or ''}"
-                names_it = e.get("file") == name or re.search(r"(?<![\w-])" + re.escape(base) + r"(?![\w-])", text)
-                rejected = (re.match(r"(?i)^(rejected|reject|not approved)", e.get("decision") or "")
-                            or re.search(r"(?i)reject|từ chối|không duyệt|chưa duyệt|chưa đạt|không đạt|trả lại|"
-                                         r"not approved", text))
-                return bool(names_it) and not rejected and not is_ai_name(e.get("actor")) \
-                    and is_owner(feature, e.get("actor") or "")
-            mine = [e for e in approvals if approves_this(e)]
+            mine = doc_approvals(feature, approvals, name)
             if not mine:
                 problems.append(f"{name}: marked Approved but no approval of {base} by the PO or business owner is "
                                 f"logged (ba approve {slug} --doc {name} …)")
@@ -3080,7 +3072,210 @@ def export_sheets(feature):
     return sheets
 
 
+# --------------------------------------------------------------------------- export documents to Word (.docx)
+
+COVER_LABELS = {
+    "en": {"document": "Document", "version": "Version", "status": "Review status", "feature": "Feature",
+           "source": "Source file", "exported": "Exported", "engine": "Made with",
+           "note": "Exported from {src}. Edit the source file, not this copy: the approval applies to the source.",
+           "draft": "DRAFT — not approved", "review": "IN REVIEW — not approved yet",
+           "approved": "Approved by {who} on {day}{refs}",
+           "changed": "CHANGED AFTER APPROVAL on {day} — this is not the approved version",
+           "unlogged": "Marked Approved, but no approval is logged — treat it as not approved",
+           "adhoc": "AD-HOC DRAFT — not part of a workflow feature; not reviewed, not approved",
+           "loose": "Not part of a workflow feature"},
+    "vi": {"document": "Tài liệu", "version": "Phiên bản", "status": "Trạng thái duyệt", "feature": "Feature",
+           "source": "File gốc", "exported": "Ngày xuất", "engine": "Công cụ",
+           "note": "Bản xuất từ {src}. Chỉ sửa trên file gốc, không sửa bản này: phê duyệt áp dụng cho file gốc.",
+           "draft": "BẢN NHÁP — chưa được duyệt", "review": "ĐANG REVIEW — chưa được duyệt",
+           "approved": "Đã duyệt bởi {who} ngày {day}{refs}",
+           "changed": "ĐÃ SỬA SAU KHI DUYỆT ngày {day} — đây không phải bản đã duyệt",
+           "unlogged": "Ghi Approved nhưng không có phê duyệt nào được ghi nhận — coi như chưa duyệt",
+           "adhoc": "BẢN NHÁP AD-HOC — không thuộc feature nào; chưa review, chưa duyệt",
+           "loose": "Không thuộc feature nào trong quy trình"},
+}
+
+
+def doc_approvals(feature, approvals, name):
+    """approval.recorded events that approve the document `name` (docs/<file>.md): by the PO or business owner, not a
+    rejection, not an AI."""
+    base = name.split("/", 1)[-1]
+
+    def approves_this(e):
+        text = f"{e.get('summary') or ''} {e.get('decision') or ''}"
+        names_it = e.get("file") == name or re.search(r"(?<![\w-])" + re.escape(base) + r"(?![\w-])", text)
+        rejected = (re.match(r"(?i)^(rejected|reject|not approved)", e.get("decision") or "")
+                    or re.search(r"(?i)reject|từ chối|không duyệt|chưa duyệt|chưa đạt|không đạt|trả lại|"
+                                 r"not approved", text))
+        return bool(names_it) and not rejected and not is_ai_name(e.get("actor")) \
+            and is_owner(feature, e.get("actor") or "")
+    return [e for e in approvals if approves_this(e)]
+
+
+def doc_field(lines, label):
+    row = next((l for l in lines if re.match(r"^\|\s*" + re.escape(label) + r"\s*\|", l)), None)
+    return plain(split_row(row)[1]).strip() if row and len(split_row(row)) > 1 else ""
+
+
+def doc_title(lines, fallback):
+    head = next((l for l in lines if re.match(r"^#\s+\S", l)), None)
+    return plain(head[1:].strip()) if head else fallback
+
+
+def doc_cover(root, slug, feature, name, lang):
+    """(title, rows, banner) for the cover page of a feature document: its approval as the log shows it."""
+    L = COVER_LABELS.get(lang, COVER_LABELS["en"])
+    lines = feature.docs[name]
+    status = doc_field(lines, "Review status")
+    word = next((s for s in DOC_STATUS if status.startswith(s)), "") if "·" not in status else ""
+    banner = L["review"] if word == "In review" else L["draft"]
+    shown = word or "Draft"
+    if word == "Approved":
+        approvals = [e for e in log_entries(root, slug) if e["type"] == "approval.recorded"]
+        mine = doc_approvals(feature, approvals, name)
+        if not mine:
+            shown, banner = L["unlogged"], L["unlogged"]
+        elif mine[-1].get("sha256") and mine[-1]["sha256"] != sha256_file(feature.folder / name):
+            shown = banner = L["changed"].format(day=mine[-1]["ts"][:10])
+        else:
+            last = mine[-1]
+            refs = ", ".join(last.get("refs") or [])
+            shown = L["approved"].format(who=last.get("actor_resolved") or last.get("actor"), day=last["ts"][:10],
+                                         refs=f" ({refs})" if refs else "")
+            banner = None
+    rows = [(L["document"], doc_field(lines, "Document") or name), (L["version"], doc_field(lines, "Version") or "–"),
+            (L["status"], shown), (L["feature"], slug)]
+    return doc_title(lines, name), rows, banner
+
+
+def export_targets(root, args):
+    """[(slug or None, Feature-like, name, lang)] to export, or an error string."""
+    if args.file:
+        path = Path(args.file)
+        path = path if path.is_absolute() else root / path
+        if not path.is_file():
+            return f"no file {args.file}"
+        return [(None, SingleFile(path), path.name, "en")]
+    if not args.feature:
+        return "export needs a feature, or --file <path>"
+    folder = requirements_dir(root) / args.feature
+    if not folder.is_dir():
+        return f"no folder {folder}"
+    feature = Feature(folder)
+    docs = [n for n in feature.docs if n.startswith("docs/")]
+    if args.docs:
+        names = docs
+    else:
+        want = args.doc.replace("\\", "/")
+        want = want if want.startswith("docs/") else "docs/" + want
+        want = want if want.endswith(".md") else want + ".md"
+        names = [want] if want in docs else []
+    if not names:
+        return (f"no document {'in docs/' if args.docs else args.doc} for {args.feature} - documents: "
+                f"{', '.join(docs) or 'none yet (run /ba-docs)'}")
+    lang = preference(root, args.feature, "Language", "en")
+    return [(args.feature, feature, n, "vi" if str(lang).lower().startswith("vi") else "en") for n in names]
+
+
+def pandoc_docx(markdown, out, title, rows, banner, note, reference):
+    """Convert with pandoc (if installed). Returns None on success, else the error text."""
+    import shutil
+    import subprocess
+    import tempfile
+    exe = shutil.which("pandoc")
+    if not exe:
+        return "pandoc is not installed (https://pandoc.org/installing.html) - or use --engine builtin"
+    body = re.sub(r"^---\n.*?\n---\n", "", markdown, count=1, flags=re.S)
+    body = re.sub(r"^#\s+.*\n", "", body, count=1, flags=re.M)  # the title is on the cover
+    cover = ("**" + banner + "**\n\n" if banner else "") + "| Item | Detail |\n|---|---|\n" + "".join(
+        f"| {label} | {str(value).replace('|', '/')} |\n" for label, value in rows) + f"\n*{note}*\n\n" + \
+        '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n'
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / "doc.md"
+        source.write_text(cover + body, encoding="utf-8")
+        cmd = [exe, str(source), "-f", "markdown", "-t", "docx", "-o", str(out), "--metadata", f"title={title}"]
+        if reference:
+            cmd += ["--reference-doc", str(reference)]
+        try:
+            done = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        except (OSError, subprocess.SubprocessError) as error:
+            return f"pandoc failed: {error}"
+        if done.returncode != 0:
+            return f"pandoc failed: {(done.stderr or '').strip()[:300]}"
+    return None
+
+
+def export_docx(root, args):
+    import mddocx
+    targets = export_targets(root, args)
+    if isinstance(targets, str):
+        print(f"error: {targets}", file=sys.stderr)
+        return 1
+    if args.out and len(targets) > 1:
+        print("error: --out names one file; leave it out with --docs", file=sys.stderr)
+        return 1
+    reference = Path(args.reference) if args.reference else None
+    if reference is None:
+        house = root / ".ba" / "local" / "templates" / "docs" / "reference.docx"
+        reference = house if house.is_file() else None
+    if reference is not None and not reference.is_file():
+        print(f"error: no reference document {reference}", file=sys.stderr)
+        return 1
+    engine = args.engine or "auto"
+    if engine == "auto":
+        import shutil
+        engine = "pandoc" if shutil.which("pandoc") else "builtin"
+    today = datetime.date.today().isoformat()
+    failed = False
+    for slug, doc, name, lang in targets:
+        L = COVER_LABELS.get(lang, COVER_LABELS["en"])
+        markdown = (doc.paths[name]).read_text(encoding="utf-8-sig")
+        if slug:
+            title, rows, banner = doc_cover(root, slug, doc, name, lang)
+            source = f"{load_config(root)['requirements_dir']}/{slug}/{name}"
+            version = re.sub(r"[^\w.-]+", "-", rows[1][1]).strip("-")
+            stem = f"{slug}-{Path(name).stem}" + (f"-v{version}" if version and version != "–" else "")
+        else:
+            lines = doc.docs[name]
+            title = doc_title(lines, name)
+            banner = L["adhoc"] if any(ADHOC_BANNER.search(l) for l in lines[:12]) else L["loose"]
+            source = os.path.relpath(doc.paths[name], root).replace("\\", "/")
+            rows = [(L["document"], name)]
+            stem = Path(name).stem
+        out = Path(args.out) if args.out else root / "exports" / f"{stem}.docx"
+        if not out.is_absolute():
+            out = root / out
+        out.parent.mkdir(parents=True, exist_ok=True)
+        used = engine
+        rows = rows + [(L["source"], source), (L["exported"], today)]
+        note = L["note"].format(src=source)
+        if engine == "pandoc":
+            error = pandoc_docx(markdown, out, title, rows + [(L["engine"], "pandoc")], banner, note, reference)
+            if error and args.engine == "pandoc":
+                print(f"error: {name}: {error}", file=sys.stderr)
+                failed = True
+                continue
+            if error:
+                print(f"note: {error} - used the built-in converter")
+                used = "builtin"
+        if used == "builtin":
+            rows = rows + [(L["engine"], f"BA Pipeline {version_text()}")]
+            missing = mddocx.write_docx(out, title, mddocx.body_xml(markdown),
+                                        cover=mddocx.cover_xml(title, rows, banner, note), reference=reference)
+            if reference and missing:
+                print(f"note: {reference.name} has no style {', '.join(missing)} - BA Pipeline's own used for those")
+        status = next((v for k, v in rows if k == L["status"]), banner or "")
+        print(f"wrote {os.path.relpath(out, root).replace(os.sep, '/')} - {name}, {status or 'draft'} ({used}"
+              + (f", styles from {reference.name}" if reference else "") + ")")
+    return 1 if failed else 0
+
+
 def cmd_export(root, args):
+    if args.doc or args.docs or args.file:
+        return export_docx(root, args)
+    if not args.feature:
+        print("error: export needs a feature (Excel), or --doc / --docs / --file (Word)", file=sys.stderr)
+        return 1
     folder = requirements_dir(root) / args.feature
     if not folder.is_dir():
         print(f"error: no folder {folder}", file=sys.stderr)
@@ -3326,9 +3521,18 @@ def main(argv=None):
                                                  "existing system (/ba-discover)")
     p_discover.add_argument("system", help="system name, e.g. 'Core banking' or erp")
 
-    p_export = sub.add_parser("export", help="export registers, decisions, gates, AC, spec tables and RTM to .xlsx")
-    p_export.add_argument("feature")
-    p_export.add_argument("--out", help="default: exports/<feature>.xlsx")
+    p_export = sub.add_parser("export", help="files for stakeholders: registers, decisions, gates, AC, spec tables and "
+                                             "RTM to .xlsx (default), or documents to Word (.docx) with --doc/--docs/--file")
+    p_export.add_argument("feature", nargs="?")
+    p_export.add_argument("--out", help="default: exports/<feature>.xlsx, or exports/<feature>-<doc>-v<version>.docx")
+    which = p_export.add_mutually_exclusive_group()
+    which.add_argument("--doc", help="one document of the feature to Word: brd, urd, user-guide or docs/<name>.md")
+    which.add_argument("--docs", action="store_true", help="every document in the feature's docs/ to Word")
+    which.add_argument("--file", help="any markdown file to Word, e.g. an ad-hoc draft (no feature needed)")
+    p_export.add_argument("--reference", help="a .docx whose styles to use (default: .ba/local/templates/docs/"
+                                              "reference.docx if it exists)")
+    p_export.add_argument("--engine", choices=("auto", "builtin", "pandoc"),
+                          help="auto (default): pandoc if installed, else the built-in converter")
 
     p_turn = sub.add_parser("turn", help="end of every turn: log the turn's events, update the snapshot, record "
                                          "file changes; --gate also runs the checks")

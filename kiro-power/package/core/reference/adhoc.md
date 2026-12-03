@@ -55,7 +55,9 @@ project) turns ad-hoc off: `ba adhoc <skill>` refuses, and you offer the workflo
 3. Show the result in the chat too. If the BA says not to save, answer in the chat only (still with the banner).
 4. `ba check --file <path>`: banner, IDs defined in the draft, no ID ranges, Gherkin, table headers, ambiguity. Fix
    every FAIL; mention the WARNs.
-5. Running the skill again on the same topic updates the same draft (rule 8 of MANUAL §4a); a new topic gets a new
+5. A Word copy, if the BA wants one: `ba export --file <path>` (`exports/<draft name>.docx`, the cover says *Ad-hoc
+   draft*).
+6. Running the skill again on the same topic updates the same draft (rule 8 of MANUAL §4a); a new topic gets a new
    file.
 
 ## From ad-hoc to the pipeline

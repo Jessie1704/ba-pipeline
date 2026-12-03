@@ -2,7 +2,7 @@
 name: ba-review
 description: "Independent quality gate for a requirements feature. Delegates to the requirements-reviewer agent to score all artifacts against the quality rubric and Definition of Ready, lists defects by severity with fixes, and writes 08-review.md. Use before handoff, before PO sign-off, or whenever the BA asks \"is this good enough?\" / \"review my requirements\". Tiếng Việt: review độc lập, chấm điểm, danh sách lỗi có bằng chứng, walkthrough với Dev và QA. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   package: ba-pipeline
 ---
 

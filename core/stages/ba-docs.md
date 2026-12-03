@@ -62,10 +62,19 @@ document that still has open *Unknown* items.
    `D-`/`SRC-` in `refs`, and the document's file name in the summary (`brd.md v1.0 approved`). `ba check
    --only docs` FAILs a document marked Approved without that event.
 
-7. **Keep it current.** An approved CR that changes what a document says re-opens it: bump the version, list the
+7. **A Word copy, when someone needs one** ("send the BRD to the sponsor", "xuất Word"): `ba export <slug> --doc
+   <brd|urd|user-guide>` (or `--docs` for all) writes `exports/<slug>-<doc>-v<version>.docx`. Its cover shows the
+   version and the approval **as the log shows it** — *Approved by … on … (D-NN)*, *In review*, *Draft*, or *Changed
+   after approval* when the file no longer matches the approved one. The markdown stays the source: edits go there,
+   never into the Word copy. pandoc is used if it is installed (`--engine auto`), otherwise the built-in converter;
+   the house Word template's styles come from `.ba/local/templates/docs/reference.docx` (or `--reference <file>`).
+   Exporting is not an approval and is not logged.
+
+8. **Keep it current.** An approved CR that changes what a document says re-opens it: bump the version, list the
    changes in *Document history*, and repeat steps 5–6. A user guide is re-issued with each release.
 
 ## Finish with
 - **Done:** document, version, status, open *Unknown* items with owners.
 - **Needs your decision:** who approves (if *Governance* doesn't say), and the open questions.
-- **Next step:** send it for approval; for user guides, `/ba-release` hands it over with the release.
+- **Next step:** send it for approval (a Word copy: `ba export <slug> --doc <name>`); for user guides,
+  `/ba-release` hands it over with the release.

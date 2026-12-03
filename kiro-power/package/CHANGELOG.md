@@ -4,6 +4,30 @@ All notable changes to BA Pipeline and to its predecessors, BA Guardian Angel (1
 follow semantic versioning: a **major** bump changes artifact formats or the audit log in a way existing features
 must migrate; **minor** adds stages, checks or profiles; **patch** fixes wording and bugs.
 
+## 1.2.0 — 2026-12-03 — Word copies of documents
+
+### Added
+- **`ba export` writes Word documents.** `ba export <feature> --doc brd|urd|user-guide` (or `docs/<name>.md`),
+  `--docs` for every document of the feature, `--file <path>` for any markdown file such as an ad-hoc draft (no feature
+  needed). Output: `exports/<feature>-<doc>-v<version>.docx`. `ba export <feature>` alone still writes the Excel
+  workbook.
+- **The cover shows the approval as the log shows it:** *Approved by … on … (D-NN)* only when an approval of that file
+  by the PO or business owner is logged and the file still matches it; otherwise *In review*, *Draft*, *Marked
+  Approved, but no approval is logged*, or *Changed after approval*. Ad-hoc drafts say *Ad-hoc draft*. The cover is in
+  the feature's language (English or Vietnamese) and says the markdown is the source.
+- **Engines:** `--engine auto` (default) uses pandoc when it is installed and falls back to the built-in converter if
+  pandoc is missing or fails; `builtin` and `pandoc` force one. The built-in converter (`tools/mddocx.py`, standard
+  library only) handles headings, paragraphs, nested lists, check boxes, tables, quotes, code and Mermaid source,
+  rules, bold, italic, code, strike-through and links.
+- **House template:** `.ba/local/templates/docs/reference.docx` (or `--reference <file>`) lends its styles; styles it
+  lacks are added from BA Pipeline's own. With pandoc it is passed as `--reference-doc`.
+- `/ba-docs` (new step 7), routing ("xuất BRD ra Word"), MANUAL §10, `reference/adhoc.md`, both READMEs and both user
+  guides describe it. 13 new tests (234 in total).
+
+### Changed
+- The document-approval rule used by the *docs* check and the Word cover is one function (`doc_approvals`), so both
+  always agree.
+
 ## 1.1.0 — 2026-12-03 — ad-hoc use
 
 ### Added

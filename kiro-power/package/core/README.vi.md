@@ -145,6 +145,14 @@ Mỗi tài liệu có người duyệt riêng: BRD do business owner duyệt, UR
 PO cùng bộ phận hỗ trợ. Hướng dẫn sử dụng **chỉ mô tả những gì đã qua UAT**. Mẫu BRD riêng của tổ chức đặt ở
 `.ba/local/templates/docs/brd.md` và sẽ được dùng thay mẫu mặc định.
 
+**Cần bản Word?** Nói *"xuất BRD ra Word"*. AI chạy `ba export <feature> --doc brd` và trả về
+`exports/<feature>-brd-v<phiên-bản>.docx`. Trang bìa ghi phiên bản và trạng thái duyệt theo log — *Đã duyệt bởi … ngày
+… (D-NN)*, *Đang review*, *Bản nháp*, hoặc *Đã sửa sau khi duyệt* nếu file markdown bị sửa sau đó. Muốn dùng giao diện
+Word của công ty, lưu một tài liệu theo mẫu công ty thành `.ba/local/templates/docs/reference.docx`: heading, đoạn văn
+và bảng sẽ dùng style của mẫu (header, footer và logo không được chép sang). Nếu máy đã cài pandoc thì tool tự dùng;
+không có thì bộ chuyển đổi sẵn trong tool chạy mà không cần cài thêm. Luôn sửa trên file markdown, không sửa bản Word
+— phê duyệt áp dụng cho file markdown.
+
 ### Mới vào một dự án đang chạy (`ba-discover`)
 
 Mới vào dự án mà hệ thống đã có sẵn? Chạy `ba-discover <hệ-thống>` (*"tôi mới vào dự án, giúp tôi tìm hiểu hệ thống
@@ -178,8 +186,8 @@ ghi lại. Stage bị bỏ qua hoặc rút gọn sẽ hiện trong review và tr
 - **Câu hỏi Blocking** chặn cổng. Bạn có thể đi tiếp dựa trên giả định đã nêu rõ; quyết định ghi *Revisit at*.
 - **Vòng hỏi không hội tụ**: từ vòng 3 AI đề xuất *đóng băng phạm vi*.
 - **Cho người không đọc markdown:** `ba export <feature>` xuất file Excel (câu hỏi, giả định, quyết định, các
-  cổng, tiêu chí chấp nhận, quy tắc, RTM); `ba status <feature> --html exports/<feature>.html` xuất trang
-  dashboard một trang bằng ngôn ngữ của feature.
+  cổng, tiêu chí chấp nhận, quy tắc, RTM); `ba export <feature> --doc brd` xuất bản Word của một tài liệu;
+  `ba status <feature> --html exports/<feature>.html` xuất trang dashboard một trang bằng ngôn ngữ của feature.
 
 ## 8. Ngôn ngữ
 
@@ -250,7 +258,7 @@ requirements/<feature>/
   rtm.md              ma trận truy vết sống (ba rtm)
   handoff/            gói tài liệu cho từng người đọc
   _audit/             audit trail — không sửa
-exports/              bản Excel và dashboard (ba export, ba status --html)
+exports/              bản Excel, Word và dashboard (ba export, ba status --html)
 .ba/core/             quy trình (bị thay khi cập nhật — đừng sửa)
 .ba/local/            template, profile, checklist, glossary riêng của bạn (ghi đè core)
 ```

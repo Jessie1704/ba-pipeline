@@ -33,7 +33,7 @@ hãy lưu bằng chứng phê duyệt (email, biên bản) như một nguồn.
 | **RTM sống** | `ba rtm` giữ mỗi tiêu chí chấp nhận một dòng với test, kết quả, bằng chứng và người ghi; kết quả thiếu bằng chứng làm kiểm tra thất bại; AC thay đổi thì test lại, lịch sử được giữ |
 | **Kiểm tra tự động** | `ba check`: ID, nguồn gốc, Gherkin, từ mơ hồ (tiếng Anh và tiếng Việt), câu hỏi mở, governance, RTM, bàn giao, audit — trong vài giây |
 | **Audit trail chống sửa đổi** | Log chuỗi hash ghi quyết định, phê duyệt, cổng và thay đổi file, kèm người phê duyệt, người nhập và model AI |
-| **Cho stakeholder** | `ba status` (lời thường, tiếng Anh hoặc tiếng Việt), dashboard HTML, xuất Excel, KPI |
+| **Cho stakeholder** | `ba status` (lời thường, tiếng Anh hoặc tiếng Việt), dashboard HTML, xuất Excel, KPI, và **bản Word** của BRD, URD, hướng dẫn sử dụng (`ba export --doc`) với trang bìa ghi trạng thái duyệt theo log, dùng style của mẫu Word công ty; dùng pandoc nếu máy đã cài |
 | **Mọi công cụ AI** | Claude Code, GitHub Copilot, Cursor, Gemini CLI, Kiro (dạng steering hoặc **Kiro Power**), và mọi công cụ đọc `AGENTS.md` (Codex và các công cụ khác) |
 
 ## Cài đặt vào dự án
@@ -85,6 +85,8 @@ python .ba/tools/ba.py kpi <feature>                     # KPI phát hành từ 
 python .ba/tools/ba.py status <feature> --lang vi        # trạng thái bằng lời thường
 python .ba/tools/ba.py status <feature> --html exports/<feature>.html   # dashboard một trang
 python .ba/tools/ba.py export <feature>                  # xuất Excel: câu hỏi, quyết định, cổng, AC, quy tắc, RTM
+python .ba/tools/ba.py export <feature> --doc brd        # xuất BRD ra Word (urd, user-guide; --docs: tất cả)
+python .ba/tools/ba.py export --file <đường-dẫn>         # xuất một file markdown bất kỳ (vd. bản nháp ad-hoc) ra Word
 python .ba/tools/ba.py approve <feature> --gate "8 Review" --as "<họ tên>" --decision D-NN   # người duyệt tự xác nhận
 python .ba/tools/ba.py discover <hệ-thống>               # tạo hoặc xem kho kiến thức knowledge/<hệ-thống>/
 python .ba/tools/ba.py audit verify --all                # kiểm tra audit log không bị sửa

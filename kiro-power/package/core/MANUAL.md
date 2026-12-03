@@ -285,7 +285,8 @@ Critical or Major),
 Other tools: `ba rtm <slug>` (build or refresh the live RTM — run it after stories or the QA pack change and before
 stages 9–12), `ba kpi <slug>` (release KPIs from the RTM and the log), `ba status <slug> [--html exports/<slug>.html]`
 (plain-language status and a one-page dashboard, in the feature's language), `ba export <slug>` (registers,
-decisions, gates, AC, spec tables and RTM as an Excel workbook for stakeholders).
+decisions, gates, AC, spec tables and RTM as an Excel workbook for stakeholders; `--doc <name>`, `--docs` or `--file
+<path>` for Word copies of documents, their cover showing the approval as logged — the markdown stays the source).
 Edit workflow files with your tool's file editor, not shell scripts.
 
 ## 11. Lean context

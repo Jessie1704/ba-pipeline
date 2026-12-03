@@ -32,7 +32,7 @@ fit — they don't make cheating impossible: keep the approvals themselves (emai
 | **Live RTM** | `ba rtm` keeps one row per acceptance criterion and test, with results, evidence and the person who recorded them; results without real evidence, or recorded by the assistant, fail the check; changed AC are re-tested; every result is kept in a result log |
 | **Mechanical checks** | `ba check`: IDs, grounding, Gherkin, ambiguity (English and Vietnamese), open items, governance, RTM, handoff, documents, gates, audit — in seconds |
 | **Tamper-evident audit trail** | Hash-chained log of decisions, approvals, gates and file changes, with the approver, the account that recorded it, the AI tool it ran from and the AI model |
-| **For stakeholders** | `ba status` (plain-language, English or Vietnamese), an HTML dashboard, an Excel export, KPIs |
+| **For stakeholders** | `ba status` (plain-language, English or Vietnamese), an HTML dashboard, an Excel export, KPIs, and **Word copies** of the BRD, URD and user guide (`ba export --doc`), with a cover that shows the approval as logged, in your house template's styles; pandoc used when installed |
 | **Any AI tool** | Claude Code, GitHub Copilot, Cursor, Gemini CLI, Kiro (as steering files or as a **Kiro Power**), and any tool that reads `AGENTS.md` (Codex and others) |
 
 ## Install into a project
@@ -87,6 +87,9 @@ python .ba/tools/ba.py rtm <feature>                     # build/refresh rtm.md,
 python .ba/tools/ba.py kpi <feature> [--json]            # release KPIs from the RTM and the audit log
 python .ba/tools/ba.py status <feature> [--html FILE] [--lang en|vi]   # plain-language status / one-page dashboard
 python .ba/tools/ba.py export <feature> [--out FILE.xlsx]               # registers, decisions, gates, AC, spec, RTM to Excel
+python .ba/tools/ba.py export <feature> --doc brd|urd|user-guide | --docs [--reference house.docx] [--engine auto|builtin|pandoc]
+                                                         # documents to Word (exports/<feature>-<doc>-v<version>.docx)
+python .ba/tools/ba.py export --file <path>              # any markdown file (e.g. an ad-hoc draft) to Word
 python .ba/tools/ba.py approve <feature> --gate "8 Review" | --doc docs/brd.md | --mode quick --as "<name>" --decision D-NN
                                                          # the approver confirms, in their own terminal
 python .ba/tools/ba.py where [--save]                    # which copy of the workflow this project uses (pinned or the power's)
@@ -120,7 +123,7 @@ kiro-power/                   the Kiro Power: plugin.json, POWER.md, skills/ (22
 install.py                    init · update · status (version pin, overrides, migrations)
 adapters/CAPABILITIES.md      what each tool gets; format confidence; degraded-but-safe behaviour
 examples/requirements/expense-claims/   a fictional pilot, used as a test fixture
-tests/                        221 tests
+tests/                        234 tests
 ```
 
 ## Development

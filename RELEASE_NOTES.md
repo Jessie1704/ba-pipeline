@@ -1,3 +1,67 @@
+# BA Pipeline 1.2.0 — release notes
+
+**Date:** 2026-12-03 · **Tag:** `v1.2.0` · **Upgrades from:** 1.x, BA Guardian Angel 1.x and BA Copilot 0.x · Tiếng
+Việt bên dưới.
+
+## Highlights
+
+- **Word copies of the BRD, URD and user guide.** Say *"export the BRD to Word"*; the AI runs
+  `ba export <feature> --doc brd` → `exports/<feature>-brd-v<version>.docx`. `--docs` exports every document;
+  `--file <path>` exports any markdown file, such as an ad-hoc draft. `ba export <feature>` alone still writes Excel.
+- **A cover you can trust:** it shows the approval as the log shows it — approved by whom, when and by which decision
+  — or *In review*, *Draft*, *Changed after approval*. The markdown stays the source; edit it, not the Word copy.
+- **Your house look:** put a document in your Word template at `.ba/local/templates/docs/reference.docx`; headings,
+  text and tables take its styles.
+- **No installation needed:** a built-in converter (Python standard library). If pandoc is installed it is used
+  automatically for a richer result.
+- **234 tests** (13 new).
+
+## Upgrading
+
+- **Kiro Power:** Powers → BA Pipeline → *Check for updates* → *Install updates*.
+- **Installed copy:** `python ba-pipeline/install.py update --target <project>`, then a new chat session.
+
+## Known limitations
+
+- The built-in converter doesn't copy a template's headers, footers, logos, or numbered heading styles, and shows
+  Mermaid diagrams as their source text; pandoc gives a richer result where it is installed (diagrams also stay as
+  source).
+- Word copies are one-way: changes made in Word don't flow back to the markdown.
+- Exporting is not logged; the approval that counts is the one on the markdown file.
+
+---
+
+# BA Pipeline 1.2.0 — ghi chú phát hành (tiếng Việt)
+
+**Ngày:** 03/12/2026 · **Tag:** `v1.2.0` · **Nâng cấp từ:** 1.x, BA Guardian Angel 1.x và BA Copilot 0.x
+
+## Điểm chính
+
+- **Bản Word của BRD, URD và hướng dẫn sử dụng.** Nói *"xuất BRD ra Word"*; AI chạy `ba export <feature> --doc brd`
+  → `exports/<feature>-brd-v<phiên-bản>.docx`. `--docs` xuất mọi tài liệu; `--file <đường-dẫn>` xuất một file markdown
+  bất kỳ, ví dụ bản nháp ad-hoc. `ba export <feature>` không kèm tuỳ chọn vẫn xuất Excel như cũ.
+- **Trang bìa đáng tin:** ghi trạng thái duyệt theo đúng log — ai duyệt, ngày nào, theo quyết định nào — hoặc *Đang
+  review*, *Bản nháp*, *Đã sửa sau khi duyệt*. File markdown vẫn là bản gốc; sửa trên markdown, không sửa bản Word.
+- **Giao diện công ty:** lưu một tài liệu theo mẫu Word công ty thành `.ba/local/templates/docs/reference.docx`;
+  heading, đoạn văn và bảng sẽ dùng style của mẫu.
+- **Không cần cài thêm:** có sẵn bộ chuyển đổi (thư viện chuẩn của Python). Máy đã cài pandoc thì tool tự dùng pandoc
+  để ra kết quả đẹp hơn.
+- **234 test** (13 test mới).
+
+## Nâng cấp
+
+- **Kiro Power:** Powers → BA Pipeline → *Check for updates* → *Install updates*.
+- **Bản đã cài vào dự án:** `python ba-pipeline/install.py update --target <dự-án>`, rồi mở phiên chat mới.
+
+## Giới hạn đã biết
+
+- Bộ chuyển đổi có sẵn không chép header, footer, logo hay kiểu đánh số heading của mẫu, và hiển thị sơ đồ Mermaid
+  dưới dạng mã nguồn; pandoc cho kết quả đẹp hơn nếu máy có cài (sơ đồ vẫn ở dạng mã nguồn).
+- Bản Word là một chiều: sửa trên Word không cập nhật ngược vào markdown.
+- Việc xuất file không ghi vào audit trail; phê duyệt có giá trị là phê duyệt trên file markdown.
+
+---
+
 # BA Pipeline 1.1.0 — release notes
 
 **Date:** 2026-12-03 · **Tag:** `v1.1.0` · **Upgrades from:** 1.0.0, BA Guardian Angel 1.x and BA Copilot 0.x ·
