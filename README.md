@@ -74,7 +74,8 @@ The repository ships a self-contained **Kiro Power** in [`kiro-power/`](kiro-pow
 
 **Updating:** Powers → BA Pipeline → *Check for updates* → *Install updates*. If nothing happens, Kiro's log
 (*Output* → *Kiro - Powers*) may say *"No name was provided for author"*: Kiro's own copy of the repository has no git
-author, which its update needs. Set one once, then check again (this changes only Kiro's copy, not your git settings):
+author, which its update needs. Set one, then check again (this changes only Kiro's copy, not your git settings).
+Kiro re-clones the repository on every update, so run it again **before each update**:
 
 ```powershell
 git -C "$env:USERPROFILE\.kiro\powers\repos\kiro-power" config user.name "Kiro power updater"; git -C "$env:USERPROFILE\.kiro\powers\repos\kiro-power" config user.email "kiro-power-updater@localhost"

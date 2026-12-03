@@ -74,8 +74,9 @@ kèm `POWER.md` cho định dạng power cũ của Kiro). Quy trình chạy từ
 
 **Cập nhật:** Powers → BA Pipeline → *Check for updates* → *Install updates*. Nếu bấm mà không có gì xảy ra, log của
 Kiro (*Output* → *Kiro - Powers*) có thể báo *"No name was provided for author"*: bản sao repo mà Kiro giữ không có
-tên tác giả git, trong khi bước cập nhật của Kiro cần nó. Đặt một lần rồi bấm kiểm tra lại (lệnh chỉ sửa bản sao của
-Kiro, không đổi cấu hình git của bạn):
+tên tác giả git, trong khi bước cập nhật của Kiro cần nó. Đặt tên rồi bấm kiểm tra lại (lệnh chỉ sửa bản sao của
+Kiro, không đổi cấu hình git của bạn). Mỗi lần cập nhật Kiro clone lại repo từ đầu, nên cần chạy lại lệnh **trước mỗi
+lần cập nhật**:
 
 ```powershell
 git -C "$env:USERPROFILE\.kiro\powers\repos\kiro-power" config user.name "Kiro power updater"; git -C "$env:USERPROFILE\.kiro\powers\repos\kiro-power" config user.email "kiro-power-updater@localhost"
