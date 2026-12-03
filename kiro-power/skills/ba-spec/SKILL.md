@@ -1,8 +1,8 @@
 ---
 name: ba-spec
-description: "Produce the detailed functional and non-functional specification for a requirements feature in 07-spec.md — business rules catalogue, data dictionary with validations, screen behaviour rules (linked to 06-ux.md), error and message catalogue, integrations and interface contracts, notifications, reporting, NFRs, migration and compliance. Use after stories are drafted, or when the BA needs rules, fields, validations or NFRs written precisely enough for an AI agent or developer to implement. Tiếng Việt: đặc tả quy tắc nghiệp vụ, dữ liệu, thông báo, tích hợp, NFR."
+description: "Produce the detailed functional and non-functional specification for a requirements feature in 07-spec.md — business rules catalogue, data dictionary with validations, screen behaviour rules (linked to 06-ux.md), error and message catalogue, integrations and interface contracts, notifications, reporting, NFRs, migration and compliance. Use after stories are drafted, or when the BA needs rules, fields, validations or NFRs written precisely enough for an AI agent or developer to implement. Tiếng Việt: đặc tả quy tắc nghiệp vụ, dữ liệu, thông báo, tích hợp, NFR. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -41,6 +41,12 @@ stage, then follow this playbook exactly.
 
 > **Start:** `ba context <slug> ba-spec` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "7 Spec"`.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-spec --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** stories, rules or a description — ask if it is
+> missing. **Keep:** business rules with a Source column (`SRC-`/`A-`), fields, messages, measurable NFRs. **Leave
+> out:** contracts nobody described (listed under *Not covered*). Details: `reference/adhoc.md`.
 
 Stories say *what*; the spec removes every remaining guess about *exactly how the business wants it to behave*.
 Stay technology-neutral unless the BA provided the stack or a decision fixes it.

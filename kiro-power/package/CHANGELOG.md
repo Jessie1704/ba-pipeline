@@ -4,6 +4,33 @@ All notable changes to BA Pipeline and to its predecessors, BA Guardian Angel (1
 follow semantic versioning: a **major** bump changes artifact formats or the audit log in a way existing features
 must migrate; **minor** adds stages, checks or profiles; **patch** fixes wording and bugs.
 
+## 1.1.0 — 2026-12-03 — ad-hoc use
+
+### Added
+- **Two ways to work** (MANUAL §1a). The **pipeline** is the workflow as before. **Ad-hoc** runs one skill on its own
+  on what the BA gives at the time — pasted text, files, a feature file to read — with no feature, stage card,
+  prerequisites, gates, `ba turn` or audit trail. The content rules stay: no invented facts (gaps become `Q-`/`A-` in
+  the draft), evidence labels, Gherkin with ≥ 3 AC, no vague words, business terms kept.
+- **12 skills run ad-hoc:** intake, elicit, scope, model, stories, UX, spec, review (a defect list, not a gate), docs,
+  UAT (test design only — never results), handoff (Lite) and discover. Start, next, refine, release, change, audit,
+  profile and step stay workflow-only; asked ad-hoc, they say why and offer an alternative. Every stage file has an
+  *Ad-hoc* block; the 12 skills' descriptions mention it so Kiro and other tools pick them for one-off requests.
+- **Which way:** a named feature → pipeline; "ad-hoc", "làm nhanh", "không cần quy trình" or a project with no
+  feature → ad-hoc; otherwise `.ba/config.json` → `usage`: `ask` (default — one question), `pipeline` or `adhoc`.
+  `allow_adhoc: false` turns ad-hoc off (the PO's or business owner's decision). `install.py` writes `usage` and
+  `allow_adhoc` into the config when missing, and never overwrites them.
+- **Drafts:** `ba adhoc <skill> --topic "…"` gives the file (`adhoc/<date>-<skill>-<topic>.md`; `adhoc_dir` may move
+  it, never inside `requirements/`), framed by the new `templates/adhoc.md` (the *Ad-hoc draft — not reviewed, not
+  approved* banner, inputs as `SRC-` rows, open questions and assumptions, what is not covered). Ad-hoc never writes
+  in a feature.
+- **`ba check --file <path>`** checks one file on its own: banner, IDs defined in the file, ranges, Gherkin, table
+  headers, ambiguity (inputs and questions exempt).
+- **From draft to feature:** `/ba-intake` registers a draft as a *secondary* source and re-numbers its questions and
+  assumptions into the register; nothing in a draft counts as approved.
+- New reference page `reference/adhoc.md`; routing, the adapters' instruction files (CLAUDE.md, AGENTS.md, Copilot,
+  Cursor, Gemini, Kiro steering), the Kiro Power's entry skill, both READMEs and both user guides explain the two
+  ways. 19 new tests (221 in total).
+
 ## 1.0.0 — 2026-11-12 — BA Pipeline
 
 First release under the new name, in a new repository (`Jessie1704/ba-pipeline`). The workflow, its rules and the

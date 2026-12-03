@@ -110,7 +110,8 @@ def entry_skill():
         "Business analysis and requirements work with BA Pipeline: new features or requests, meeting notes, "
         "stakeholder questions and answers, scope, process models, user stories with acceptance criteria, UX, "
         "specifications, reviews, handoff packs, BRD/URD/user guides, refinement, UAT, release, change requests, "
-        "learning an existing system, audit questions. Use for any requirements task when no more specific "
+        "learning an existing system, audit questions - in the full workflow or ad-hoc (one skill, no feature). Use for "
+        "any requirements task when no more specific "
         "ba-* skill was named, and read it once per session before any ba-* skill. Tiếng Việt: mọi việc phân tích "
         "nghiệp vụ và requirements — feature mới, ghi chú họp, câu hỏi cho stakeholder, phạm vi, user story, đặc tả, "
         "review, bàn giao, BRD/URD, UAT, phát hành, thay đổi."
@@ -119,6 +120,10 @@ def entry_skill():
 
 {RUN}
 ## Pick the stage
+
+First decide **pipeline or ad-hoc** (manual §1a): a named feature → the workflow; "ad-hoc", "làm nhanh", "không cần
+quy trình" or a project with no feature → one skill on what the BA gives, as a draft in `adhoc/`, no feature, no
+gates; otherwise `.ba/config.json` → `usage` (default `ask`: one question). `ba adhoc` prints the settings.
 
 Match the request to a stage with `<core>/reference/routing.md` (English and Vietnamese examples). If two stages fit,
 ask the BA one question with the options — never start a stage on a guess. A named stage wins. Each stage is also a

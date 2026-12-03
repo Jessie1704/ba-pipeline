@@ -2,7 +2,7 @@
 name: ba-release
 description: "Release, handover and improvement for an accepted feature — reconcile the release scope with the RTM row by row, update release notes, user guide, business-rule catalogue and FAQ with confirmed behaviour only, hand over known issues with owners, compute release KPIs, draft lessons learned for the BA to review, and feed improvements back into profiles. Writes 12-release.md. Use after the acceptance decision, at the end of a release, or when the BA asks for release notes, a handover pack or a retrospective. Tiếng Việt: phát hành, bàn giao và cải tiến — release notes, known issues có owner, KPI, bài học kinh nghiệm."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -42,6 +42,10 @@ stage, then follow this playbook exactly.
 > **Start:** `ba context <slug> ba-release`, then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "12 Release"`.
 > **Human gate** (standard and controlled modes): the person receiving the handover accepts it.
+>
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it reconciles a feature's scope with its RTM —
+> offer `ba-docs` ad-hoc or release notes drafted in chat. If the BA asked for it ad-hoc, say so in one line and
+> offer that.
 
 Requires the acceptance decision from `/ba-uat` (Accept or Conditional acceptance). Without it, stop: there is
 nothing to hand over yet.

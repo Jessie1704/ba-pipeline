@@ -1,8 +1,8 @@
 ---
 name: ba-model
-description: "Model a requirements feature — business process flows (as-is and to-be), entity state machines, domain/data model, roles and permissions matrix, and feature glossary — as Mermaid diagrams plus text in 04-model.md. Use after scope is drafted, or when the BA needs to visualise how the process, data or permissions work. Tiếng Việt: mô hình hoá quy trình, trạng thái, dữ liệu, vai trò và phân quyền."
+description: "Model a requirements feature — business process flows (as-is and to-be), entity state machines, domain/data model, roles and permissions matrix, and feature glossary — as Mermaid diagrams plus text in 04-model.md. Use after scope is drafted, or when the BA needs to visualise how the process, data or permissions work. Tiếng Việt: mô hình hoá quy trình, trạng thái, dữ liệu, vai trò và phân quyền. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -41,6 +41,12 @@ stage, then follow this playbook exactly.
 
 > **Start:** `ba context <slug> ba-model` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "4 Model"`.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-model --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** a description of the process, the business
+> object or the roles — ask if it is missing. **Keep:** flows and states in Mermaid, roles and permissions,
+> glossary. **Leave out:** coverage of an agreed scope. Details: `reference/adhoc.md`.
 
 Models are where most hidden gaps surface: every arrow, state and permission cell forces a question.
 

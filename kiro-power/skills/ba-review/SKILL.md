@@ -1,8 +1,8 @@
 ---
 name: ba-review
-description: "Independent quality gate for a requirements feature. Delegates to the requirements-reviewer agent to score all artifacts against the quality rubric and Definition of Ready, lists defects by severity with fixes, and writes 08-review.md. Use before handoff, before PO sign-off, or whenever the BA asks \"is this good enough?\" / \"review my requirements\". Tiếng Việt: review độc lập, chấm điểm, danh sách lỗi có bằng chứng, walkthrough với Dev và QA."
+description: "Independent quality gate for a requirements feature. Delegates to the requirements-reviewer agent to score all artifacts against the quality rubric and Definition of Ready, lists defects by severity with fixes, and writes 08-review.md. Use before handoff, before PO sign-off, or whenever the BA asks \"is this good enough?\" / \"review my requirements\". Tiếng Việt: review độc lập, chấm điểm, danh sách lỗi có bằng chứng, walkthrough với Dev và QA. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -41,6 +41,13 @@ stage, then follow this playbook exactly.
 
 > **Start:** `ba context <slug> ba-review` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "8 Review"`.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-review --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** the document to review — pasted, a file, or a
+> feature's file (read only, never edited) — ask if it is missing. **Keep:** defects by severity with fixes and a
+> score; a fresh-context reviewer when your tool has one, otherwise the draft says it was reviewed in the same
+> conversation. **Leave out:** the gate: the draft says *not a gate*. Details: `reference/adhoc.md`.
 
 ## Steps
 

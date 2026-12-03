@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_install import InstallCase  # noqa: E402
+from test_install import InstallCase, install  # noqa: E402
 
 
 class FromGuardianAngel(InstallCase):
@@ -32,10 +32,10 @@ class FromGuardianAngel(InstallCase):
         self.make_guardian_project()
         code, out = self.inst("update")
         self.assertEqual(code, 0, out)
-        self.assertIn("Updating BA Guardian Angel 1.2.1 -> BA Pipeline 1.0.0", out)
+        self.assertIn(f"Updating BA Guardian Angel 1.2.1 -> BA Pipeline {install.VERSION}", out)
         self.assertIn("## 1.0.0", out)
         config = json.loads((self.tmp / ".ba/config.json").read_text(encoding="utf-8"))
-        self.assertEqual((config["product"], config["ba_version"]), ("BA Pipeline", "1.0.0"))
+        self.assertEqual((config["product"], config["ba_version"]), ("BA Pipeline", install.VERSION))
 
     def test_old_files_and_block_are_replaced(self):
         self.make_guardian_project()

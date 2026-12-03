@@ -9,7 +9,7 @@ lại; **con người quyết định**: cổng (gate) thuộc về một ngư�
 chính người đó. Công cụ phát hiện và cảnh báo những gì không khớp — không làm cho gian lận trở thành bất khả thi:
 hãy lưu bằng chứng phê duyệt (email, biên bản) như một nguồn.
 
-**Phiên bản:** 1.0.0 · **Giấy phép:** giữ mọi quyền (không cấp giấy phép mã nguồn mở) · **Thay đổi:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
+**Phiên bản:** 1.1.0 · **Giấy phép:** giữ mọi quyền (không cấp giấy phép mã nguồn mở) · **Thay đổi:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
 · **English:** [README.md](README.md) · **Ghi công:** [CREDITS.md](CREDITS.md)
 
 > **Bạn là BA?** Đọc hướng dẫn sử dụng: [core/README.vi.md](core/README.vi.md). File này được cài vào mọi dự án ở
@@ -23,6 +23,7 @@ hãy lưu bằng chứng phê duyệt (email, biên bản) như một nguồn.
 | **Tài liệu chính thức** | `/ba-docs`: BRD, URD và hướng dẫn sử dụng cho người dùng cuối, sinh từ artifact, có dẫn nguồn và nhãn bằng chứng, mỗi tài liệu có phê duyệt riêng; hướng dẫn sử dụng chỉ mô tả những gì đã qua test |
 | **Tìm hiểu hệ thống cũ** | `/ba-discover`: kho kiến thức có nguồn cho từng hệ thống (các phần và ai nắm gì, quy trình và quy tắc đang chạy, dữ liệu, thuật ngữ, câu hỏi mở) kèm bản tóm tắt cho BA mới; các feature dẫn lại trang đã được xác nhận |
 | **Nói bằng lời, không cần nhớ lệnh** | Yêu cầu bằng tiếng Việt hay tiếng Anh được chuyển tới đúng stage (`reference/routing.md`); câu mơ hồ thì AI hỏi lại một câu; mỗi stage kết thúc bằng bước tiếp theo |
+| **Hai cách dùng** | **Pipeline** đầy đủ cho một feature, hoặc **ad-hoc**: dùng lẻ một trong 12 skill (intake, elicit, scope, model, stories, UX, spec, review, docs, thiết kế test UAT, handoff, discover) trên nội dung bạn dán hoặc đính kèm, ra bản nháp có đánh dấu trong `adhoc/` — không cần feature, không theo thứ tự stage, không có cổng. Quy tắc nội dung vẫn giữ. `.ba/config.json` → `usage` quyết định khi yêu cầu không nói rõ (mặc định: hỏi một câu) |
 | **Ba chế độ** | *quick* cho sửa lỗi và thay đổi nhỏ, *standard*, *controlled* cho dự án có quy định pháp lý hoặc do vendor làm |
 | **Cổng do con người đóng** | Phạm vi, review, bàn giao, Definition of Ready, nghiệm thu và phát hành cần đúng người duyệt của cổng đó (họ tên đầy đủ, tên gọi không trùng ai, hoặc mã `STK-`; hiểu được tên tiếng Việt, kính ngữ và tên gõ không dấu) và quyết định có ngày của chính người đó trong lần chạy này; chỉ PO hoặc business owner được đổi chế độ, sửa ô một mình không có tác dụng; `ba check` báo FAIL khi bảng *Gates* lệch với log hoặc không đọc được; ở chế độ controlled, người duyệt tự xác nhận bằng `ba approve` trong terminal của hệ điều hành |
 | **Rào cản cho AI** | Nhãn bằng chứng (fact / assumption / inference / unknown); AI không bao giờ tự đặt ưu tiên, ước lượng, mức độ lỗi, kết quả test hay quyết định nghiệm thu; bản nháp vẫn là nháp cho tới khi có người duyệt |
@@ -77,6 +78,8 @@ Khi sửa package, dựng lại power bằng `python tools/build_power.py` (có 
 
 ```bash
 python .ba/tools/ba.py check <feature>                   # kiểm tra tự động
+python .ba/tools/ba.py check --file <đường-dẫn>          # kiểm tra một file lẻ, ví dụ bản nháp ad-hoc
+python .ba/tools/ba.py adhoc [<skill> --topic "<chủ đề>"] # cài đặt ad-hoc; file cho bản nháp (hoặc lý do skill chỉ chạy trong pipeline)
 python .ba/tools/ba.py rtm <feature>                     # tạo/cập nhật rtm.md — ma trận truy vết sống
 python .ba/tools/ba.py kpi <feature>                     # KPI phát hành từ RTM và audit log
 python .ba/tools/ba.py status <feature> --lang vi        # trạng thái bằng lời thường

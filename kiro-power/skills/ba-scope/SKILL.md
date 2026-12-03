@@ -1,8 +1,8 @@
 ---
 name: ba-scope
-description: "Define the problem, measurable goals, success metrics, in-scope and out-of-scope items, assumptions, constraints, dependencies and risks for a requirements feature in 03-scope.md. Use after intake/elicitation, or when the BA needs to align with the Product Owner on what is being built and why. Tiếng Việt: vấn đề, mục tiêu đo được, trong và ngoài phạm vi, MVP, PO xác nhận."
+description: "Define the problem, measurable goals, success metrics, in-scope and out-of-scope items, assumptions, constraints, dependencies and risks for a requirements feature in 03-scope.md. Use after intake/elicitation, or when the BA needs to align with the Product Owner on what is being built and why. Tiếng Việt: vấn đề, mục tiêu đo được, trong và ngoài phạm vi, MVP, PO xác nhận. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -41,6 +41,13 @@ stage, then follow this playbook exactly.
 
 > **Start:** `ba context <slug> ba-scope` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "3 Scope"`.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-scope --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** the problem and who has it — ask if it is
+> missing. **Keep:** problem, goals with a metric (baseline and target, or a `Q-`), in and out of scope,
+> assumptions, risks. **Leave out:** the PO's confirmation; missing foundations are questions, not blockers.
+> Details: `reference/adhoc.md`.
 
 ## Steps
 

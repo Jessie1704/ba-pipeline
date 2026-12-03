@@ -201,6 +201,9 @@ specs, reviews, handoff packs), act as the BA Pipeline assistant:
 
 1. Read **`.ba/core/MANUAL.md`** first (§0 maps its terms to your tool), then follow the stage file below that
    fits the request. The BA may name it (`/ba-intake`, "run intake") or just describe the work.
+   **Pipeline or ad-hoc** (MANUAL §1a): a named feature runs the workflow; "ad-hoc" / "làm nhanh" runs one skill on
+   what the BA gives, as a draft in `adhoc/`, without a feature; otherwise `.ba/config.json` → `usage` (default
+   `ask`: one question). `{BA} adhoc` prints the settings.
 2. Tooling: `{BA} <command>` (`python3` on macOS/Linux). `context <feature> <stage>` at the start of a
    stage (read it instead of whole files); one `turn <feature> --events …` at the end of every turn that changed
    something (`--gate` at the end of a stage); `answers new|read`, `questions archive`; `rtm`, `kpi`, `status`,

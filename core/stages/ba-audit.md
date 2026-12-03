@@ -5,6 +5,9 @@ description: Show, filter, verify and export the audit trail of the requirements
 
 # /ba-audit — The record of how the requirements were made
 
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it reads a feature's audit trail; ad-hoc work is
+> not logged. If the BA asked for it ad-hoc, say so in one line and offer that.
+
 Logs (append-only JSON Lines, SHA-256 hash-chained — see `MANUAL.md` §9):
 - `requirements/<slug>/_audit/events.jsonl` — one per feature
 - `audit/workspace.jsonl` — profiles, templates, checklists, glossary, configuration

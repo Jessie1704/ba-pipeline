@@ -8,7 +8,7 @@ evidence — that what was built matches them. The AI drafts, checks and records
 that belong to a person are closed on that person's own recorded decision. The tools detect and flag what doesn't
 fit — they don't make cheating impossible: keep the approvals themselves (emails, minutes) as sources.
 
-**Version:** 1.0.0 (`VERSION`) · **Licence:** all rights reserved (no open-source licence) · **Changes:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:**
+**Version:** 1.1.0 (`VERSION`) · **Licence:** all rights reserved (no open-source licence) · **Changes:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:**
 [RELEASE_NOTES.md](RELEASE_NOTES.md) · **Tiếng Việt:** [README.vi.md](README.vi.md) · **Credits:** [CREDITS.md](CREDITS.md)
 
 > **Using it as a BA?** Read the user guide: [core/README.md](core/README.md)
@@ -22,6 +22,7 @@ fit — they don't make cheating impossible: keep the approvals themselves (emai
 | **Formal documents** | `/ba-docs`: BRD, URD and end-user guides generated from the artifacts, cited and labelled, each with its own approval; a user guide only describes tested behaviour |
 | **Learn an existing system** | `/ba-discover`: a shared, sourced knowledge base per system (landscape and who knows what, current processes and rules, data, glossary, open questions) with an onboarding brief; features cite verified pages |
 | **Talk, don't memorise commands** | Requests in English or Vietnamese are routed to the right stage (`reference/routing.md`); ambiguous ones get one clarifying question; every stage ends with the next step |
+| **Two ways to work** | The full **pipeline** for a feature, or **ad-hoc**: any of 12 skills on its own (intake, elicit, scope, model, stories, UX, spec, review, docs, UAT test design, handoff, discover) on the text or files you give, as a marked draft in `adhoc/` — no feature, no stage order, no gates. The content rules stay. `.ba/config.json` → `usage` sets what happens when a request doesn't say (default: ask once) |
 | **Three modes** | *quick* for defects and small changes, *standard*, *controlled* for regulated or vendor work |
 | **Human gates** | Scope, review, handoff, Definition of Ready, acceptance and release need the gate's approver (full name, a unique given name or `STK-` ID — Vietnamese names, forms of address and missing diacritics handled) and that person's own dated decision for this run; only the PO or business owner changes the mode, and editing the cell alone changes nothing; `ba check` FAILs a *Gates* table that disagrees with the log or can't be read; in the controlled mode the approver confirms with `ba approve` in an operating-system terminal |
 | **AI guardrails** | Evidence labels (fact / assumption / inference / unknown); the AI never sets priority, estimates, severity, results or acceptance; drafts stay drafts until a person reviews them |
@@ -78,6 +79,8 @@ power is out of date).
 
 ```bash
 python .ba/tools/ba.py check <feature> [--only status,ids,ranges,register,ground,gherkin,tables,ambiguity,open,governance,rtm,handoff,docs,gates,audit]
+python .ba/tools/ba.py check --file <path>               # one file on its own, e.g. an ad-hoc draft
+python .ba/tools/ba.py adhoc [<skill> --topic "<words>"] # ad-hoc settings; the file a draft goes to (or why the skill is workflow-only)
 python .ba/tools/ba.py turn <feature> [--events <file|->] [--gate --stage "<n Name>"]   # once per turn: events, counts, file changes
 python .ba/tools/ba.py context <feature> <stage>         # what a stage needs (incl. mode, human gates, RTM)
 python .ba/tools/ba.py rtm <feature>                     # build/refresh rtm.md, the live traceability matrix
@@ -93,7 +96,9 @@ python .ba/tools/ba.py questions archive <feature>       # move closed questions
 python .ba/tools/ba.py audit event|sync|verify|hook …    # the audit trail
 ```
 
-Settings in `.ba/config.json`: `requirements_dir`, `tools`, optional `model` (recorded on every event; set with
+Settings in `.ba/config.json`: `requirements_dir`, `tools`, `usage` (`ask` · `pipeline` · `adhoc` — what a request
+that names no feature gets; default `ask`), `allow_adhoc` (`false` turns ad-hoc off — the PO's or business owner's
+call), `adhoc_dir` (default `adhoc`), optional `model` (recorded on every event; set with
 `install.py --model`), `human_gates` (per mode, e.g. `{"standard": [3, 8, 9, 11]}`) and `knowledge_max_age_days`
 (default 180). Environment: `BA_ROOT`, `BA_ACTOR`, `BA_MODEL`, `BA_VIA`, `BA_SESSION`.
 
@@ -115,7 +120,7 @@ kiro-power/                   the Kiro Power: plugin.json, POWER.md, skills/ (22
 install.py                    init · update · status (version pin, overrides, migrations)
 adapters/CAPABILITIES.md      what each tool gets; format confidence; degraded-but-safe behaviour
 examples/requirements/expense-claims/   a fictional pilot, used as a test fixture
-tests/                        202 tests
+tests/                        221 tests
 ```
 
 ## Development

@@ -66,6 +66,7 @@ class FreshInstall(InstallCase):
             self.assertTrue((self.tmp / rel).exists(), rel)
         config = json.loads((self.tmp / ".ba/config.json").read_text(encoding="utf-8"))
         self.assertEqual(config, {"product": "BA Pipeline", "ba_version": install.VERSION, "requirements_dir": "requirements",
+                                  "usage": "ask", "allow_adhoc": True,
                                   "tools": ["claude", "agents-md"]})
         self.assertEqual(self.events()[-1]["type"], "ba.installed")
 

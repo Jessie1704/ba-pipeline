@@ -5,6 +5,10 @@ description: Handle a change request against an existing requirements feature at
 
 # /ba-change — Controlled change with full impact view
 
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it measures a change against an approved feature —
+> offer `ba-scope` or `ba-spec` ad-hoc on the changed part. If the BA asked for it ad-hoc, say so in one line and
+> offer that.
+
 ## Steps
 
 0. **Audit**: log `cr.logged` at step 1, `cr.decided` at step 5 (`decision`, `actor` = decider, `refs` = the

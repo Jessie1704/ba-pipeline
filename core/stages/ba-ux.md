@@ -1,12 +1,18 @@
 ---
 name: ba-ux
-description: UI/UX design step for a requirements feature, run only when the feature has a user interface. Checks applicability, then produces user journeys, screen inventory, navigation map, low-fidelity wireframes, screen states, content/microcopy, responsive and accessibility notes in 06-ux.md, plus an optional clickable HTML prototype. Use after stories are drafted, or when the BA asks for screens, wireframes, mock-ups, user journeys or a prototype. Tiếng Việt: màn hình, wireframe, hành trình người dùng, prototype, mọi trạng thái màn hình.
+description: UI/UX design step for a requirements feature, run only when the feature has a user interface. Checks applicability, then produces user journeys, screen inventory, navigation map, low-fidelity wireframes, screen states, content/microcopy, responsive and accessibility notes in 06-ux.md, plus an optional clickable HTML prototype. Use after stories are drafted, or when the BA asks for screens, wireframes, mock-ups, user journeys or a prototype. Tiếng Việt: màn hình, wireframe, hành trình người dùng, prototype, mọi trạng thái màn hình. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature.
 ---
 
 # /ba-ux — Design the experience (only if there is one)
 
 > **Start:** `ba context <slug> ba-ux` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "6 UI/UX"`.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-ux --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** stories or a description of the screens — ask
+> if it is missing. **Keep:** screen list, wireframes, every state (empty, loading, error, no permission),
+> microcopy. **Leave out:** the prototype unless the BA asks. Details: `reference/adhoc.md`.
 
 Stories say what users can do; this step shows **where and how** they do it, so the PO can see it,
 designers can refine it, and builders don't invent screens.

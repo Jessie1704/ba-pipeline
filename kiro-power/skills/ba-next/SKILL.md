@@ -2,7 +2,7 @@
 name: ba-next
 description: "Tell the business analyst the single best next action for a requirements feature, based on _status.md, open questions, gates and artifact state. Use when the BA asks \"what next?\", \"what should I do now?\", \"status\", or seems unsure how to proceed. Tiếng Việt: việc tiếp theo nên làm là gì? trạng thái hiện tại."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -38,6 +38,9 @@ stage, then follow this playbook exactly.
 ---
 
 # /ba-next — Guidance in one glance
+
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it reads a feature's progress — ad-hoc work has no
+> next step; ask what the BA needs. If the BA asked for it ad-hoc, say so in one line and offer that.
 
 1. Identify the feature (ask if several exist and none was named).
 2. Start from `ba context <slug> ba-next`; open an artifact only if something there needs it. Include **deferred** stages ("Not now") and **skipped** stages

@@ -5,6 +5,9 @@ description: Tell the business analyst the single best next action for a require
 
 # /ba-next — Guidance in one glance
 
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it reads a feature's progress — ad-hoc work has no
+> next step; ask what the BA needs. If the BA asked for it ad-hoc, say so in one line and offer that.
+
 1. Identify the feature (ask if several exist and none was named).
 2. Start from `ba context <slug> ba-next`; open an artifact only if something there needs it. Include **deferred** stages ("Not now") and **skipped** stages
    with their severity — offer to revisit a skipped High/Critical stage when circumstances changed. Determine:

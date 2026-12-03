@@ -2,7 +2,7 @@
 name: ba-step
 description: "Run an extra stage that an approach profile adds to the workflow (for example vendor evaluation, fit-gap analysis, threat model, data profiling, cutover plan, experiment plan, autonomy review). Use when _status.md lists an extra stage as next, or the BA names one with /ba-step <stage-id>. Tiếng Việt: chạy stage bổ sung do profile thêm vào (đánh giá nhà cung cấp, threat model, cutover…)."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -41,6 +41,9 @@ stage, then follow this playbook exactly.
 
 > **Start:** `ba context <slug> ba-step` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "<n> <extra stage name>"`.
+>
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it runs a stage a feature's approach adds. If the
+> BA asked for it ad-hoc, say so in one line and offer that.
 
 1. **Find the stage.** Read `_status.md` → *Approach* → *Stage plan*. Locate `<stage-id>`; find its definition
    in §11 *Extra stages* of the profile that owns it (or in an override). If no ID was given, list the extra

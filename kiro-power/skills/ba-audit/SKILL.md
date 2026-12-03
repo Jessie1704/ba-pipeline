@@ -2,7 +2,7 @@
 name: ba-audit
 description: "Show, filter, verify and export the audit trail of the requirements workflow — who did what and when for a feature (stage runs and skips, decisions, approvals, changes, file edits) or for the workspace (profile/template changes). Verifies the tamper-evident hash chain and produces an auditor-ready report. Use when the BA asks \"who approved…\", \"when did we decide…\", \"why was X skipped\", \"show the history\", \"audit report\", or before a compliance review. Tiếng Việt: xem, lọc, xác minh và xuất audit trail — ai quyết định gì, khi nào, vì sao bỏ qua."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -38,6 +38,9 @@ stage, then follow this playbook exactly.
 ---
 
 # /ba-audit — The record of how the requirements were made
+
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it reads a feature's audit trail; ad-hoc work is
+> not logged. If the BA asked for it ad-hoc, say so in one line and offer that.
 
 Logs (append-only JSON Lines, SHA-256 hash-chained — see `MANUAL.md` §9):
 - `requirements/<slug>/_audit/events.jsonl` — one per feature

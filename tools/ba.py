@@ -1013,6 +1013,206 @@ def defined_ids(feature):
 
 
 
+def gherkin_result(name, lines):
+    """(level, detail) for the stories in one document: >= 3 AC per story, every scenario has When and Then."""
+    ac_count, bad, story = {}, [], None
+    scenario, has_when, has_then = None, False, False
+
+    def close():
+        if scenario and not (has_when and has_then):
+            bad.append(scenario)
+    for number, text in enumerate(lines, start=1):
+        m = re.match(r"^##\s+(US-\d{2,3})", text)
+        if m:
+            close()
+            scenario, story = None, m.group(1)
+            ac_count[story] = 0
+            continue
+        if re.match(r"^\s*#\s+AC-\d", text) and story:
+            ac_count[story] += 1
+        if re.match(r"^\s*Scenario( Outline)?:", text):
+            close()
+            scenario, has_when, has_then = f"{name}:{number}", False, False
+        if re.match(r"^\s*When\b", text):
+            has_when = True
+        if re.match(r"^\s*Then\b", text):
+            has_then = True
+    close()
+    thin = [f"{s} ({n})" for s, n in ac_count.items() if n < 3]
+    msgs = ([f"stories with < 3 AC: {short(thin)}"] if thin else []) + ([f"scenarios missing When/Then: {short(bad)}"] if bad else [])
+    if msgs:
+        return "FAIL", "; ".join(msgs)
+    return "PASS", f"{len(ac_count)} stories, {sum(ac_count.values())} AC, all scenarios have When/Then"
+
+
+AMBIGUOUS_RX = None
+
+
+def ambiguity_hits(name, number, text):
+    """Ambiguity words on one line, outside quotes, MoSCoW priority lines, glossary rows and 'so that' clauses."""
+    global AMBIGUOUS_RX
+    if AMBIGUOUS_RX is None:
+        AMBIGUOUS_RX = re.compile(r"(?i)(?<![\w-])(" + "|".join(re.escape(w) for w in AMBIGUOUS) + r")(?![\w-])")
+    if re.search(r"\*\*Priority:\*\*|^\s*\|\s*(Term|Don.t say)", text):
+        return []  # MoSCoW priority line; glossary
+    text = unicodedata.normalize("NFC", text)  # macOS and some editors write Vietnamese decomposed (NFD)
+    text = AMBIGUOUS_EXCEPTIONS.sub(" ", text)
+    text = re.sub('"[^"]*"|“[^”]*”', "", text)
+    text = re.sub(r"(?i)so that[^|]*", "", text)
+    return [f"{name}:{number} '{m.group(0)}'" for m in AMBIGUOUS_RX.finditer(text)]
+
+
+# --------------------------------------------------------------------------- ad-hoc use (MANUAL §1a)
+
+ADHOC_BANNER = re.compile(r"(?i)ad-hoc draft|bản nháp ad-hoc")
+# Skills that run ad-hoc: the template their output follows (relative to templates/).
+ADHOC_STAGES = {
+    "ba-intake": "01-intake.md", "ba-elicit": "02-questions.md", "ba-scope": "03-scope.md", "ba-model": "04-model.md",
+    "ba-stories": "05-stories.md", "ba-ux": "06-ux.md", "ba-spec": "07-spec.md", "ba-review": "08-review.md",
+    "ba-docs": "docs/<brd|urd|user-guide>.md", "ba-uat": "handoff/qa-pack.md",
+    "ba-handoff": "handoff/<agent-brief|qa-pack>.md", "ba-discover": "knowledge/<page>.md",
+}
+# Skills that need a feature's state, and what to use instead.
+PIPELINE_ONLY = {
+    "ba-start": "it creates a feature; for a one-off piece of work just name the skill you need (stories, spec…)",
+    "ba-next": "it reads a feature's progress; ad-hoc work has no next step - ask for the skill you need",
+    "ba-refine": "it needs the team's estimates and the feature's Definition of Ready; for a quick INVEST check of "
+                 "some stories use ba-review ad-hoc",
+    "ba-release": "it reconciles a feature's scope with its RTM; for release notes from a list use ba-docs ad-hoc "
+                  "(user-guide) or ask for a draft in chat",
+    "ba-change": "it measures a change against an approved feature; without one, describe the change and use "
+                 "ba-scope or ba-spec ad-hoc",
+    "ba-audit": "it reads a feature's audit trail; ad-hoc work is not logged",
+    "ba-profile": "it changes the project's profiles (governed workspace files)",
+    "ba-step": "it runs a stage a feature's approach adds",
+}
+
+
+def adhoc_settings(root):
+    config = load_config(root)
+    usage = str(config.get("usage", "ask")).lower()
+    return {"usage": usage if usage in ("ask", "pipeline", "adhoc") else "ask",
+            "allowed": config.get("allow_adhoc", True) is not False,
+            "dir": str(config.get("adhoc_dir") or "adhoc").strip("/\\") or "adhoc"}
+
+
+def cmd_adhoc(root, args):
+    """Ad-hoc use: is it allowed here, which skills run ad-hoc, and the file a draft goes to."""
+    s = adhoc_settings(root)
+    req = load_config(root)["requirements_dir"].strip("/\\")
+    if s["dir"] == req or s["dir"].startswith(req + "/") or s["dir"].startswith(req + "\\"):
+        print(f"FAIL  adhoc_dir '{s['dir']}' is inside {req}/ - ad-hoc drafts never live in a feature; change "
+              f".ba/config.json -> adhoc_dir")
+        return 1
+    if not args.skill:
+        print(f"usage default: {s['usage']} (ask = one question when the request doesn't say)")
+        print(f"ad-hoc: {'allowed' if s['allowed'] else 'turned off for this project (allow_adhoc: false)'}")
+        print(f"drafts go to: {s['dir']}/")
+        print(f"ad-hoc skills: {', '.join(ADHOC_STAGES)}")
+        print(f"workflow only: {', '.join(PIPELINE_ONLY)}")
+        return 0
+    skill = args.skill if args.skill.startswith("ba-") else "ba-" + args.skill
+    if not s["allowed"]:
+        print(f"REFUSED  ad-hoc use is turned off for this project (.ba/config.json -> allow_adhoc: false, a decision of "
+              f"the PO or business owner). Use the workflow: /ba-start, then {skill}.")
+        return 1
+    if skill in PIPELINE_ONLY:
+        print(f"REFUSED  {skill} runs only in the workflow: {PIPELINE_ONLY[skill]}.")
+        return 1
+    if skill not in ADHOC_STAGES:
+        print(f"FAIL  unknown skill '{args.skill}'. Ad-hoc skills: {', '.join(ADHOC_STAGES)}")
+        return 1
+    topic = slugify(args.topic or "")[:50].strip("-") or "draft"
+    base = f"{datetime.date.today().isoformat()}-{skill}-{topic}"
+    folder = root / s["dir"]
+    path, n = folder / f"{base}.md", 2
+    while path.exists():
+        path, n = folder / f"{base}-{n}.md", n + 1
+    rel = path.relative_to(root).as_posix()
+    print(f"file: {rel}")
+    print(f"template: templates/adhoc.md (frame), then templates/{ADHOC_STAGES[skill]} (sections)")
+    print(f"check: {ba_command(TOOLS_DIR / 'ba.py')} check --file {rel}")
+    print(f"rules: MANUAL §1a - inputs as SRC- rows, open points as Q-/A- in the file, no feature files touched")
+    return 0
+
+
+class SingleFile(Feature):
+    """One markdown file checked on its own (an ad-hoc draft, or any document the BA points at)."""
+
+    def __init__(self, path):  # noqa: super().__init__ reads a whole feature folder
+        self.folder = path.parent
+        self.paths = {path.name: path}
+        self.docs = {path.name: path.read_text(encoding="utf-8-sig").splitlines()}
+
+
+def check_file(root, target, only):
+    path = Path(target)
+    path = path if path.is_absolute() else (root / path)
+    if not path.is_file():
+        print(f"FAIL  setup: no file {target}")
+        return 1
+    doc = SingleFile(path)
+    name = path.name
+    lines = doc.docs[name]
+    failed = False
+
+    def report(check, level, detail):
+        nonlocal failed
+        failed = failed or level == "FAIL"
+        print(f"{level:<5} {check}: {detail}")
+
+    def want(check):
+        return not only or check in only
+
+    try:
+        inside = path.resolve().relative_to(requirements_dir(root).resolve())
+    except ValueError:
+        inside = None
+    if want("adhoc"):
+        if inside is not None:
+            report("adhoc", "WARN", f"{name} is inside a feature folder - use 'ba check {inside.parts[0]}' for a feature")
+        elif not any(ADHOC_BANNER.search(l) for l in lines[:12]):
+            report("adhoc", "WARN", "no 'Ad-hoc draft' banner in the first lines - readers may take it for approved "
+                                    "work (templates/adhoc.md)")
+        else:
+            report("adhoc", "PASS", "marked as an ad-hoc draft")
+    if want("ids"):
+        defined = defined_ids(doc)
+        refs = {}
+        for _, number, text, _ in doc.lines(include_code=True):
+            for ident in ID_RX.findall(text):
+                refs.setdefault(ident, f"{name}:{number}")
+        missing = sorted(i for i in refs if i not in defined)
+        report("ids", "FAIL" if missing else "PASS",
+               f"{len(missing)} referenced but never defined in the file: {short([f'{i} ({refs[i]})' for i in missing], 8)}"
+               if missing else f"{len(refs)} IDs referenced, all defined in the file")
+    if want("ranges"):
+        rx = re.compile(r"\b([A-Z]{1,3})-\d{2,3}\s*(" + ELLIPSIS + r"|\.\.\.?|\bto\b)\s*\1-\d{2,3}")
+        hits = [f"{name}:{no}" for _, no, t, _ in doc.lines() if rx.search(t)]
+        report("ranges", "WARN" if hits else "PASS", f"{len(hits)} ID ranges (list IDs explicitly): {short(hits)}"
+               if hits else "no ID ranges")
+    if want("gherkin"):
+        if any(re.match(r"^##\s+US-\d", l) or re.match(r"^\s*Scenario( Outline)?:", l) for l in lines):
+            report("gherkin", *gherkin_result(name, lines))
+        else:
+            report("gherkin", "PASS", "no stories or scenarios in this file")
+    if want("tables"):
+        hits = [f"{name}:{t['line']}" for t in doc.tables(name) if ID_RX.search(" ".join(t["header"]))]
+        report("tables", "WARN" if hits else "PASS",
+               f"{len(hits)} table headers contain data (use '| Item | Detail |' header): {short(hits)}" if hits
+               else "no malformed table headers")
+    if want("ambiguity"):
+        hits = []
+        for _, number, text, sec in doc.lines():
+            if re.match(r"(?i)^(inputs|nguồn|open questions|questions|câu hỏi)", sec):
+                continue  # the BA's own words and the questions quote problems on purpose
+            hits += ambiguity_hits(name, number, text)
+        report("ambiguity", "WARN" if hits else "PASS",
+               f"{len(hits)} hits - rewrite or justify: {short(hits, 10)}" if hits else "no ambiguity words outside "
+               "quotes, priorities, inputs and questions")
+    return 1 if failed else 0
+
+
 def run_checks(root, slug, only):
     folder = requirements_dir(root) / slug
     if not folder.is_dir():
@@ -1160,35 +1360,7 @@ def run_checks(root, slug, only):
         if not stories:
             report("gherkin", "WARN", "no 05-stories.md yet")
         else:
-            ac_count, bad, story = {}, [], None
-            scenario, has_when, has_then = None, False, False
-
-            def close():
-                if scenario and not (has_when and has_then):
-                    bad.append(scenario)
-            for number, text in enumerate(feature.docs[stories], start=1):
-                m = re.match(r"^##\s+(US-\d{2,3})", text)
-                if m:
-                    close()
-                    scenario, story = None, m.group(1)
-                    ac_count[story] = 0
-                    continue
-                if re.match(r"^\s*#\s+AC-\d", text) and story:
-                    ac_count[story] += 1
-                if re.match(r"^\s*Scenario( Outline)?:", text):
-                    close()
-                    scenario, has_when, has_then = f"{stories}:{number}", False, False
-                if re.match(r"^\s*When\b", text):
-                    has_when = True
-                if re.match(r"^\s*Then\b", text):
-                    has_then = True
-            close()
-            thin = [f"{s} ({n})" for s, n in ac_count.items() if n < 3]
-            msgs = ([f"stories with < 3 AC: {short(thin)}"] if thin else []) + ([f"scenarios missing When/Then: {short(bad)}"] if bad else [])
-            if msgs:
-                report("gherkin", "FAIL", "; ".join(msgs))
-            else:
-                report("gherkin", "PASS", f"{len(ac_count)} stories, {sum(ac_count.values())} AC, all scenarios have When/Then")
+            report("gherkin", *gherkin_result(stories, feature.docs[stories]))
 
     # tables
     if want("tables"):
@@ -1198,20 +1370,13 @@ def run_checks(root, slug, only):
 
     # ambiguity
     if want("ambiguity"):
-        rx = re.compile(r"(?i)(?<![\w-])(" + "|".join(re.escape(w) for w in AMBIGUOUS) + r")(?![\w-])")
         hits = []
         for name, number, text, _ in feature.lines():
             if name.startswith(("08-", "02-")):
                 continue  # review and question log quote problems on purpose
             if name.startswith("01-") and re.search(r"\bSRC-\d", text):
                 continue  # intake records the business's own words
-            if re.search(r"\*\*Priority:\*\*|^\s*\|\s*(Term|Don.t say)", text):
-                continue  # MoSCoW priority line; glossary
-            text = unicodedata.normalize("NFC", text)  # macOS and some editors write Vietnamese decomposed (NFD)
-            text = AMBIGUOUS_EXCEPTIONS.sub(" ", text)
-            text = re.sub('"[^"]*"|“[^”]*”', "", text)
-            text = re.sub(r"(?i)so that[^|]*", "", text)
-            hits += [f"{name}:{number} '{m.group(0)}'" for m in rx.finditer(text)]
+            hits += ambiguity_hits(name, number, text)
         report("ambiguity", "WARN" if hits else "PASS",
                f"{len(hits)} hits - rewrite or justify: {short(hits, 10)}" if hits else
                "no ambiguity words outside quotes, priorities and recorded source wording")
@@ -3119,8 +3284,10 @@ def main(argv=None):
     parser.add_argument("--root", help="project root (default: auto-detect)")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_check = sub.add_parser("check", help="mechanical quality checks for one feature")
-    p_check.add_argument("feature")
+    p_check = sub.add_parser("check", help="mechanical quality checks for one feature, or one file with --file")
+    p_check.add_argument("feature", nargs="?")
+    p_check.add_argument("--file", help="check one markdown file on its own (an ad-hoc draft): adhoc,ids,ranges,"
+                                        "gherkin,tables,ambiguity")
     p_check.add_argument("--only", help="comma-separated: status,ids,ranges,register,ground,gherkin,tables,ambiguity,"
                                         "open,governance,rtm,handoff,docs,gates,audit")
 
@@ -3135,6 +3302,10 @@ def main(argv=None):
     p_status.add_argument("feature")
     p_status.add_argument("--html", help="write a one-page HTML dashboard to this path")
     p_status.add_argument("--lang", choices=sorted(LABELS), help="label language (default: the feature's Language)")
+
+    p_adhoc = sub.add_parser("adhoc", help="ad-hoc use: settings, which skills run ad-hoc, and the file a draft goes to")
+    p_adhoc.add_argument("skill", nargs="?", help="the skill to run ad-hoc (ba-stories, stories, ...)")
+    p_adhoc.add_argument("--topic", help="a few words for the file name")
 
     p_where = sub.add_parser("where", help="which copy of the workflow this project uses (installed .ba/ or this "
                                            "package, e.g. the Kiro Power), and the command and paths to use")
@@ -3215,12 +3386,16 @@ def main(argv=None):
     if args.command == "version":
         print(version_text())
         return 0
-    simple = {"rtm": cmd_rtm, "kpi": cmd_kpi, "status": cmd_status, "export": cmd_export, "discover": cmd_discover,
+    simple = {"adhoc": cmd_adhoc, "rtm": cmd_rtm, "kpi": cmd_kpi, "status": cmd_status, "export": cmd_export, "discover": cmd_discover,
               "approve": cmd_approve, "where": cmd_where}
     if args.command in simple:
         return simple[args.command](root, args)
     if args.command == "check":
         only = [x for x in re.split(r"\s*,\s*", args.only or "") if x]
+        if args.file:
+            return check_file(root, args.file, only)
+        if not args.feature:
+            parser.error("check needs a feature, or --file <path>")
         return run_checks(root, args.feature, only)
     if args.command == "turn":
         return cmd_turn(root, args)

@@ -62,6 +62,34 @@ short question instead of guessing. Naming the stage always works.
 Each stage ends with **Done**, **Needs your decision** and **Next step** (the exact command); `ba-next` tells you
 the single best next action at any time. The AI suggests the next stage but doesn't start it on its own.
 
+### Use one skill on its own (ad-hoc)
+
+Not every request needs the whole workflow. Say **"ad-hoc"** (or *"just draft"*, *"no workflow"*, *"làm nhanh"*) and
+give the input in the same message:
+
+- *"Ad-hoc: write user stories for this"* + the pasted text
+- *"/ba-spec ad-hoc — business rules and fields for the screen in this screenshot"*
+- *"Review this BRD"* + a file — the review is a defect list, not a gate
+- *"Ad-hoc: test cases for these acceptance criteria"* (`ba-uat` designs tests; it never writes results)
+
+The AI runs that one skill: no feature folder, no stage card, no prerequisites, no gates, nothing in the audit trail.
+The draft goes to `adhoc/<date>-<skill>-<topic>.md` and the chat. It is marked *Ad-hoc draft — not reviewed, not
+approved*, lists your inputs as `SRC-` rows, keeps the content rules (no invented facts — gaps become questions and
+assumptions in the draft; Gherkin with ≥ 3 AC; no vague words) and is checked with `ba check --file`. It never
+changes a feature's files; it may read one you point at.
+
+Twelve skills run ad-hoc: intake, elicit, scope, model, stories, UX, spec, review, docs, UAT (test design), handoff
+(Lite) and discover. Start, next, refine, release, change, audit, profile and step need a feature; the AI says so and
+offers an alternative. Details: `.ba/core/reference/adhoc.md`.
+
+**When the request doesn't say** which way (a feature is in progress and you type *"/ba-stories"* + a text), the AI
+follows `.ba/config.json` → `usage`: `ask` (default — one question: *"Ad-hoc draft, or part of feature X?"*),
+`pipeline` or `adhoc`. Naming a feature or saying "ad-hoc" always wins. A project can turn ad-hoc off with
+`"allow_adhoc": false` (the PO's or business owner's decision, e.g. on a controlled project).
+
+**From draft to feature:** give the draft to `/ba-intake <feature>` as a source. The workflow re-checks everything it
+takes from it; nothing in a draft counts as approved.
+
 ## 4. The journey
 
 **Define** — from raw material to approved requirements:
@@ -253,6 +281,8 @@ non-functional need · `MSG` message · `SCR` screen · `TS` test scenario · `C
 - **Quality bar and human gates:** copy and edit `checklists/quality-rubric.md`; change which gates are human per
   mode in `.ba/config.json` → `"human_gates": {"standard": [3, 8, 9, 11]}`.
 - **AI model on record:** `.ba/config.json` → `"model": "<model name>"` (or the `BA_MODEL` environment variable).
+- **Ad-hoc use:** `.ba/config.json` → `"usage": "ask" | "pipeline" | "adhoc"` (what a request that names no feature
+  gets), `"allow_adhoc": false` to turn it off, `"adhoc_dir"` for the drafts' folder (never inside `requirements/`).
 - **Glossary:** your organisation's terms in `.ba/local/glossary.md` on day one.
 - **Kinds of work:** `ba-profile new` or `ba-profile install <name>`.
 
@@ -271,6 +301,8 @@ non-functional need · `MSG` message · `SCR` screen · `TS` test scenario · `C
 |---------|-----|
 | `/ba-…` or `#ba-…` commands don't appear | Start a new chat/session; check `.claude/skills`, `.github/prompts`, `.cursor/commands`, `.gemini/commands`, `.kiro/steering` |
 | The AI doesn't follow the workflow | Ask it to *"read .ba/core/MANUAL.md and follow it"*; name the stage |
+| The AI makes me create a feature for a one-off task | Say *"ad-hoc"* in the request, or set `.ba/config.json` → `"usage": "adhoc"` if that is how you mostly work; `ba adhoc` shows the settings |
+| "ad-hoc use is turned off for this project" | `allow_adhoc` is `false` — the PO's or business owner's decision; use the workflow (`/ba-start`) or ask them |
 | `python` not found | Install Python 3.9+; on macOS/Linux use `python3` |
 | `ba check` shows FAIL | The line names the file and the problem; fix it, then `ba turn <feature>` |
 | "gate.passed … is a human gate" | Expected: the approver must approve. Record their decision (`D-`) and log the gate with their name and the evidence |

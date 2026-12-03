@@ -1,12 +1,19 @@
 ---
 name: ba-stories
-description: Write epics and user stories with Gherkin acceptance criteria, edge cases, priorities (MoSCoW), dependencies and a story map for a requirements feature in 05-stories.md. Use after modelling, or when the BA asks to create, split, refine or prioritise user stories / backlog items. Tiếng Việt: viết epic, user story và tiêu chí chấp nhận Gherkin.
+description: Write epics and user stories with Gherkin acceptance criteria, edge cases, priorities (MoSCoW), dependencies and a story map for a requirements feature in 05-stories.md. Use after modelling, or when the BA asks to create, split, refine or prioritise user stories / backlog items. Tiếng Việt: viết epic, user story và tiêu chí chấp nhận Gherkin. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature.
 ---
 
 # /ba-stories — Backlog that can be built and tested
 
 > **Start:** `ba context <slug> ba-stories` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "5 Stories"`.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-stories --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** what the feature must do, and for whom — ask
+> if it is missing. **Keep:** INVEST, ≥ 3 Gherkin AC per story (happy, alternative, failure), priorities proposed as
+> *PO to decide*. **Leave out:** estimates (never), the story map against a scope, the register. Details:
+> `reference/adhoc.md`.
 
 ## Steps
 

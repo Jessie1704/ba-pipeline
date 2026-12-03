@@ -1,8 +1,8 @@
 ---
 name: ba-elicit
-description: "Gap analysis and elicitation for a requirements feature. Systematically finds what is missing, vague or contradictory using 12 gap lenses, then produces prioritised questions grouped by stakeholder (ready to send), interview/workshop agendas, and records answers as decisions. Use after intake, when answers come back from stakeholders, or when the BA asks \"what am I missing?\". Tiếng Việt: tìm khoảng trống, đặt câu hỏi cho stakeholder theo từng người, ghi nhận câu trả lời."
+description: "Gap analysis and elicitation for a requirements feature. Systematically finds what is missing, vague or contradictory using 12 gap lenses, then produces prioritised questions grouped by stakeholder (ready to send), interview/workshop agendas, and records answers as decisions. Use after intake, when answers come back from stakeholders, or when the BA asks \"what am I missing?\". Tiếng Việt: tìm khoảng trống, đặt câu hỏi cho stakeholder theo từng người, ghi nhận câu trả lời. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -41,6 +41,13 @@ stage, then follow this playbook exactly.
 
 > **Start:** `ba context <slug> ba-elicit` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "2 Elicit"`.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-elicit --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** a request, notes or a draft to question — ask
+> if it is missing. **Keep:** the gap lenses and the grouping by who can answer, with options and a recommendation.
+> **Leave out:** answer forms, rounds and the register; answers the BA gives in the chat update the draft. Details:
+> `reference/adhoc.md`.
 
 ## Mode A — Hunt gaps (default)
 

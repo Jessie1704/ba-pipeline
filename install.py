@@ -45,6 +45,8 @@ def vtuple(text):
 
 
 PRODUCT = "BA Pipeline"
+# Ad-hoc use (MANUAL §1a): written into .ba/config.json when missing, so the settings are visible; never overwritten.
+ADHOC_DEFAULTS = {"usage": "ask", "allow_adhoc": True}
 
 
 def product(config):
@@ -486,6 +488,8 @@ def cmd_init(target, args):
                    "tools": tools})
     if args.model:
         config["model"] = args.model
+    for key, value in ADHOC_DEFAULTS.items():
+        config.setdefault(key, value)
     say("write", f".ba/config.json {json.dumps(config)}")
     write_config(target, config, args.dry_run)
     generate_adapters(target, tools, args.dry_run)
@@ -521,6 +525,8 @@ def cmd_update(target, args):
     copy_package(target, args.dry_run)
     ensure_local(target, args.dry_run)
     config.update({"product": PRODUCT, "ba_version": VERSION, "tools": tools})
+    for key, value in ADHOC_DEFAULTS.items():
+        config.setdefault(key, value)
     if args.model:
         config["model"] = args.model
     elif not config.get("model"):

@@ -3,7 +3,7 @@ name: ba-setup
 description: "Optional: pin a copy of BA Pipeline inside the open project (.ba/) so the project keeps one version whatever the power's version is, and write Kiro steering files and AGENTS.md; also updates a pinned copy. Not needed to start - the power runs the workflow from its own package. Use when the BA asks to install, pin, update or upgrade the workflow in the project, or the team also uses other AI tools on it. Tiếng Việt: (tuỳ chọn) cài cố định BA Pipeline vào dự án hoặc cập nhật bản đã cài."
 compatibility: Needs Python 3.9 or newer (python or python3) and permission to run it.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # ba-setup — pin the workflow inside the project (optional)

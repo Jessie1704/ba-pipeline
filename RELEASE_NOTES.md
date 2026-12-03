@@ -1,3 +1,75 @@
+# BA Pipeline 1.1.0 — release notes
+
+**Date:** 2026-12-03 · **Tag:** `v1.1.0` · **Upgrades from:** 1.0.0, BA Guardian Angel 1.x and BA Copilot 0.x ·
+Tiếng Việt bên dưới.
+
+## Highlights
+
+- **Use one skill on its own (ad-hoc).** Say *"ad-hoc"* and give the input: *"Ad-hoc: write user stories for this"*,
+  *"review this BRD"*, *"test cases for these AC"*. The AI runs that skill without a feature, stage order or gates,
+  and writes a marked draft to `adhoc/` and the chat. The content rules stay — gaps become questions in the draft,
+  Gherkin has at least three AC, vague words are flagged — and `ba check --file` checks the draft.
+- **12 skills run ad-hoc:** intake, elicit, scope, model, stories, UX, spec, review, docs, UAT test design, handoff
+  (Lite), discover. Start, next, refine, release, change, audit, profile and step need a feature.
+- **When a request doesn't say which way,** the AI asks once (`.ba/config.json` → `usage`: `ask` by default, or
+  `pipeline` / `adhoc`). A project can turn ad-hoc off with `allow_adhoc: false`.
+- **From draft to feature:** give the draft to `/ba-intake` as a source; the workflow re-checks it.
+- **221 tests** (19 new).
+
+## Upgrading
+
+- **Kiro Power:** Powers → BA Pipeline → *Check for updates* → *Install updates*.
+- **Installed copy:** `python ba-pipeline/install.py update --target <project>` (adds `usage: ask` and
+  `allow_adhoc: true` to `.ba/config.json` if they are missing; your values are kept). Start a new chat session so the
+  AI tool loads the new instructions.
+
+## Known limitations
+
+- Ad-hoc drafts are not in the audit trail by design: who asked for what is not recorded until a draft enters a
+  feature through `/ba-intake`.
+- Whether the AI recognises "ad-hoc" in every phrasing depends on the tool; naming it ("ad-hoc", "làm nhanh") or the
+  feature always works.
+- Earlier limitations (no field experience yet, the Kiro Power not yet run by the maintainers inside Kiro, the tools
+  detect but can't prove a spoken approval) still apply — see 1.0.0 below.
+
+---
+
+# BA Pipeline 1.1.0 — ghi chú phát hành (tiếng Việt)
+
+**Ngày:** 03/12/2026 · **Tag:** `v1.1.0` · **Nâng cấp từ:** 1.0.0, BA Guardian Angel 1.x và BA Copilot 0.x
+
+## Điểm chính
+
+- **Dùng lẻ một skill (ad-hoc).** Nói *"ad-hoc"* hoặc *"làm nhanh"* và đưa input: *"Ad-hoc: viết user story cho đoạn
+  này"*, *"review giúp BRD này"*, *"viết test case cho các AC này"*. AI chạy đúng skill đó, không cần feature, không
+  theo thứ tự stage, không có cổng, và ghi bản nháp có đánh dấu vào `adhoc/` và chat. Quy tắc nội dung vẫn giữ — chỗ
+  thiếu thành câu hỏi trong bản nháp, Gherkin ít nhất ba AC, từ mơ hồ bị cảnh báo — và `ba check --file` kiểm tra bản
+  nháp.
+- **12 skill dùng lẻ được:** intake, elicit, scope, model, stories, UX, spec, review, docs, thiết kế test UAT, handoff
+  (Lite), discover. Start, next, refine, release, change, audit, profile và step cần có feature.
+- **Khi yêu cầu không nói rõ,** AI hỏi một câu (`.ba/config.json` → `usage`: mặc định `ask`, hoặc `pipeline` /
+  `adhoc`). Dự án có thể tắt ad-hoc bằng `allow_adhoc: false`.
+- **Từ bản nháp vào feature:** đưa bản nháp cho `/ba-intake` như một nguồn; quy trình kiểm tra lại.
+- **221 test** (19 test mới).
+
+## Nâng cấp
+
+- **Kiro Power:** Powers → BA Pipeline → *Check for updates* → *Install updates*.
+- **Bản đã cài vào dự án:** `python ba-pipeline/install.py update --target <dự-án>` (thêm `usage: ask` và
+  `allow_adhoc: true` vào `.ba/config.json` nếu chưa có; giá trị bạn đã đặt được giữ nguyên). Mở phiên chat mới để
+  công cụ AI nạp hướng dẫn mới.
+
+## Giới hạn đã biết
+
+- Bản nháp ad-hoc không ghi vào audit trail (chủ ý): ai yêu cầu gì chỉ được ghi lại khi bản nháp vào feature qua
+  `/ba-intake`.
+- AI có nhận ra "ad-hoc" trong mọi cách diễn đạt hay không tuỳ công cụ; nói rõ ("ad-hoc", "làm nhanh") hoặc nêu tên
+  feature thì luôn đúng.
+- Các giới hạn của 1.0.0 (chưa dùng thực tế, power chưa được chạy thử trong Kiro bởi người phát triển, công cụ phát
+  hiện nhưng không chứng minh được một phê duyệt bằng lời) vẫn còn — xem bên dưới.
+
+---
+
 # BA Pipeline 1.0.0 — release notes
 
 **Date:** 2026-11-12 · **Tag:** `v1.0.0` · **Upgrades from:** BA Guardian Angel 1.x and BA Copilot 0.x · Tiếng Việt bên

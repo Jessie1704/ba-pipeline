@@ -1,8 +1,8 @@
 ---
 name: ba-uat
-description: "Testing, UAT and business acceptance for a built feature — check the AC → test links in the live RTM, support testers with the rules and expected results, triage every discrepancy as a defect, requirement gap or change request, prepare and record UAT scenarios with evidence in 11-uat.md, and prepare the acceptance decision for the approver. Use when a build is ready to test, when UAT with business users is organised, or when acceptance evidence must be consolidated. Tiếng Việt: kiểm thử, UAT và nghiệm thu — phân loại defect / requirement gap / change request, ghi kết quả có bằng chứng, chuẩn bị quyết định nghiệm thu."
+description: "Testing, UAT and business acceptance for a built feature — check the AC → test links in the live RTM, support testers with the rules and expected results, triage every discrepancy as a defect, requirement gap or change request, prepare and record UAT scenarios with evidence in 11-uat.md, and prepare the acceptance decision for the approver. Use when a build is ready to test, when UAT with business users is organised, or when acceptance evidence must be consolidated. Tiếng Việt: kiểm thử, UAT và nghiệm thu — phân loại defect / requirement gap / change request, ghi kết quả có bằng chứng, chuẩn bị quyết định nghiệm thu. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -42,6 +42,12 @@ stage, then follow this playbook exactly.
 > **Start:** `ba context <slug> ba-uat`, then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "11 Test/UAT"`.
 > **Human gate** in every mode: the acceptance decision belongs to the approver named in *Governance*.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-uat --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** acceptance criteria or stories — ask if it is
+> missing. **Keep:** test scenarios and cases (`TS-`) with steps, data and expected results. **Leave out:** results,
+> the RTM and the acceptance decision — never write a result. Details: `reference/adhoc.md`.
 
 **Never write `Pass` (or any result) without a real run.** Test results come from QA, UAT results from the
 business users, each with an evidence link and the name of who recorded it. You do not set defect severity and you

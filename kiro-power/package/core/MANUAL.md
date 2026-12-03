@@ -23,7 +23,8 @@ Needed: read/write files and run `ba`. Used when present: slash commands, sub-ag
 **Routing — the BA doesn't need the command.** Map what the BA says to a stage with the table in
 `reference/routing.md` (English and Vietnamese examples). If two stages fit, or the request could write files in
 the wrong place, ask **one** question with 2–3 options ("Record these as answers (ba-elicit) or as a change request
-(ba-change)?") — never start a stage on a guess. A request that names a stage wins.
+(ba-change)?") — never start a stage on a guess. A request that names a stage wins. First decide **pipeline or
+ad-hoc** (§1a).
 
 ## 1. The workflow
 
@@ -75,13 +76,39 @@ stage or document no profile or override (`O-NN`) defines. If the approach is *P
 **Scope changes before approval** (after the Scope gate, before handoff approval): a changed `IS-` needs the PO
 to re-confirm (`D-`, `approval.recorded`, `gate.reopened`). After handoff approval, use `/ba-change`.
 
+## 1a. Two ways to work: pipeline and ad-hoc
+
+**Pipeline** — the workflow above: a feature in `requirements/<slug>/`, stage cards, gates, `ba turn`, audit trail.
+**Ad-hoc** — one skill on its own, on what the BA gives at the time (pasted text, files, a feature file to read):
+no feature, no stage card, no prerequisites, no gates, no `ba turn`, no audit trail.
+
+**Which one.** A named feature → pipeline. "ad-hoc", "làm nhanh", "không cần quy trình", or a project with no
+feature yet → ad-hoc. Otherwise `.ba/config.json` → `usage`: `ask` (default — one question: *"Ad-hoc draft, or part
+of feature `<slug>`?"*), `pipeline` or `adhoc`. `ba adhoc` prints the settings. `allow_adhoc: false` (the PO's or
+business owner's decision) turns ad-hoc off: offer the workflow.
+
+**Ad-hoc keeps the content rules** — §4 rules 1 (open points become `Q-`/`A-` in the draft), 5, 6, 7, 9 and every
+§4a guardrail except the log (10); a profile's section applies when the BA names the kind of system. It leaves out
+foundations (missing ones are questions), governance, the register files, gates and `ba turn`.
+
+**Ad-hoc never writes in a feature.** It may read a feature's files the BA points at; it writes only its draft:
+`ba adhoc <skill> --topic "<words>"` gives the file (in `adhoc/`, never under `requirements/`), framed by
+`templates/adhoc.md` — the *Ad-hoc draft — not reviewed, not approved* banner, inputs as `SRC-` rows, the skill's
+sections, open questions and assumptions. Show it in the chat too (chat only if the BA says not to save). Run
+`ba check --file <path>` and fix its FAILs. Skills that run ad-hoc, their minimum input and what they leave out:
+`reference/adhoc.md`; start, next, refine, release, change, audit, profile and step run only in the pipeline.
+
+**From ad-hoc to the pipeline.** A draft is never approved work: give it to `/ba-intake` as a source, and the stages
+re-derive and re-check what they take from it.
+
 ## 2. Where things live
 
 `requirements/<slug>/`: `_status.md` (single source of truth: progress, gates, governance, decisions),
 `sources/` (raw inputs, never edited), `01-intake.md` … `12-release.md`, `02-closed.md` (archived questions),
 `rtm.md` (live traceability matrix, built by `ba rtm`), `answers/` (answer forms in progress), `ux/`, `handoff/`,
 `_audit/events.jsonl` (never edit). Exports (`ba export`, `ba status --html`) go to `exports/`, outside features.
-`.ba/core/` is replaced on update — never edit it; the project's own files go in `.ba/local/`.
+`.ba/core/` is replaced on update — never edit it; the project's own files go in `.ba/local/`. Ad-hoc drafts (§1a)
+go in `adhoc/`, outside features and the audit trail.
 Create features with `/ba-start`, never by hand.
 
 ## 3. IDs

@@ -2,7 +2,7 @@
 name: ba-refine
 description: "Backlog refinement and sprint preparation for a handed-off feature — prepare the stories and open questions, let the PO explain value and order, let Dev/Tech Lead check feasibility and dependencies and QA check testability, record the team's split and estimate, and check the Definition of Ready per story in 10-refinement.md. Use after handoff when stories go into a sprint, when a story is too big for one sprint, or when the BA asks \"are these stories ready?\". Tiếng Việt: refinement và chuẩn bị sprint — kiểm tra Definition of Ready, tách story, ghi ước lượng của team."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -42,6 +42,10 @@ stage, then follow this playbook exactly.
 > **Start:** `ba context <slug> ba-refine`, then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "10 Refine"`.
 > **Human gate** (standard and controlled modes): the team and the PO decide a story is Ready — you prepare it.
+>
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it needs the team's estimates and the Definition of
+> Ready — offer `ba-review` ad-hoc for an INVEST check. If the BA asked for it ad-hoc, say so in one line and offer
+> that.
 
 **You never estimate, never set priority or order, and never mark a story Ready.** Estimates come from the team,
 order from the PO; you record them with who said it (MANUAL §4a, guardrails 3–4).

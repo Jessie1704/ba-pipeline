@@ -61,6 +61,34 @@ lại một câu ngắn thay vì đoán. Gọi đúng tên stage thì luôn ch�
 Mỗi stage kết thúc bằng **Done**, **Needs your decision** và **Next step** (lệnh cụ thể); `ba-next` cho biết việc nên
 làm tiếp theo bất cứ lúc nào. AI đề xuất stage tiếp theo nhưng không tự chạy.
 
+### Dùng lẻ một skill (ad-hoc)
+
+Không phải yêu cầu nào cũng cần cả quy trình. Nói **"ad-hoc"** (hoặc *"làm nhanh"*, *"dùng lẻ"*, *"không cần quy
+trình"*) và đưa input ngay trong cùng tin nhắn:
+
+- *"Ad-hoc: viết user story cho đoạn này"* + nội dung dán vào
+- *"/ba-spec ad-hoc — quy tắc nghiệp vụ và trường dữ liệu cho màn hình trong ảnh này"*
+- *"Review giúp BRD này"* + file — kết quả là danh sách lỗi, không phải cổng duyệt
+- *"Làm nhanh: viết test case cho các AC này"* (`ba-uat` chỉ thiết kế test, không bao giờ ghi kết quả)
+
+AI chạy đúng skill đó: không tạo feature, không có thẻ stage, không kiểm tra điều kiện trước, không có cổng, không ghi
+audit trail. Bản nháp nằm ở `adhoc/<ngày>-<skill>-<chủ-đề>.md` và hiện luôn trong chat. Bản nháp có dòng *Bản nháp
+ad-hoc — chưa review, chưa duyệt*, liệt kê input dưới dạng dòng `SRC-`, giữ quy tắc nội dung (không bịa — chỗ thiếu
+thành câu hỏi và giả định ngay trong bản nháp; Gherkin ≥ 3 AC; không dùng từ mơ hồ) và được kiểm tra bằng
+`ba check --file`. Ad-hoc không bao giờ sửa file của feature; chỉ được đọc file bạn chỉ định.
+
+12 skill dùng lẻ được: intake, elicit, scope, model, stories, UX, spec, review, docs, UAT (thiết kế test), handoff
+(Lite) và discover. Các skill start, next, refine, release, change, audit, profile và step cần có feature; AI sẽ nói
+rõ và gợi ý cách khác. Chi tiết: `.ba/core/reference/adhoc.md`.
+
+**Khi yêu cầu không nói rõ** (đang có feature dở và bạn gõ *"/ba-stories"* + một đoạn văn), AI làm theo
+`.ba/config.json` → `usage`: `ask` (mặc định — hỏi một câu: *"Làm nhanh (ad-hoc) hay đưa vào feature X?"*),
+`pipeline` hoặc `adhoc`. Nêu tên feature hoặc nói "ad-hoc" thì luôn được ưu tiên. Dự án có thể tắt ad-hoc bằng
+`"allow_adhoc": false` (do PO hoặc business owner quyết, ví dụ dự án controlled).
+
+**Từ bản nháp vào feature:** đưa bản nháp cho `/ba-intake <feature>` như một nguồn. Quy trình kiểm tra lại mọi thứ lấy
+từ đó; không có gì trong bản nháp được coi là đã duyệt.
+
 ## 4. Hành trình
 
 **Định nghĩa (Define)** — từ nguyên liệu thô đến requirements được duyệt:
@@ -237,6 +265,8 @@ trong phạm vi · `US` story · `AC` tiêu chí chấp nhận (`AC-021.3` = sto
 - **Tiêu chuẩn chất lượng và cổng con người:** sửa bản chép của `checklists/quality-rubric.md`; đổi cổng nào do con
   người đóng theo chế độ trong `.ba/config.json` → `"human_gates": {"standard": [3, 8, 9, 11]}`.
 - **Ghi lại model AI:** `.ba/config.json` → `"model": "<tên model>"` (hoặc biến môi trường `BA_MODEL`).
+- **Dùng lẻ (ad-hoc):** `.ba/config.json` → `"usage": "ask" | "pipeline" | "adhoc"` (cách xử lý yêu cầu không nêu
+  feature), `"allow_adhoc": false` để tắt, `"adhoc_dir"` cho thư mục bản nháp (không bao giờ nằm trong `requirements/`).
 - **Glossary:** thuật ngữ của tổ chức trong `.ba/local/glossary.md` ngay từ ngày đầu.
 - **Loại công việc:** `ba-profile new` hoặc `ba-profile install <tên>`.
 
@@ -255,6 +285,8 @@ trong phạm vi · `US` story · `AC` tiêu chí chấp nhận (`AC-021.3` = sto
 |--------|------------|
 | Không thấy lệnh `/ba-…` hoặc `#ba-…` | Mở phiên mới; kiểm tra `.claude/skills`, `.github/prompts`, `.cursor/commands`, `.gemini/commands`, `.kiro/steering` |
 | AI không theo quy trình | Bảo AI *"đọc .ba/core/MANUAL.md và làm theo"*; nêu tên stage |
+| AI bắt tạo feature cho một việc lẻ | Nói *"ad-hoc"* hoặc *"làm nhanh"* trong yêu cầu, hoặc đặt `.ba/config.json` → `"usage": "adhoc"` nếu bạn chủ yếu dùng lẻ; `ba adhoc` cho xem cài đặt |
+| "ad-hoc use is turned off for this project" | `allow_adhoc` đang là `false` — do PO hoặc business owner quyết; dùng quy trình (`/ba-start`) hoặc hỏi họ |
 | Không tìm thấy `python` | Cài Python 3.9+; trên macOS/Linux dùng `python3` |
 | `ba check` báo FAIL | Dòng báo lỗi nêu file và vấn đề; sửa rồi chạy `ba turn <feature>` |
 | "gate.passed … is a human gate" | Đúng như thiết kế: người phê duyệt phải duyệt. Ghi quyết định của họ (`D-`) rồi ghi cổng kèm tên họ và bằng chứng |

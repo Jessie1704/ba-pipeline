@@ -1,8 +1,8 @@
 ---
 name: ba-handoff
-description: "Generate role-specific deliverables from a reviewed requirements feature — PO approval one-pager, AI coding agent build brief, QA test pack, designer brief (UI features), plain-language team summary, traceability and the live RTM — in requirements/<slug>/handoff/, plus Excel and dashboard copies for stakeholders. Optionally push stories to Jira/Azure DevOps if a connector is available. Use when review has passed, or when the BA asks to \"hand off\", \"package\", \"send to dev/PO/QA\". Tiếng Việt: bàn giao — gói tài liệu cho PO, dev/AI agent, QA, designer, team; RTM; xuất Excel."
+description: "Generate role-specific deliverables from a reviewed requirements feature — PO approval one-pager, AI coding agent build brief, QA test pack, designer brief (UI features), plain-language team summary, traceability and the live RTM — in requirements/<slug>/handoff/, plus Excel and dashboard copies for stakeholders. Optionally push stories to Jira/Azure DevOps if a connector is available. Use when review has passed, or when the BA asks to \"hand off\", \"package\", \"send to dev/PO/QA\". Tiếng Việt: bàn giao — gói tài liệu cho PO, dev/AI agent, QA, designer, team; RTM; xuất Excel. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -41,6 +41,12 @@ stage, then follow this playbook exactly.
 
 > **Start:** `ba context <slug> ba-handoff` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "9 Handoff"`.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-handoff --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** stories and spec — ask if it is missing.
+> **Keep:** the agent brief or the QA pack, *Lite*. **Leave out:** the PO approval and traceability to goals.
+> Details: `reference/adhoc.md`.
 
 ## Pre-check
 - `08-review.md` verdict is **Pass**. If not, say so, show the blocking defects, and only continue if

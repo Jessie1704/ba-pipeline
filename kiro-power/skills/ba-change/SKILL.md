@@ -2,7 +2,7 @@
 name: ba-change
 description: "Handle a change request against an existing requirements feature at any stage, from drafting to after release — log it as CR-NN, run an impact analysis across scope, model, stories, spec, handoff packs, sprints, tests and the RTM, apply approved changes with versioning, and send each part back to the right control point. Use when a stakeholder asks to add, remove or modify something, when UAT finds a requirement gap, or when a sprint question changes behaviour. Tiếng Việt: quản lý thay đổi (CR) — phân tích tác động, quay lại đúng điểm kiểm soát."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -38,6 +38,10 @@ stage, then follow this playbook exactly.
 ---
 
 # /ba-change — Controlled change with full impact view
+
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it measures a change against an approved feature —
+> offer `ba-scope` or `ba-spec` ad-hoc on the changed part. If the BA asked for it ad-hoc, say so in one line and
+> offer that.
 
 ## Steps
 

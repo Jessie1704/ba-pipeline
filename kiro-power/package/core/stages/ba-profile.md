@@ -5,6 +5,9 @@ description: Manage approach profiles — list available profiles, install a sug
 
 # /ba-profile — Define how each kind of work is analysed
 
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it changes the project's governed profiles. If the
+> BA asked for it ad-hoc, say so in one line and offer that.
+
 Profiles live in `profiles/`. Rules for anatomy, stage-plan values, extra stages, combining and overrides are
 in `profiles/README.md` — read it first every time.
 

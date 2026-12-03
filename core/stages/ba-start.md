@@ -5,6 +5,9 @@ description: Start a new requirements feature or resume an existing one. Triages
 
 # /ba-start — Start or resume a feature
 
+> **Ad-hoc:** this skill runs only in the pipeline (MANUAL §1a): it creates a feature — for one piece of work, name
+> the skill the BA needs (stories, spec…). If the BA asked for it ad-hoc, say so in one line and offer that.
+
 ## Steps
 
 1. **Detect intent.** List folders in `requirements/`.

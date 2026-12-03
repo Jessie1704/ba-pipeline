@@ -1,8 +1,8 @@
 ---
 name: ba-discover
-description: "Learn an existing system before (or between) features — for a BA joining a project that is already running, or before changing a legacy system. Builds a shared, sourced knowledge base in knowledge/<system>/ (system landscape and who knows what, current processes, business rules as they work today, key data, integrations, glossary, known problems, open questions) and a short onboarding brief, has the system owner confirm it, and lets every later feature cite it. Use when the BA says \"I'm new on this project\", \"how does the current system work?\", \"learn the existing system\", or before intake on a change to an existing system with little documentation. Tiếng Việt: tìm hiểu hệ thống đang chạy — BA mới vào dự án, xây kho kiến thức có nguồn về hệ thống cũ cho các feature sau dùng chung."
+description: "Learn an existing system before (or between) features — for a BA joining a project that is already running, or before changing a legacy system. Builds a shared, sourced knowledge base in knowledge/<system>/ (system landscape and who knows what, current processes, business rules as they work today, key data, integrations, glossary, known problems, open questions) and a short onboarding brief, has the system owner confirm it, and lets every later feature cite it. Use when the BA says \"I'm new on this project\", \"how does the current system work?\", \"learn the existing system\", or before intake on a change to an existing system with little documentation. Tiếng Việt: tìm hiểu hệ thống đang chạy — BA mới vào dự án, xây kho kiến thức có nguồn về hệ thống cũ cho các feature sau dùng chung. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -42,6 +42,13 @@ stage, then follow this playbook exactly.
 > **Start:** `ba discover <system>` (creates `knowledge/<system>/` from `templates/knowledge/` if it doesn't exist,
 > or prints its status and what is stale), then `ba context <any-feature> ba-discover` if a feature is in progress.
 > Events go to the workspace log: `ba audit event --type knowledge.updated --summary "<system>: …"` (no feature).
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-discover --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** documents or notes about the existing system —
+> ask if it is missing. **Keep:** landscape, processes, rules, data, glossary and open questions, status *Draft*.
+> **Leave out:** the shared `knowledge/<system>/` base and its verification (move the notes there with
+> `/ba-discover`). Details: `reference/adhoc.md`.
 
 The knowledge base describes **what is**, not what should be. It belongs to the system, not to a feature: several
 features and BAs read and extend it. Everything in it is sourced and dated like any requirement — an unverified

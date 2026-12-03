@@ -2,6 +2,12 @@
 
 Summary in MANUAL §10. `ba turn --gate` runs them at the end of a stage and logs the result.
 
+**One file on its own** — `ba check --file <path> [--only …]`, for an ad-hoc draft (MANUAL §1a) or any document:
+*adhoc* (the *Ad-hoc draft* banner in the first lines — WARN if missing; WARN if the file is inside a feature),
+*ids* (every ID referenced is defined in the file — inputs as `SRC-` rows, questions and assumptions as rows),
+*ranges*, *gherkin* (only if the file has stories or scenarios), *tables*, *ambiguity* (the *Inputs* and *Open
+questions* sections are exempt: they quote). Nothing is logged.
+
 `ba check <slug> [--only <check,check>]` checks in seconds:
 *status* (`_status.md` present, current, template-complete, Open-items snapshot equal to the register),
 *ids* (every referenced ID defined; `~~ID~~` defines a withdrawn one), *ranges* (History prose exempt),

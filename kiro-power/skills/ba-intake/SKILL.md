@@ -1,8 +1,8 @@
 ---
 name: ba-intake
-description: "Ingest raw inputs (meeting notes, transcripts, emails, tickets, screenshots, existing documents, pasted text) for a requirements feature and extract facts, actors, goals, pain points, constraints and contradictions into 01-intake.md, then determine the analysis approach (solution type profiles such as web app, mobile app, API, integration, batch, data, AI feature) that decides which stages run and which documents are produced. Use when the BA shares new material or says \"here are my notes\". Tiếng Việt: tiếp nhận ghi chú, email, tài liệu, ảnh chụp; trích xuất dữ kiện có nguồn, chọn hướng tiếp cận."
+description: "Ingest raw inputs (meeting notes, transcripts, emails, tickets, screenshots, existing documents, pasted text) for a requirements feature and extract facts, actors, goals, pain points, constraints and contradictions into 01-intake.md, then determine the analysis approach (solution type profiles such as web app, mobile app, API, integration, batch, data, AI feature) that decides which stages run and which documents are produced. Use when the BA shares new material or says \"here are my notes\". Tiếng Việt: tiếp nhận ghi chú, email, tài liệu, ảnh chụp; trích xuất dữ kiện có nguồn, chọn hướng tiếp cận. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   package: ba-pipeline
 ---
 
@@ -41,6 +41,13 @@ stage, then follow this playbook exactly.
 
 > **Start:** `ba context <slug> ba-intake` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "1 Intake"`.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-intake --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** notes, minutes, emails, tickets or documents
+> (pasted or file paths) — ask if it is missing. **Keep:** steps on extracting facts, actors, goals, pain points,
+> constraints and contradictions. **Leave out:** the approach classification, *Governance*, copies in `sources/`.
+> Details: `reference/adhoc.md`.
 
 Goal: nothing the business said gets lost, and every later statement can cite where it came from.
 
@@ -51,6 +58,9 @@ Goal: nothing the business said gets lost, and every later statement can cite wh
    - Add a row to the *Source register* in `01-intake.md`: ID, type, date, author/attendees, reliability
      (primary = decision-maker said it; secondary = second-hand; legacy = old document).
    - Images/PDFs: read them; transcribe relevant text and describe UI screenshots field by field.
+   - An ad-hoc draft (`adhoc/…`, MANUAL §1a) → copy it as `sources/SRC-NN-adhoc-<topic>.md`, reliability
+     *secondary*: it is an AI draft, not the business's words. Re-number its `Q-`/`A-` into `02-questions.md` and
+     extract only what its own inputs support; nothing in it counts as reviewed or approved.
    - Log `source.added` per source (`--refs SRC-NN`, summary: type and author).
 
 2. **Extract, per source**, into `01-intake.md` (create from `templates/01-intake.md` on first run):

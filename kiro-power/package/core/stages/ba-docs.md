@@ -1,12 +1,18 @@
 ---
 name: ba-docs
-description: Produce formal documents from a feature's artifacts for readers outside the delivery team — a Business Requirements Document (BRD) for sponsors and the business, a User Requirements Document (URD) from the end users' point of view, and a user guide for end users (per role, task by task, only behaviour that passed UAT) — in requirements/<slug>/docs/, each with evidence labels, full source traceability and its own approval. Use when the organisation requires a BRD or URD, when the BA asks for a user guide, user manual or training material, or before go-live. Tiếng Việt: tạo tài liệu chính thức — BRD, URD, tài liệu hướng dẫn sử dụng cho người dùng cuối — có truy vết nguồn và phê duyệt riêng.
+description: Produce formal documents from a feature's artifacts for readers outside the delivery team — a Business Requirements Document (BRD) for sponsors and the business, a User Requirements Document (URD) from the end users' point of view, and a user guide for end users (per role, task by task, only behaviour that passed UAT) — in requirements/<slug>/docs/, each with evidence labels, full source traceability and its own approval. Use when the organisation requires a BRD or URD, when the BA asks for a user guide, user manual or training material, or before go-live. Tiếng Việt: tạo tài liệu chính thức — BRD, URD, tài liệu hướng dẫn sử dụng cho người dùng cuối — có truy vết nguồn và phê duyệt riêng. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature.
 ---
 
 # /ba-docs <brd | urd | user-guide> — Formal documents, generated from the truth
 
 > **Start:** `ba context <slug> ba-docs`. Each turn ends with `ba turn <slug> --events …`.
 > Documents have no numbered gate: each one is approved on its own (step 6), and `ba check --only docs` guards it.
+>
+> **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
+> `ba turn`; never write in a feature. Get the file from `ba adhoc ba-docs --topic "…"`, frame it with
+> `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** the document type (BRD, URD, user guide) and
+> its sources — ask if it is missing. **Keep:** the template's structure, every gap named, status *Draft*. **Leave
+> out:** approval and the feature's document check. Details: `reference/adhoc.md`.
 
 Documents are **views of the artifacts, not new requirements**. Every statement comes from `01`–`12`, `rtm.md` or a
 source, with its ID; a gap is a `Q-` in `02-questions.md`, never filler text. Write in the feature's *Language*;

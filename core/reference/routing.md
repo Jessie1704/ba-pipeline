@@ -4,6 +4,10 @@ Summary in MANUAL §0. The BA may type a command (`/ba-uat`, `#ba-uat`) or just 
 first row that fits. If two rows fit, ask one question with the options; never start a stage that writes files on a
 guess. A named stage always wins.
 
+**Pipeline or ad-hoc first** (MANUAL §1a, `reference/adhoc.md`): a named feature → pipeline; "ad-hoc", "just draft",
+"no workflow" / "làm nhanh", "dùng lẻ", "không cần quy trình", or no feature in the project → ad-hoc; otherwise
+`.ba/config.json` → `usage` (default `ask`: one question). The table below picks the skill in both cases.
+
 | The BA says (examples) | Tiếng Việt (ví dụ) | Stage |
 |------------------------|--------------------|-------|
 | "new feature", "new request", "let's start X", "continue", "where was I?" | "feature mới", "yêu cầu mới", "bắt đầu", "tiếp tục", "đang làm đến đâu?" | `ba-start` |
@@ -37,4 +41,5 @@ guess. A named stage always wins.
 | "Write the documentation" | which document and for whom: BRD, URD, user guide (`ba-docs`) or the handoff packs (`ba-handoff`)? |
 | "Update the rules" | for one feature (`ba-spec` or `ba-change`) or the system knowledge base (`ba-discover`)? |
 | "trạng thái" / "status" alone | the feature's progress (`ba-next`) or the states of a business object (`ba-model`)? |
+| "Write stories for this" / "viết story cho đoạn này" while a feature is in progress and `usage` is `ask` | an ad-hoc draft, or part of feature `<slug>`? |
 | "Done" / "xong rồi" with no form outstanding | which work is done — an answer form, an edit to a file, or a stage? |
