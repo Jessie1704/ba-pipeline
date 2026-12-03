@@ -72,6 +72,19 @@ kèm `POWER.md` cho định dạng power cũ của Kiro). Quy trình chạy từ
 4. Tuỳ chọn: *"cài cố định BA Pipeline vào dự án"* (skill **ba-setup**) để chép quy trình vào `.ba/`, giữ một phiên
    bản cố định cho dự án và thêm file cho các công cụ AI khác.
 
+**Cập nhật:** Powers → BA Pipeline → *Check for updates* → *Install updates*. Nếu bấm mà không có gì xảy ra, log của
+Kiro (*Output* → *Kiro - Powers*) có thể báo *"No name was provided for author"*: bản sao repo mà Kiro giữ không có
+tên tác giả git, trong khi bước cập nhật của Kiro cần nó. Đặt một lần rồi bấm kiểm tra lại (lệnh chỉ sửa bản sao của
+Kiro, không đổi cấu hình git của bạn):
+
+```powershell
+git -C "$env:USERPROFILE\.kiro\powers\repos\kiro-power" config user.name "Kiro power updater"; git -C "$env:USERPROFILE\.kiro\powers\repos\kiro-power" config user.email "kiro-power-updater@localhost"
+```
+
+```bash
+git -C ~/.kiro/powers/repos/kiro-power config user.name "Kiro power updater" && git -C ~/.kiro/powers/repos/kiro-power config user.email "kiro-power-updater@localhost"
+```
+
 Khi sửa package, dựng lại power bằng `python tools/build_power.py` (có test báo lỗi nếu power trong repo bị cũ).
 
 ## Công cụ dòng lệnh
