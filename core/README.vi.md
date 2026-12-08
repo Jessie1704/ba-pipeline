@@ -15,7 +15,8 @@ AI soạn nháp, kiểm tra và truy tìm khoảng trống. **Con người quy�
 quyết định, và mọi quyết định đều được ghi lại kèm tên người đó. Một số cổng (gate) chỉ người phê duyệt được nêu
 tên mới đóng được.
 
-> Bản tiếng Anh: [README.md](README.md). Quy tắc AI tuân theo nằm trong `MANUAL.md` (cùng thư mục).
+> Bản tiếng Anh: [README.md](README.md). Hướng dẫn này dành cho BA. Quy tắc AI tuân theo nằm trong `MANUAL.md` (cùng
+> thư mục). Bạn không cần đọc file đó, nhưng nó giải thích *vì sao* AI làm một việc.
 
 ---
 
@@ -173,9 +174,20 @@ AI đề xuất chế độ ở `ba-start` theo loại yêu cầu; bạn có th�
 
 ## 6. Bạn quyết định stage nào chạy: thẻ stage
 
-Trước mỗi stage, AI hiện một thẻ ngắn: khuyến nghị (**Run** · **Run Lite** · **Skip** · **Not now**), mức cảnh báo
-nếu bỏ qua, và việc tối thiểu phải làm nếu chạy rút gọn. Bỏ qua thì chỉ cần một câu lý do; AI cảnh báo một lần và
-ghi lại. Stage bị bỏ qua hoặc rút gọn sẽ hiện trong review và trong ô *Skipped stages & known gaps* của mọi gói bàn giao.
+Trước mỗi stage, AI hiện một thẻ ngắn: khuyến nghị, mức cảnh báo nếu bỏ qua, và việc tối thiểu phải làm nếu chạy
+rút gọn. Thẻ giữ nguyên tiếng Anh, ví dụ:
+
+```
+▶ Stage 6 · UI/UX — plan: Partial (web-app: admin screens only)
+✅ Recommended: RUN LITE — only the changed screens; the rest reuses existing UI
+⚠ If skipped or Lite (Critical: AI-agent builder): builders invent screen states
+🩹 Minimum if Lite (must be done): ☐ states for every screen ☐ undesigned screens named
+Choose: 1 Run · 2 Run Lite · 3 Skip · 4 Not now
+```
+
+**Run**: chạy đủ stage. **Run Lite**: chạy phần tối thiểu, kèm checklist trên thẻ. **Skip**: ghi một câu lý do; AI
+cảnh báo một lần và ghi lại. **Not now**: stage quay lại qua `ba-next`. Stage bị Skip hoặc Lite hiện trong review
+và trong ô *Skipped stages & known gaps* của mọi gói bàn giao.
 
 ## 7. Làm việc với stakeholder
 
@@ -189,18 +201,26 @@ ghi lại. Stage bị bỏ qua hoặc rút gọn sẽ hiện trong review và tr
   cổng, tiêu chí chấp nhận, quy tắc, RTM); `ba export <feature> --doc brd` xuất bản Word của một tài liệu;
   `ba status <feature> --html exports/<feature>.html` xuất trang dashboard một trang bằng ngôn ngữ của feature.
 
-## 8. Ngôn ngữ
+## 8. Hướng tiếp cận điều chỉnh quy trình
+
+Ở intake, AI chọn một hoặc nhiều **profile**. Profile quyết định stage nào chạy, chạy thế nào và bạn nhận tài liệu
+gì. Có sẵn các profile: web app, mobile app, API, tích hợp, batch job, dữ liệu và báo cáo, tính năng AI, thay đổi
+nhỏ, quy trình phê duyệt, mua/cấu hình (SaaS), chuyển đổi dữ liệu. Ngoài ra còn 12 profile gợi ý để cài thêm và
+profile của riêng bạn (`ba-profile new`).
+
+## 9. Ngôn ngữ
 
 Đặt *Language* trong `_status.md` → *Preferences* (`en`, `vi`, …). Câu hỏi, tài liệu, gói bàn giao và chat theo
 ngôn ngữ này. **Giữ nguyên tiếng Anh**: ID (`US-003`), tiêu đề mục `##`, tên cột, giá trị chuẩn (`Blocking`,
 `Open`, `Pass`) và từ khoá Gherkin `Given/When/Then` — công cụ kiểm tra đọc chúng. Thuật ngữ nghiệp vụ giữ đúng
 cách doanh nghiệp gọi. Kiểm tra từ mơ hồ cũng nhận ra từ tiếng Việt (*nhanh, thân thiện, phù hợp, v.v., nên…*).
 
-## 9. Chất lượng: quy trình giữ requirements trung thực thế nào
+## 10. Chất lượng: quy trình giữ requirements trung thực thế nào
 
 - **Không bịa.** Mọi quy tắc, con số, hành vi đều dẫn về nguồn (`SRC-`), quyết định (`D-`) hoặc giả định được
   đánh dấu (`A-`). Điều AI suy ra được ghi rõ là suy luận.
-- **Kiểm tra tự động** vài giây: `python .ba/tools/ba.py check <feature>` → PASS / WARN (bạn đánh giá) / FAIL (chặn cổng).
+- **Kiểm tra tự động** vài giây. AI chạy ở các cổng, bạn cũng tự chạy được:
+  `python .ba/tools/ba.py check <feature>` → PASS / WARN (bạn đánh giá) / FAIL (chặn cổng).
 - **Review độc lập** bởi reviewer không viết requirements (sub-agent hoặc phiên chat mới). Mỗi lỗi có bằng chứng;
   *rủi ro cần xác minh* được tách riêng và trở thành câu hỏi.
 - **Kết luận dựa trên lỗi, không dựa vào một con số:** *Pass* = không có lỗi Critical, mọi lỗi Major đã sửa hoặc
@@ -211,7 +231,7 @@ cách doanh nghiệp gọi. Kiểm tra từ mơ hồ cũng nhận ra từ tiến
   và người ghi nhận. Kết quả không có bằng chứng làm kiểm tra FAIL; AC thay đổi sau khi đã test sẽ có dòng mới để
   test lại, kết quả cũ vẫn giữ trong lịch sử.
 
-## 10. Bàn giao: ai nhận gì
+## 11. Bàn giao: ai nhận gì
 
 | Người đọc | File |
 |-----------|------|
@@ -226,7 +246,7 @@ cách doanh nghiệp gọi. Kiểm tra từ mơ hồ cũng nhận ra từ tiến
 | Người dùng cuối, hỗ trợ, đào tạo | `docs/user-guide-<vai-trò>.md` |
 | Stakeholder không dùng git | `exports/<feature>.xlsx`, `exports/<feature>.html` |
 
-## 11. Sau bàn giao: refinement, test, phát hành, thay đổi
+## 12. Sau bàn giao: refinement, test, phát hành, thay đổi
 
 - **Refinement** (`ba-refine`): PO chọn story cho sprint; Dev và QA đánh giá; team tách và ước lượng. AI chỉ ghi
   lại — không ước lượng, không xếp ưu tiên, không tự đánh dấu story là Ready.
@@ -238,7 +258,7 @@ cách doanh nghiệp gọi. Kiểm tra từ mơ hồ cũng nhận ra từ tiến
 - **Yêu cầu thay đổi** (`ba-change`): phân tích tác động, rồi từng phần quay lại đúng điểm kiểm soát (ví dụ đổi
   quy tắc → chủ khu vực xác nhận lại; AC đã test → test lại).
 
-## 12. Audit trail
+## 13. Audit trail
 
 Mọi thứ được ghi vào log chống sửa đổi cho từng feature (`requirements/<feature>/_audit/events.jsonl`): lựa chọn
 stage, cổng, quyết định, phê duyệt (kèm tên người duyệt và bằng chứng), review, bàn giao, change request, và mọi
@@ -248,7 +268,7 @@ thay đổi file kèm dấu vân tay. Mỗi sự kiện còn ghi ai nhập và m
 - Kiểm tra không ai sửa log: `python .ba/tools/ba.py audit verify --all`
 - Không bao giờ sửa file trong `_audit/`. Giữ dự án trong git để neo lịch sử.
 
-## 13. Vị trí các thứ
+## 14. Vị trí các thứ
 
 ```
 requirements/<feature>/
@@ -267,7 +287,7 @@ exports/              bản Excel, Word và dashboard (ba export, ba status --ht
 trong phạm vi · `US` story · `AC` tiêu chí chấp nhận (`AC-021.3` = story 21, tiêu chí 3) · `BR` quy tắc nghiệp vụ ·
 `NFR` yêu cầu phi chức năng · `MSG` thông báo · `SCR` màn hình · `TS` kịch bản test · `CR` yêu cầu thay đổi · `O` override.
 
-## 14. Tuỳ biến
+## 15. Tuỳ biến
 
 - **Văn phong riêng:** chép template từ `.ba/core/templates/` sang `.ba/local/templates/` rồi sửa bản chép.
 - **Tiêu chuẩn chất lượng và cổng con người:** sửa bản chép của `checklists/quality-rubric.md`; đổi cổng nào do con
@@ -278,7 +298,7 @@ trong phạm vi · `US` story · `AC` tiêu chí chấp nhận (`AC-021.3` = sto
 - **Glossary:** thuật ngữ của tổ chức trong `.ba/local/glossary.md` ngay từ ngày đầu.
 - **Loại công việc:** `ba-profile new` hoặc `ba-profile install <tên>`.
 
-## 15. Mẹo
+## 16. Mẹo
 
 - **Đưa hết tài liệu sớm** — chính sách cũ và ảnh chụp màn hình giúp bắt mâu thuẫn ngay ở intake, khi còn rẻ.
 - **Trả lời kèm tên và ngày** (*"chị Lan, email 22/10"*) — quyết định và phê duyệt cần người chịu trách nhiệm.
@@ -287,7 +307,7 @@ trong phạm vi · `US` story · `AC` tiêu chí chấp nhận (`AC-021.3` = sto
 - **Cảnh giác với vòng sửa nhanh** — sửa vội cũng có thể bịa thêm; quy trình kiểm tra lại các chỗ sửa.
 - **Không ai (kể cả AI) được ghi `Pass` khi chưa chạy test** — kiểm tra RTM sẽ từ chối.
 
-## 16. Xử lý sự cố
+## 17. Xử lý sự cố
 
 | Vấn đề | Cách xử lý |
 |--------|------------|
