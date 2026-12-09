@@ -8,7 +8,7 @@ evidence — that what was built matches them. The AI drafts, checks and records
 that belong to a person are closed on that person's own recorded decision. The tools detect and flag what doesn't
 fit — they don't make cheating impossible: keep the approvals themselves (emails, minutes) as sources.
 
-**Version:** 1.2.1 (`VERSION`) · **Licence:** all rights reserved (no open-source licence) · **Changes:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:**
+**Version:** 1.3.0 (`VERSION`) · **Licence:** all rights reserved (no open-source licence) · **Changes:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:**
 [RELEASE_NOTES.md](RELEASE_NOTES.md) · **Tiếng Việt:** [README.vi.md](README.vi.md) · **Credits:** [CREDITS.md](CREDITS.md)
 
 > **Using it as a BA?** Read the user guide: [core/README.md](core/README.md)

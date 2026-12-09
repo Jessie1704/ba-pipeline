@@ -2,7 +2,7 @@
 name: ba-audit
 description: "Show, filter, verify and export the audit trail of the requirements workflow — who did what and when for a feature (stage runs and skips, decisions, approvals, changes, file edits) or for the workspace (profile/template changes). Verifies the tamper-evident hash chain and produces an auditor-ready report. Use when the BA asks \"who approved…\", \"when did we decide…\", \"why was X skipped\", \"show the history\", \"audit report\", or before a compliance review. Tiếng Việt: xem, lọc, xác minh và xuất audit trail — ai quyết định gì, khi nào, vì sao bỏ qua."
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   package: ba-pipeline
 ---
 

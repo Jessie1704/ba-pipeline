@@ -1,3 +1,48 @@
+# BA Pipeline 1.3.0 — release notes
+
+**Date:** 2026-12-09 · **Tag:** `v1.3.0` · **Upgrades from:** 1.x, BA Guardian Angel 1.x and BA Copilot 0.x · Tiếng
+Việt bên dưới.
+
+- **Diagrams in Word.** `ba export` draws ` ```plantuml ` blocks into the Word copy (SVG, editable in Word 365 with
+  *Convert to Shape*, plus a PNG fallback) and keeps each diagram's source, SVG and PNG in `exports/diagrams/`.
+  Needs PlantUML (`BA_PLANTUML`, `.ba/local/tools/plantuml.jar` + Java, or a `plantuml` command); Graphviz is
+  optional. Without PlantUML the copy shows the diagram's source and the export says how to install it.
+- **Diagrams are PlantUML everywhere:** `/ba-model`, `/ba-ux`, the model and UX templates, the profiles and the
+  handoff brief. Mermaid blocks in existing features still export, as source.
+- **New User Story document** (`/ba-docs user-story`) and a **URD rewritten use case by use case** (specification
+  table, activity diagram with swimlanes, sequence diagram, NFR checklist).
+- **English, Vietnamese and Japanese** for URD and User Story: `/ba-docs … --lang vi|en|ja`, `ba export --lang`.
+- **House Word templates:** URD and User Story go into your organisation's .docx (cover, logo, headers, footers,
+  table of contents kept) through `{{BODY}}`, `{{TITLE}}`, `{{VERSION}}`… placeholders. Put it in
+  `.ba/local/templates/docs/` or pass `--template`; see `core/templates/docs/README.md`.
+- **Updating:** Kiro → Powers → BA Pipeline → *Check for updates*; a project pinned in `.ba/` →
+  `python ba-pipeline/install.py update --target <project>`.
+- 256 tests (17 new).
+
+---
+
+# BA Pipeline 1.3.0 — ghi chú phát hành (tiếng Việt)
+
+**Ngày:** 09/12/2026 · **Tag:** `v1.3.0` · **Nâng cấp từ:** 1.x, BA Guardian Angel 1.x và BA Copilot 0.x
+
+- **Sơ đồ trong file Word.** `ba export` vẽ các khối ` ```plantuml ` vào bản Word (dạng SVG, sửa được trong Word 365
+  bằng *Convert to Shape*, kèm PNG dự phòng) và lưu mã nguồn, SVG, PNG của từng sơ đồ trong `exports/diagrams/`.
+  Cần cài PlantUML (`BA_PLANTUML`, `.ba/local/tools/plantuml.jar` + Java, hoặc lệnh `plantuml`); Graphviz không bắt
+  buộc. Nếu chưa có PlantUML, bản Word hiện mã nguồn sơ đồ và lệnh export báo cách cài.
+- **Mọi sơ đồ chuyển sang PlantUML:** `/ba-model`, `/ba-ux`, template model và UX, các profile và handoff brief. Khối
+  Mermaid trong feature cũ vẫn export được (hiện dạng mã nguồn).
+- **Thêm tài liệu User Story** (`/ba-docs user-story`) và **viết lại URD theo từng use case** (bảng đặc tả, activity
+  diagram có swimlane, sequence diagram, checklist yêu cầu phi chức năng).
+- **Ba ngôn ngữ** Anh, Việt, Nhật cho URD và User Story: `/ba-docs … --lang vi|en|ja`, `ba export --lang`.
+- **Template Word của đơn vị:** URD và User Story được ghi vào file .docx của đơn vị (giữ trang bìa, logo, header,
+  footer, mục lục) qua các placeholder `{{BODY}}`, `{{TITLE}}`, `{{VERSION}}`… Đặt file vào
+  `.ba/local/templates/docs/` hoặc dùng `--template`; xem `core/templates/docs/README.md`.
+- **Cập nhật:** Kiro → Powers → BA Pipeline → *Check for updates*; dự án đã cài cố định trong `.ba/` →
+  `python ba-pipeline/install.py update --target <dự-án>`.
+- 256 test (17 test mới).
+
+---
+
 # BA Pipeline 1.2.1 — release notes
 
 **Date:** 2026-12-03 · **Tag:** `v1.2.1` · Tiếng Việt bên dưới.

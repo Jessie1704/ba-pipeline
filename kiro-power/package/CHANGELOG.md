@@ -4,7 +4,7 @@ All notable changes to BA Pipeline and to its predecessors, BA Guardian Angel (1
 follow semantic versioning: a **major** bump changes artifact formats or the audit log in a way existing features
 must migrate; **minor** adds stages, checks or profiles; **patch** fixes wording and bugs.
 
-## Unreleased — Diagrams, User Story document, house Word templates, three languages
+## 1.3.0 — 2026-12-09 — Diagrams, User Story document, house Word templates, three languages
 
 ### Added
 - **PlantUML diagrams in documents.** A ```plantuml block is drawn by `ba export` into the Word copy as SVG (Word 365:

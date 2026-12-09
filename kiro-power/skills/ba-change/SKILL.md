@@ -2,7 +2,7 @@
 name: ba-change
 description: "Handle a change request against an existing requirements feature at any stage, from drafting to after release — log it as CR-NN, run an impact analysis across scope, model, stories, spec, handoff packs, sprints, tests and the RTM, apply approved changes with versioning, and send each part back to the right control point. Use when a stakeholder asks to add, remove or modify something, when UAT finds a requirement gap, or when a sprint question changes behaviour. Tiếng Việt: quản lý thay đổi (CR) — phân tích tác động, quay lại đúng điểm kiểm soát."
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   package: ba-pipeline
 ---
 

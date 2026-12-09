@@ -9,7 +9,7 @@ lại; **con người quyết định**: cổng (gate) thuộc về một ngư�
 chính người đó. Công cụ phát hiện và cảnh báo những gì không khớp — không làm cho gian lận trở thành bất khả thi:
 hãy lưu bằng chứng phê duyệt (email, biên bản) như một nguồn.
 
-**Phiên bản:** 1.2.1 (`VERSION`) · **Giấy phép:** giữ mọi quyền (không cấp giấy phép mã nguồn mở) · **Thay đổi:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
+**Phiên bản:** 1.3.0 (`VERSION`) · **Giấy phép:** giữ mọi quyền (không cấp giấy phép mã nguồn mở) · **Thay đổi:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
 · **English:** [README.md](README.md) · **Ghi công:** [CREDITS.md](CREDITS.md)
 
 > **Bạn là BA?** Đọc hướng dẫn sử dụng: [core/README.vi.md](core/README.vi.md)

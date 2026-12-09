@@ -2,7 +2,7 @@
 name: ba-uat
 description: "Testing, UAT and business acceptance for a built feature — check the AC → test links in the live RTM, support testers with the rules and expected results, triage every discrepancy as a defect, requirement gap or change request, prepare and record UAT scenarios with evidence in 11-uat.md, and prepare the acceptance decision for the approver. Use when a build is ready to test, when UAT with business users is organised, or when acceptance evidence must be consolidated. Tiếng Việt: kiểm thử, UAT và nghiệm thu — phân loại defect / requirement gap / change request, ghi kết quả có bằng chứng, chuẩn bị quyết định nghiệm thu. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   package: ba-pipeline
 ---
 

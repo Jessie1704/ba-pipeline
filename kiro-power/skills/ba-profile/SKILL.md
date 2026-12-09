@@ -2,7 +2,7 @@
 name: ba-profile
 description: "Manage approach profiles — list available profiles, install a suggested one from the catalogue, create a custom profile through a short interview, edit or retire one, validate profile files, override the approach for a single feature, or learn improvements from completed features. Use when the BA wants a new type of project/solution handled differently, says \"we also do X kinds of projects\", wants to change which stages or documents a type produces, or wants to tweak one feature's plan. Tiếng Việt: quản lý profile theo loại công việc; thay đổi kế hoạch của một feature."
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   package: ba-pipeline
 ---
 

@@ -2,7 +2,7 @@
 name: ba-intake
 description: "Ingest raw inputs (meeting notes, transcripts, emails, tickets, screenshots, existing documents, pasted text) for a requirements feature and extract facts, actors, goals, pain points, constraints and contradictions into 01-intake.md, then determine the analysis approach (solution type profiles such as web app, mobile app, API, integration, batch, data, AI feature) that decides which stages run and which documents are produced. Use when the BA shares new material or says \"here are my notes\". Tiếng Việt: tiếp nhận ghi chú, email, tài liệu, ảnh chụp; trích xuất dữ kiện có nguồn, chọn hướng tiếp cận. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   package: ba-pipeline
 ---
 

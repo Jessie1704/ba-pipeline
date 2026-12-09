@@ -2,7 +2,7 @@
 name: ba-start
 description: "Start a new requirements feature or resume an existing one. Triages the request (new feature, enhancement, defect, technical change, compliance, process-only), proposes the mode (quick, standard, controlled) and language, and creates requirements/<feature-slug>/ with _status.md and sources/ — or summarises where an existing feature stands. Use when the BA begins work on a new request, feature, epic or project, or says \"continue\", \"resume\", \"where was I\". Tiếng Việt: bắt đầu hoặc tiếp tục một feature, phân loại yêu cầu, chọn chế độ và ngôn ngữ."
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   package: ba-pipeline
 ---
 

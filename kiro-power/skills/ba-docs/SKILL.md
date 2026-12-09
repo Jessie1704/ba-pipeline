@@ -2,7 +2,7 @@
 name: ba-docs
 description: "Produce formal documents from a feature's artifacts for readers outside the delivery team — a BRD for sponsors, a URD (use case by use case, for users), a User Story document (business workflow, stories with acceptance criteria) and a user guide (only behaviour that passed UAT) — in requirements/<slug>/docs/, with evidence labels, source traceability, PlantUML diagrams (use case, activity, sequence) drawn into the Word copy, and their own approval; URD and User Story in Vietnamese, English or Japanese. Use when the organisation requires a BRD, URD or user story document, when the BA asks for a user guide, or before go-live. Tiếng Việt: tạo BRD, URD, tài liệu User story, hướng dẫn sử dụng — có sơ đồ, truy vết nguồn, phê duyệt; chọn tiếng Việt, Anh hoặc Nhật. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   package: ba-pipeline
 ---
 
