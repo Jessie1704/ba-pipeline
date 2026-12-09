@@ -49,7 +49,7 @@ standard mode (§8): you prepare them, the approver closes them.
 | 12 | `/ba-release` | `12-release.md` | 👤 Scope reconciled with the RTM; known issues owned; handover accepted |
 
 Cross-cutting: `/ba-next`, `/ba-change` (change requests — from drafting to after release), `/ba-docs` (formal
-documents: BRD, URD, user guide — 👤 approved by their approver), `/ba-discover` (learn an existing system into a
+documents: BRD, URD, User Story, user guide — 👤 approved by their approver), `/ba-discover` (learn an existing system into a
 shared `knowledge/` base before or between features), `/ba-audit`, `/ba-profile`, `/ba-step <id>` (extra stages a
 profile adds). Stages are iterative; every return is recorded in
 `_status.md` → *History*. A team that hands over to another delivery process marks 10–12 *Skip* in the stage plan.
@@ -286,7 +286,8 @@ Other tools: `ba rtm <slug>` (build or refresh the live RTM — run it after sto
 stages 9–12), `ba kpi <slug>` (release KPIs from the RTM and the log), `ba status <slug> [--html exports/<slug>.html]`
 (plain-language status and a one-page dashboard, in the feature's language), `ba export <slug>` (registers,
 decisions, gates, AC, spec tables and RTM as an Excel workbook for stakeholders; `--doc <name>`, `--docs` or `--file
-<path>` for Word copies of documents, their cover showing the approval as logged — the markdown stays the source).
+<path>` for Word copies of documents, their cover showing the approval as logged — the markdown stays the source;
+URD and User Story go into the house Word template, and PlantUML blocks are drawn when PlantUML is installed).
 Edit workflow files with your tool's file editor, not shell scripts.
 
 ## 11. Lean context

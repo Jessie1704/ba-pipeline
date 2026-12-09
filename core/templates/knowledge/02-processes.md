@@ -15,7 +15,7 @@ Labels: **[Fact]** (cites `SRC-`) · **[Assumption]** · **[Inference]** (with i
 | Step | Who | What they do | In the system (screen / module) | Workaround or pain point | Source | Label |
 |------|-----|--------------|----------------------------------|--------------------------|--------|-------|
 
-<Add a Mermaid flow when it helps. Document vs observed differences go in *Findings*.>
+<Add a PlantUML activity diagram when it helps. Document vs observed differences go in *Findings*.>
 
 ## Findings — documents vs reality
 | What the documents say | What was observed | When, with whom | Source |

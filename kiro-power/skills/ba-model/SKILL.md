@@ -1,6 +1,6 @@
 ---
 name: ba-model
-description: "Model a requirements feature — business process flows (as-is and to-be), entity state machines, domain/data model, roles and permissions matrix, and feature glossary — as Mermaid diagrams plus text in 04-model.md. Use after scope is drafted, or when the BA needs to visualise how the process, data or permissions work. Tiếng Việt: mô hình hoá quy trình, trạng thái, dữ liệu, vai trò và phân quyền. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
+description: "Model a requirements feature — business process flows (as-is and to-be), entity state machines, domain/data model, roles and permissions matrix, and feature glossary — as PlantUML diagrams plus text in 04-model.md. Use after scope is drafted, or when the BA needs to visualise how the process, data or permissions work. Tiếng Việt: mô hình hoá quy trình, trạng thái, dữ liệu, vai trò và phân quyền. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
 metadata:
   version: "1.2.1"
   package: ba-pipeline
@@ -45,7 +45,7 @@ stage, then follow this playbook exactly.
 > **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
 > `ba turn`; never write in a feature. Get the file from `ba adhoc ba-model --topic "…"`, frame it with
 > `templates/adhoc.md`, end with `ba check --file <path>`. **Input:** a description of the process, the business
-> object or the roles — ask if it is missing. **Keep:** flows and states in Mermaid, roles and permissions,
+> object or the roles — ask if it is missing. **Keep:** flows and states in PlantUML, roles and permissions,
 > glossary. **Leave out:** coverage of an agreed scope. Details: `reference/adhoc.md`.
 
 Models are where most hidden gaps surface: every arrow, state and permission cell forces a question.
@@ -61,17 +61,17 @@ Models are where most hidden gaps surface: every arrow, state and permission cel
    the defaults below, as the profile states.
 2. Build `04-model.md` from `templates/04-model.md`:
 
-   **a. Process flows** (Mermaid `flowchart`, one per main scenario)
+   **a. Process flows** (PlantUML activity diagram, one per main scenario)
    - As-is (only if changing an existing process) and to-be.
-   - Swimlanes by actor (use subgraphs). Mark system steps vs manual steps.
+   - Swimlanes by actor (`|Actor|`). Mark system steps vs manual steps.
    - Every decision diamond has *all* outcomes drawn, including "invalid / timeout / cancelled".
    - Below each diagram: numbered step table (step, actor, action, rule refs `BR-`, notes).
 
-   **b. State machines** (Mermaid `stateDiagram-v2`) for every entity with a lifecycle
+   **b. State machines** (PlantUML state diagram) for every entity with a lifecycle
    (order, request, application, account…). List each transition: from → to, trigger, who, guard rule.
    Ask: can it go back? be cancelled? expire? what's terminal?
 
-   **c. Domain model** (Mermaid `erDiagram` or `classDiagram`) — business entities, key attributes,
+   **c. Domain model** (PlantUML class diagram, attributes only, multiplicities on the links) — business entities, key attributes,
    relationships with cardinality. Business view, not database design.
 
    **d. Roles & permissions matrix** — rows = actions, columns = roles, cells = Allow / Deny / Own only /
@@ -82,8 +82,10 @@ Models are where most hidden gaps surface: every arrow, state and permission cel
 3. **Gap sweep from the models** — for every unexplained arrow, missing outcome, unreachable or dead-end
    state, empty permission cell, or cardinality nobody stated → add a `Q-` to `02-questions.md`
    (or an `A-`), and mention it in your summary.
-4. Validate Mermaid syntax mentally: quote labels containing special characters, avoid parentheses in
-   unquoted node text, keep IDs alphanumeric.
+4. Validate PlantUML syntax mentally: every block is a complete `@startuml … @enduml`; quote names with spaces
+   or punctuation and give them an ASCII alias (`actor "Khách hàng" as KH`, `class "Order line" as OrderLine`);
+   activity steps end with `;`; every `if` has its `endif`. `ba export` draws the blocks into Word copies
+   (`/ba-docs`); a 04-model.md written earlier with Mermaid still works — its blocks are shown as source.
 
 ## Gate
 Every in-scope item `IS-` appears in at least one flow; every entity with status has a state machine;

@@ -49,7 +49,7 @@ or it's a single-step form with no review (→ `web-app` / `mobile-app` alone).
 - Volume: requests per day, peak periods, typical queue size per approver?
 
 ## 4. Model
-- **State machine** per request type (Mermaid `stateDiagram-v2`) incl. Draft, Submitted, In review (per level),
+- **State machine** per request type (PlantUML state diagram) incl. Draft, Submitted, In review (per level),
   Returned, Approved, Rejected, Withdrawn, Cancelled, Escalated, Closed, Reopened — keep only what applies.
 - Transition table: from → to, trigger, actor, guard rule (`BR-`), SLA effect (start/pause/stop), notification.
 - Swimlane flowchart per request type (requester, approvers by level, system, supervisor).

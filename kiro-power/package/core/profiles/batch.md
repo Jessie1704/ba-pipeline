@@ -34,7 +34,7 @@ Unattended processing: nightly jobs, end-of-day/month runs, bulk file processing
 - Run report: what totals, who receives it?
 
 ## 4. Model
-Job flow (Mermaid `flowchart`: read → validate → process → write → report), record states
+Job flow (PlantUML activity diagram: read → validate → process → write → report), record states
 (pending, processed, failed, skipped), job states (scheduled, running, succeeded, failed, partially succeeded).
 
 ## 5. Stories

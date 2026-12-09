@@ -4,6 +4,42 @@ All notable changes to BA Pipeline and to its predecessors, BA Guardian Angel (1
 follow semantic versioning: a **major** bump changes artifact formats or the audit log in a way existing features
 must migrate; **minor** adds stages, checks or profiles; **patch** fixes wording and bugs.
 
+## Unreleased — Diagrams, User Story document, house Word templates, three languages
+
+### Added
+- **PlantUML diagrams in documents.** A ```plantuml block is drawn by `ba export` into the Word copy as SVG (Word 365:
+  right-click → *Convert to Shape* to edit it) with a PNG fallback; the source, SVG and PNG of each diagram are kept
+  in `exports/diagrams/`. PlantUML is found through `BA_PLANTUML`, `.ba/local/tools/plantuml.jar` (+ Java) or a
+  `plantuml` command; Graphviz is optional (Smetana layout without it, a hint for large diagrams). Without PlantUML
+  the copy shows the source and the export says how to install it. A block PlantUML rejects is shown as source with
+  the line of the error. pandoc gets the PNG; `--engine auto` prefers the built-in converter to keep the SVG.
+- **User Story document** (`/ba-docs user-story`, `docs/user-story.md`): versioning and RASCI, purpose and scope,
+  glossary, product overview and actors, business workflow (swimlane diagram, roles, RACI, step table), use case
+  diagram, system overview, conventions, then every story: statement (who / what / why), actor and data conditions,
+  business rules, workflow diagram, acceptance criteria. Approved by the PO.
+- **URD rewritten use case by use case:** introduction (overview, current situation, requirements, terms, references),
+  system overview (use case diagram, function list), per use case a specification table, an activity diagram with
+  swimlanes and its step table, a sequence diagram when another system is called, other requirements (an SLA / NFR
+  checklist with who must answer), requirement summary and priority.
+- **Three languages** for URD and User Story: `urd.md` / `urd.vi.md` / `urd.ja.md`, `user-story.md` /
+  `user-story.vi.md` / `user-story.ja.md`, same sections. `/ba-docs … --lang vi|en|ja`; `ba export --lang` sets the
+  cover's language (Japanese cover labels added); the feature's *Language* is read as English, Vietnamese or Japanese
+  (also *Tiếng Việt*, *日本語*, *Tiếng Nhật*).
+- **House Word templates.** `ba export` writes URD and User Story into a .docx template — `--template`, else
+  `.ba/local/templates/docs/<doc>.<lang>.docx`, `<doc>.docx`, `house.docx`, else the neutral
+  `templates/docs/house.docx` — keeping its cover, logo, headers, footers and table of contents (refreshed when Word
+  opens it). The body goes where `{{BODY}}` is; `{{TITLE}}`, `{{DOCUMENT}}`, `{{VERSION}}`, `{{STATUS}}`, `{{DATE}}`,
+  `{{FEATURE}}`, `{{SOURCE}}`, `{{CONTENTS}}`, `{{PAGE}}` take the document's values, also when Word split them over
+  several runs. Headings start at Heading 1; where the template numbers its headings itself, the markdown's numbers
+  are left out. `--template none` keeps BA Pipeline's own cover. `templates/docs/README.md` explains how to turn an
+  organisation's template into one; `tools/house_template.py` rebuilds the neutral one.
+
+### Changed
+- **Diagrams are PlantUML everywhere:** `04-model.md` (activity with swimlanes, state, class diagram), `06-ux.md`
+  (journey and navigation map), `/ba-model`, `/ba-ux`, the profiles and the handoff brief. Mermaid blocks in existing
+  features still export (as source).
+- 17 new tests (256 in total).
+
 ## 1.2.1 — 2026-12-03 — Kiro updates work
 
 ### Fixed

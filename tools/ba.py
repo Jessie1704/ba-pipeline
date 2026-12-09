@@ -37,6 +37,7 @@ import re
 import sys
 import time
 import unicodedata
+import zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -1069,7 +1070,7 @@ ADHOC_BANNER = re.compile(r"(?i)ad-hoc draft|bản nháp ad-hoc")
 ADHOC_STAGES = {
     "ba-intake": "01-intake.md", "ba-elicit": "02-questions.md", "ba-scope": "03-scope.md", "ba-model": "04-model.md",
     "ba-stories": "05-stories.md", "ba-ux": "06-ux.md", "ba-spec": "07-spec.md", "ba-review": "08-review.md",
-    "ba-docs": "docs/<brd|urd|user-guide>.md", "ba-uat": "handoff/qa-pack.md",
+    "ba-docs": "docs/<brd|urd|user-story|user-guide>.md", "ba-uat": "handoff/qa-pack.md",
     "ba-handoff": "handoff/<agent-brief|qa-pack>.md", "ba-discover": "knowledge/<page>.md",
 }
 # Skills that need a feature's state, and what to use instead.
@@ -3085,7 +3086,7 @@ COVER_LABELS = {
            "changed": "CHANGED AFTER APPROVAL on {day} — this is not the approved version",
            "unlogged": "Marked Approved, but no approval is logged — treat it as not approved",
            "adhoc": "AD-HOC DRAFT — not part of a workflow feature; not reviewed, not approved",
-           "loose": "Not part of a workflow feature"},
+           "loose": "Not part of a workflow feature", "contents": "Contents", "page": "Page"},
     "vi": {"document": "Tài liệu", "version": "Phiên bản", "status": "Trạng thái duyệt", "feature": "Feature",
            "source": "File gốc", "exported": "Ngày xuất", "engine": "Công cụ",
            "note": "Bản xuất từ {src}. Chỉ sửa trên file gốc, không sửa bản này: phê duyệt áp dụng cho file gốc.",
@@ -3094,7 +3095,16 @@ COVER_LABELS = {
            "changed": "ĐÃ SỬA SAU KHI DUYỆT ngày {day} — đây không phải bản đã duyệt",
            "unlogged": "Ghi Approved nhưng không có phê duyệt nào được ghi nhận — coi như chưa duyệt",
            "adhoc": "BẢN NHÁP AD-HOC — không thuộc feature nào; chưa review, chưa duyệt",
-           "loose": "Không thuộc feature nào trong quy trình"},
+           "loose": "Không thuộc feature nào trong quy trình", "contents": "Mục lục", "page": "Trang"},
+    "ja": {"document": "文書", "version": "版", "status": "レビュー状況", "feature": "フィーチャー",
+           "source": "元ファイル", "exported": "出力日", "engine": "作成ツール",
+           "note": "{src} から出力。編集は元ファイルで行い、このコピーは編集しないでください。承認は元ファイルに適用されます。",
+           "draft": "ドラフト — 未承認", "review": "レビュー中 — 未承認",
+           "approved": "{day} に {who} が承認{refs}",
+           "changed": "{day} の承認後に変更あり — 承認済みの版ではありません",
+           "unlogged": "Approved と記載されていますが承認記録がありません — 未承認として扱ってください",
+           "adhoc": "アドホック・ドラフト — ワークフローのフィーチャーに属さず、未レビュー・未承認",
+           "loose": "ワークフローのフィーチャーに属しません", "contents": "目次", "page": "ページ"},
 }
 
 
@@ -3175,8 +3185,25 @@ def export_targets(root, args):
     if not names:
         return (f"no document {'in docs/' if args.docs else args.doc} for {args.feature} - documents: "
                 f"{', '.join(docs) or 'none yet (run /ba-docs)'}")
-    lang = preference(root, args.feature, "Language", "en")
-    return [(args.feature, feature, n, "vi" if str(lang).lower().startswith("vi") else "en") for n in names]
+    return [(args.feature, feature, n, doc_language(root, args.feature)) for n in names]
+
+
+def language_code(text):
+    """'Tiếng Việt', 'vi', 'Vietnamese' -> vi; '日本語', 'ja', 'Japanese', 'Tiếng Nhật' -> ja; anything else -> en."""
+    text = plain(str(text or "")).strip().lower()
+    if re.search(r"日本|\bja\b|\bjp\b|japan|nhật|nhat", text):
+        return "ja"
+    if re.search(r"^vi|việt|viet", text):
+        return "vi"
+    return "en"
+
+
+def doc_language(root, feature):
+    """The feature's Language (_status.md → Preferences) as en, vi or ja."""
+    status = requirements_dir(root) / feature / "_status.md"
+    text = status.read_text(encoding="utf-8-sig") if status.is_file() else ""
+    m = re.search(r"^\|\s*Language\s*\|\s*([^|]*)\|", text, re.M)
+    return language_code(m.group(1)) if m and "·" not in m.group(1) else "en"
 
 
 def pandoc_docx(markdown, out, title, rows, banner, note, reference):
@@ -3207,8 +3234,58 @@ def pandoc_docx(markdown, out, title, rows, banner, note, reference):
     return None
 
 
+HOUSE_DOCS = ("urd", "user-story")  # documents that use the house template .docx by default (templates/docs/house.docx)
+
+
+def house_template(root, name, lang, args):
+    """The house template .docx the document is written into, None (no template: BA Pipeline's own cover), or an
+    error string. --template <file> wins, then .ba/local/templates/docs/<doc>.<lang>.docx, <doc>.docx, house.docx;
+    URD and user story documents fall back to the neutral templates/docs/house.docx of the package."""
+    if getattr(args, "template", None):
+        if args.template.lower() == "none":
+            return None
+        path = Path(args.template)
+        path = path if path.is_absolute() else root / path
+        return path if path.is_file() else f"no template {args.template}"
+    base = Path(name).stem
+    local = root / ".ba" / "local" / "templates" / "docs"
+    for candidate in (f"{base}.{lang}.docx", f"{base}.docx", "house.docx"):
+        if (local / candidate).is_file():
+            return local / candidate
+    if base in HOUSE_DOCS:
+        built_in = core_dir() / "templates" / "docs" / "house.docx"
+        return built_in if built_in.is_file() else None
+    return None
+
+
+def with_pictures(markdown, pictures, folder):
+    """For pandoc: each drawn PlantUML block becomes an image link to its PNG; blocks not drawn stay as code."""
+    import diagrams
+    lines, out, i, k = markdown.replace("\r\n", "\n").split("\n"), [], 0, 0
+    while i < len(lines):
+        fence = diagrams.FENCE.match(lines[i])
+        if not fence:
+            out.append(lines[i])
+            i += 1
+            continue
+        mark, lang, j = fence.group(1), fence.group(2).lower(), i + 1
+        while j < len(lines) and not lines[j].strip().startswith(mark):
+            j += 1
+        block = lines[i:j + 1]
+        if lang in diagrams.LANGS:
+            drawn = pictures[k] if k < len(pictures) else None
+            k += 1
+            if drawn:
+                png = (Path(folder) / drawn["source"]).with_suffix(".png").as_posix()
+                block = [f"![]({png})"]
+        out += block
+        i = j + 1
+    return "\n".join(out)
+
+
 def export_docx(root, args):
     import mddocx
+    import diagrams
     targets = export_targets(root, args)
     if isinstance(targets, str):
         print(f"error: {targets}", file=sys.stderr)
@@ -3230,6 +3307,7 @@ def export_docx(root, args):
     today = datetime.date.today().isoformat()
     failed = False
     for slug, doc, name, lang in targets:
+        lang = getattr(args, "lang", None) or lang
         L = COVER_LABELS.get(lang, COVER_LABELS["en"])
         markdown = (doc.paths[name]).read_text(encoding="utf-8-sig")
         if slug:
@@ -3248,11 +3326,27 @@ def export_docx(root, args):
         if not out.is_absolute():
             out = root / out
         out.parent.mkdir(parents=True, exist_ok=True)
+        template = house_template(root, name, lang, args)
+        if isinstance(template, str):
+            print(f"error: {template}", file=sys.stderr)
+            return 1
+        sources = diagrams.blocks(markdown)
+        pictures, notes = diagrams.render(root, sources, out.parent / "diagrams", out.stem)
+        for line in notes:
+            print(f"note: {line}")
         used = engine
+        if template is not None and engine == "pandoc":
+            if args.engine == "pandoc":
+                print(f"note: {template.name} is a house template - pandoc can't write into it, the built-in "
+                      "converter was used")
+            used = "builtin"
+        elif engine == "pandoc" and args.engine != "pandoc" and any(pictures):
+            used = "builtin"  # keeps the diagrams' SVG (editable in Word 365); pandoc would embed the PNG only
         rows = rows + [(L["source"], source), (L["exported"], today)]
         note = L["note"].format(src=source)
-        if engine == "pandoc":
-            error = pandoc_docx(markdown, out, title, rows + [(L["engine"], "pandoc")], banner, note, reference)
+        if used == "pandoc":
+            text = with_pictures(markdown, pictures, out.parent / "diagrams")
+            error = pandoc_docx(text, out, title, rows + [(L["engine"], "pandoc")], banner, note, reference)
             if error and args.engine == "pandoc":
                 print(f"error: {name}: {error}", file=sys.stderr)
                 failed = True
@@ -3262,13 +3356,37 @@ def export_docx(root, args):
                 used = "builtin"
         if used == "builtin":
             rows = rows + [(L["engine"], f"BA Pipeline {version_text()}")]
-            missing = mddocx.write_docx(out, title, mddocx.body_xml(markdown),
-                                        cover=mddocx.cover_xml(title, rows, banner, note), reference=reference)
-            if reference and missing:
-                print(f"note: {reference.name} has no style {', '.join(missing)} - BA Pipeline's own used for those")
+            media = mddocx.Media()
+            if template is not None:
+                status = next((v for k, v in rows if k == L["status"]), banner or L["draft"])
+                fields = {"TITLE": title, "DOCUMENT": next((v for k, v in rows if k == L["document"]), name),
+                          "VERSION": next((v for k, v in rows if k == L["version"]), "–"), "STATUS": status,
+                          "FEATURE": slug or "–", "DATE": today, "SOURCE": source, "CONTENTS": L["contents"],
+                          "PAGE": L["page"]}
+                try:
+                    body = mddocx.body_xml(markdown, pictures=pictures, media=media, lang=lang, shift=1,
+                                           numbered=mddocx.numbered_headings(template))
+                    missing, fill_notes = mddocx.fill_template(template, out, mddocx.status_xml(rows, banner, note)
+                                                               + body, fields, media=media)
+                except (OSError, ValueError, KeyError, UnicodeDecodeError, zipfile.BadZipFile) as error:
+                    print(f"error: {name}: template {template.name}: {error}", file=sys.stderr)
+                    failed = True
+                    continue
+                for line in fill_notes:
+                    print(f"note: {template.name}: {line}")
+            else:
+                body = mddocx.body_xml(markdown, pictures=pictures, media=media, lang=lang)
+                missing = mddocx.write_docx(out, title, body, cover=mddocx.cover_xml(title, rows, banner, note),
+                                            reference=reference, media=media)
+            styles_from = template or reference
+            if styles_from and missing:
+                print(f"note: {styles_from.name} has no style {', '.join(missing)} - BA Pipeline's own used for those")
         status = next((v for k, v in rows if k == L["status"]), banner or "")
+        drawn = sum(1 for p in pictures if p)
         print(f"wrote {os.path.relpath(out, root).replace(os.sep, '/')} - {name}, {status or 'draft'} ({used}"
-              + (f", styles from {reference.name}" if reference else "") + ")")
+              + (f", template {template.name}" if template is not None and used == "builtin" else "")
+              + (f", styles from {reference.name}" if reference and template is None else "")
+              + (f", {drawn}/{len(sources)} diagrams drawn" if sources else "") + ")")
     return 1 if failed else 0
 
 
@@ -3564,13 +3682,19 @@ def main(argv=None):
     p_export.add_argument("feature", nargs="?")
     p_export.add_argument("--out", help="default: exports/<feature>.xlsx, or exports/<feature>-<doc>-v<version>.docx")
     which = p_export.add_mutually_exclusive_group()
-    which.add_argument("--doc", help="one document of the feature to Word: brd, urd, user-guide or docs/<name>.md")
+    which.add_argument("--doc", help="one document of the feature to Word: brd, urd, user-story, user-guide or "
+                                     "docs/<name>.md")
     which.add_argument("--docs", action="store_true", help="every document in the feature's docs/ to Word")
     which.add_argument("--file", help="any markdown file to Word, e.g. an ad-hoc draft (no feature needed)")
     p_export.add_argument("--reference", help="a .docx whose styles to use (default: .ba/local/templates/docs/"
                                               "reference.docx if it exists)")
     p_export.add_argument("--engine", choices=("auto", "builtin", "pandoc"),
                           help="auto (default): pandoc if installed, else the built-in converter")
+    p_export.add_argument("--lang", choices=("vi", "en", "ja"),
+                          help="language of the cover and notes (default: the feature's Language)")
+    p_export.add_argument("--template", help="a house template .docx to write the document into, or none (default: "
+                                             ".ba/local/templates/docs/<doc>.<lang>.docx, <doc>.docx or house.docx; "
+                                             "URD and user story use templates/docs/house.docx)")
 
     p_turn = sub.add_parser("turn", help="end of every turn: log the turn's events, update the snapshot, record "
                                          "file changes; --gate also runs the checks")

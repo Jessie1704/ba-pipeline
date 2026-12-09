@@ -39,7 +39,7 @@ guess. A named stage always wins.
 |---------|-----|
 | "Here's an email from Linh" after handoff approval | answers to open questions (`ba-elicit`) or a change request (`ba-change`)? |
 | "This doesn't work" during testing | a defect, a requirement gap or a change request (`ba-uat` step 3 decides with the area owner) |
-| "Write the documentation" | which document and for whom: BRD, URD, user guide (`ba-docs`) or the handoff packs (`ba-handoff`)? |
+| "Write the documentation" | which document and for whom: BRD, URD, User Story document, user guide (`ba-docs`) or the handoff packs (`ba-handoff`)? |
 | "Update the rules" | for one feature (`ba-spec` or `ba-change`) or the system knowledge base (`ba-discover`)? |
 | "trạng thái" / "status" alone | the feature's progress (`ba-next`) or the states of a business object (`ba-model`)? |
 | "Write stories for this" / "viết story cho đoạn này" while a feature is in progress and `usage` is `ask` | an ad-hoc draft, or part of feature `<slug>`? |

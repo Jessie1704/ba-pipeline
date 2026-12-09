@@ -20,7 +20,7 @@ hãy lưu bằng chứng phê duyệt (email, biên bản) như một nguồn.
 | | |
 |---|---|
 | **Trọn vòng đời** | Định nghĩa (start, intake, elicit, scope, model, stories, UX, spec, review, handoff) → Giao hàng (refinement, test & UAT, phát hành) → yêu cầu thay đổi bất cứ lúc nào |
-| **Tài liệu chính thức** | `/ba-docs`: BRD, URD và hướng dẫn sử dụng cho người dùng cuối, sinh từ artifact, có dẫn nguồn và nhãn bằng chứng, mỗi tài liệu có phê duyệt riêng; hướng dẫn sử dụng chỉ mô tả những gì đã qua test |
+| **Tài liệu chính thức** | `/ba-docs`: BRD, URD, tài liệu User Story (tiếng Việt, Anh hoặc Nhật, có sơ đồ use case, activity, sequence) và hướng dẫn sử dụng cho người dùng cuối, sinh từ artifact, có dẫn nguồn và nhãn bằng chứng, mỗi tài liệu có phê duyệt riêng; hướng dẫn sử dụng chỉ mô tả những gì đã qua test |
 | **Tìm hiểu hệ thống cũ** | `/ba-discover`: kho kiến thức có nguồn cho từng hệ thống (các phần và ai nắm gì, quy trình và quy tắc đang chạy, dữ liệu, thuật ngữ, câu hỏi mở) kèm bản tóm tắt cho BA mới; các feature dẫn lại trang đã được xác nhận |
 | **Nói bằng lời, không cần nhớ lệnh** | Yêu cầu bằng tiếng Việt hay tiếng Anh được chuyển tới đúng stage (`reference/routing.md`); câu mơ hồ thì AI hỏi lại một câu; mỗi stage kết thúc bằng bước tiếp theo |
 | **Hai cách dùng** | **Pipeline** đầy đủ cho một feature, hoặc **ad-hoc**: dùng lẻ một trong 12 skill (intake, elicit, scope, model, stories, UX, spec, review, docs, thiết kế test UAT, handoff, discover) trên nội dung bạn dán hoặc đính kèm, ra bản nháp có đánh dấu trong `adhoc/` — không cần feature, không theo thứ tự stage, không có cổng. Quy tắc nội dung vẫn giữ. `.ba/config.json` → `usage` quyết định khi yêu cầu không nói rõ (mặc định: hỏi một câu) |
@@ -30,10 +30,10 @@ hãy lưu bằng chứng phê duyệt (email, biên bản) như một nguồn.
 | **Săn khoảng trống** | 12 lăng kính tìm khoảng trống, câu hỏi theo profile, câu hỏi có phương án và khuyến nghị, chia theo stakeholder; trả lời qua chat hoặc phiếu |
 | **Thích ứng theo loại công việc** | Profile cho web, mobile, API, tích hợp, batch, dữ liệu, AI, thay đổi nhỏ, quy trình phê duyệt, SaaS, chuyển đổi dữ liệu, và profile của riêng bạn |
 | **Review độc lập** | Reviewer ở context mới; mỗi lỗi có bằng chứng; kết luận dựa trên lỗi, không dựa vào một con số; walkthrough với Dev + QA trước khi bàn giao |
-| **RTM sống** | `ba rtm` giữ mỗi tiêu chí chấp nhận một dòng với test, kết quả, bằng chứng và người ghi; kết quả thiếu bằng chứng thật, hoặc do AI tự ghi, làm kiểm tra thất bại; AC thay đổi thì test lại; mọi kết quả được giữ trong result log |
-| **Kiểm tra tự động** | `ba check`: ID, nguồn gốc, Gherkin, từ mơ hồ (tiếng Anh và tiếng Việt), câu hỏi mở, governance, RTM, bàn giao, tài liệu, cổng, audit — trong vài giây |
-| **Audit trail chống sửa đổi** | Log chuỗi hash ghi quyết định, phê duyệt, cổng và thay đổi file, kèm người phê duyệt, tài khoản đã ghi, công cụ AI đã chạy và model AI |
-| **Cho stakeholder** | `ba status` (lời thường, tiếng Anh hoặc tiếng Việt), dashboard HTML, xuất Excel, KPI, và **bản Word** của BRD, URD, hướng dẫn sử dụng (`ba export --doc`) với trang bìa ghi trạng thái duyệt theo log, dùng style của mẫu Word công ty; dùng pandoc nếu máy đã cài |
+| **RTM sống** | `ba rtm` giữ mỗi tiêu chí chấp nhận một dòng với test, kết quả, bằng chứng và người ghi; kết quả thiếu bằng chứng làm kiểm tra thất bại; AC thay đổi thì test lại, lịch sử được giữ |
+| **Kiểm tra tự động** | `ba check`: ID, nguồn gốc, Gherkin, từ mơ hồ (tiếng Anh và tiếng Việt), câu hỏi mở, governance, RTM, bàn giao, audit — trong vài giây |
+| **Audit trail chống sửa đổi** | Log chuỗi hash ghi quyết định, phê duyệt, cổng và thay đổi file, kèm người phê duyệt, người nhập và model AI |
+| **Cho stakeholder** | `ba status` (lời thường, tiếng Anh hoặc tiếng Việt), dashboard HTML, xuất Excel, KPI, và **bản Word** của BRD, URD, tài liệu User Story, hướng dẫn sử dụng (`ba export --doc`) với trang bìa ghi trạng thái duyệt theo log, đổ vào template Word của công ty, có vẽ sơ đồ PlantUML; dùng pandoc nếu máy đã cài |
 | **Mọi công cụ AI** | Claude Code, GitHub Copilot, Cursor, Gemini CLI, Kiro (dạng steering hoặc **Kiro Power**), và mọi công cụ đọc `AGENTS.md` (Codex và các công cụ khác) |
 
 ## Cài đặt vào dự án
