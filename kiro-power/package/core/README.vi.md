@@ -133,17 +133,20 @@ hãy dùng Windows Terminal, PowerShell hoặc Terminal của macOS. Lệnh này
 đổi chế độ (`--mode quick`). Công cụ AI không chạy thay được.
 
 **Bất cứ lúc nào:** `ba-next` (làm gì tiếp?), `ba-change` (yêu cầu thay đổi — kể cả phát sinh từ UAT), `ba-docs`
-(tài liệu chính thức: BRD, URD, hướng dẫn sử dụng), `ba-discover` (tìm hiểu hệ thống đang chạy), `ba-audit` (ai quyết
+(tài liệu chính thức: BRD, URD, User Story, hướng dẫn sử dụng), `ba-discover` (tìm hiểu hệ thống đang chạy), `ba-audit` (ai quyết
 định gì, khi nào), `ba-profile` (điều chỉnh quy trình), `ba-step` (stage bổ sung do profile thêm vào).
 
-### Tài liệu chính thức: BRD, URD, hướng dẫn sử dụng (`ba-docs`)
+### Tài liệu chính thức: BRD, URD, User Story, hướng dẫn sử dụng (`ba-docs`)
 
-Nhiều tổ chức cần **BRD** (cho sponsor), **URD** (góc nhìn người dùng) hoặc **tài liệu hướng dẫn sử dụng** cho người
-dùng cuối. `ba-docs brd | urd | user-guide` tạo các tài liệu này từ chính các artifact của feature — không thêm yêu cầu
+Nhiều tổ chức cần **BRD** (cho sponsor), **URD** (góc nhìn người dùng, theo từng use case), **tài liệu User Story**
+(quy trình nghiệp vụ và từng story kèm tiêu chí chấp nhận) hoặc **tài liệu hướng dẫn sử dụng** cho người dùng cuối.
+`ba-docs brd | urd | user-story | user-guide` tạo các tài liệu này từ chính các artifact của feature — không thêm yêu cầu
 mới, mỗi câu đều dẫn ID hoặc gắn nhãn *Fact / Assumption / Inference / Unknown* — vào `requirements/<feature>/docs/`.
 Mỗi tài liệu có người duyệt riêng: BRD do business owner duyệt, URD do đại diện người dùng và PO, hướng dẫn sử dụng do
 PO cùng bộ phận hỗ trợ. Hướng dẫn sử dụng **chỉ mô tả những gì đã qua UAT**. Mẫu BRD riêng của tổ chức đặt ở
-`.ba/local/templates/docs/brd.md` và sẽ được dùng thay mẫu mặc định.
+`.ba/local/templates/docs/brd.md` và sẽ được dùng thay mẫu mặc định. URD và User Story có bản **tiếng Việt, tiếng Anh
+hoặc tiếng Nhật** (*"xuất URD tiếng Nhật"*, `--lang ja`), kèm **sơ đồ** — use case, activity có swimlane, sequence — viết
+bằng PlantUML từ bước model.
 
 **Cần bản Word?** Nói *"xuất BRD ra Word"*. AI chạy `ba export <feature> --doc brd` và trả về
 `exports/<feature>-brd-v<phiên-bản>.docx`. Trang bìa ghi phiên bản và trạng thái duyệt theo log — *Đã duyệt bởi … ngày
@@ -152,6 +155,13 @@ Word của công ty, lưu một tài liệu theo mẫu công ty thành `.ba/loca
 và bảng sẽ dùng style của mẫu (header, footer và logo không được chép sang). Nếu máy đã cài pandoc thì tool tự dùng;
 không có thì bộ chuyển đổi sẵn trong tool chạy mà không cần cài thêm. Luôn sửa trên file markdown, không sửa bản Word
 — phê duyệt áp dụng cho file markdown.
+
+URD và User Story được **đổ vào template Word**, nên trang bìa, logo, header, footer và mục lục là của tổ chức bạn: lưu
+template của bạn thành `.ba/local/templates/docs/urd.docx` hoặc `user-story.docx`, có `{{BODY}}` ở chỗ đặt nội dung
+(`templates/docs/README.md` liệt kê các placeholder); không có thì dùng template trung tính. **Sơ đồ được vẽ thành hình**
+khi máy có PlantUML (Java + `plantuml.jar` trong `.ba/local/tools/`): dạng SVG mà Word 365 chuyển được thành shape để
+sửa (chuột phải → *Convert to Shape*), kèm PNG cho Word cũ; file nguồn nằm trong `exports/diagrams/`. Không có PlantUML
+thì bản Word hiện mã nguồn sơ đồ. Graphviz là tuỳ chọn, cho sơ đồ lớn.
 
 ### Mới vào một dự án đang chạy (`ba-discover`)
 

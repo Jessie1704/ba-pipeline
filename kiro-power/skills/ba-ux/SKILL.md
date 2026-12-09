@@ -80,11 +80,11 @@ existing screen.
 
 ## Step 2 — Build `06-ux.md` from `templates/06-ux.md`
 
-1. **User journeys** — one per primary role/goal (Mermaid `journey` or `flowchart`): stages, actions,
+1. **User journeys** — one per primary role/goal (PlantUML activity diagram, one partition per stage): stages, actions,
    touchpoints, pain points removed (link to pain points in `01-intake.md`), emotional low points.
 2. **Screen inventory** `SCR-NN` — name, purpose, roles (from permissions matrix), entry points,
    stories/AC covered, new vs changed.
-3. **Navigation map** (Mermaid `flowchart`): screens and transitions, including back/cancel/error routes.
+3. **Navigation map** (PlantUML: one rectangle per `SCR-`, arrows labelled with the action): screens and transitions, including back/cancel/error routes.
 4. **Wireframes** — per screen, a low-fidelity layout as a fenced text block (boxes, labels, `[Button]`,
    `( ) radio`, `[x] checkbox`, `[____] input`, `▼ dropdown`). Low-fi on purpose: structure and content,
    not visual style.

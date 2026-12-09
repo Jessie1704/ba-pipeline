@@ -50,7 +50,7 @@ integration changes, or money/security/compliance behaviour changes → switch t
 - Why now — what is the cost of not doing it (to confirm it's worth the change)?
 
 ## 4. Model
-Before/after fragment only: the affected flow steps or state transitions as a small Mermaid diagram, or a
+Before/after fragment only: the affected flow steps or state transitions as a small PlantUML diagram, or a
 two-column table "Before | After". No full domain model; link to existing documentation instead.
 
 ## 5. Stories

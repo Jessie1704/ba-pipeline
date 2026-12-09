@@ -36,7 +36,7 @@ defaults; a *process-only* feature replaces `agent-brief.md` with procedures, a 
    implementable *without reading anything else*:
    - Context in 5 lines; glossary of domain terms used.
    - Scope / explicit non-scope ("Do NOT build …").
-   - Domain model, state machines (Mermaid), permission matrix.
+   - Domain model, state machines (PlantUML), permission matrix.
    - Business rules (full text + decision tables), data dictionary, messages (exact text).
    - Stories in implementation order (respect dependencies), each with full Gherkin AC.
    - Integrations & failure handling; NFRs as testable constraints.

@@ -45,8 +45,8 @@ when the migration is the project. For ongoing data feeds use `integration`; for
 
 ## 4. Model
 - **Object inventory** with dependencies (load order: e.g. customers before accounts before transactions).
-- Source and target conceptual models (Mermaid `erDiagram`) for in-scope objects.
-- **Lineage**: source object → transformation → target object (Mermaid `flowchart LR`).
+- Source and target conceptual models (PlantUML class diagram) for in-scope objects.
+- **Lineage**: source object → transformation → target object (PlantUML activity or component diagram, left to right).
 - State of in-flight items at cutover (state mapping old → new).
 
 ## 5. Stories

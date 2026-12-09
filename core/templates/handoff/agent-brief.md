@@ -28,7 +28,7 @@ defined — ask instead.>
 **Do NOT build:** …
 
 ## 4. Domain model, states, permissions
-<Mermaid ER + state diagrams; permission matrix>
+<PlantUML class + state diagrams; permission matrix>
 
 ## 5. Business rules
 <Full BR catalogue with decision tables>

@@ -135,17 +135,20 @@ terminal: use Windows Terminal, PowerShell or macOS Terminal. It also approves a
 mode change (`--mode quick`). The AI tool can't run it for them.
 
 **Anytime:** `ba-next` (what now?), `ba-change` (a change request — also from UAT), `ba-docs` (formal documents:
-BRD, URD, user guide), `ba-discover` (learn an existing system), `ba-audit` (who decided what, when), `ba-profile`
+BRD, URD, User Story, user guide), `ba-discover` (learn an existing system), `ba-audit` (who decided what, when), `ba-profile`
 (adapt the workflow), `ba-step` (an extra stage a profile adds).
 
-### Formal documents: BRD, URD, user guide (`ba-docs`)
+### Formal documents: BRD, URD, User Story, user guide (`ba-docs`)
 
-Many organisations need a **BRD** (for sponsors), a **URD** (the users' view) or a **user guide** for end users.
-`ba-docs brd | urd | user-guide` builds them from the feature's artifacts — no new requirements, every statement
+Many organisations need a **BRD** (for sponsors), a **URD** (the users' view, use case by use case), a **User Story
+document** (business workflow and every story with its acceptance criteria) or a **user guide** for end users.
+`ba-docs brd | urd | user-story | user-guide` builds them from the feature's artifacts — no new requirements, every statement
 cited or labelled *Fact / Assumption / Inference / Unknown* — into `requirements/<feature>/docs/`. Each document has
 its own approver: the BRD the business owner, the URD a user representative and the PO, the user guide the PO with
 support. A user guide describes **only behaviour that passed UAT**. Your house BRD format goes in
-`.ba/local/templates/docs/brd.md` and wins over the default.
+`.ba/local/templates/docs/brd.md` and wins over the default. URD and User Story come in **Vietnamese, English or
+Japanese** (*"URD in Japanese"*, `--lang ja`), with **diagrams** — use case, activity with swimlanes, sequence — written
+in PlantUML from the model.
 
 **Need it in Word?** Say *"export the BRD to Word"* (or *"xuất BRD ra Word"*). The AI runs `ba export <feature> --doc
 brd` and gives you `exports/<feature>-brd-v<version>.docx`. Its cover shows the version and the approval as the log
@@ -154,6 +157,13 @@ since. To use your company's Word look, save a document in your house template a
 `.ba/local/templates/docs/reference.docx`: headings, body text and tables take its styles (headers, footers and
 logos are not copied). If pandoc is installed it is used automatically; otherwise the built-in converter needs
 nothing extra. Always edit the markdown, never the Word copy — the approval applies to the markdown.
+
+URD and User Story go **into a Word template**, so the cover, logo, headers, footers and table of contents are your
+organisation's: save yours as `.ba/local/templates/docs/urd.docx` or `user-story.docx` with `{{BODY}}` where the
+content goes (`templates/docs/README.md` lists the placeholders); without one a neutral template is used. **Diagrams
+are drawn** when PlantUML is installed (Java + `plantuml.jar` in `.ba/local/tools/`): as SVG that Word 365 can turn into
+editable shapes (right-click → *Convert to Shape*), with a PNG for older Word; the sources stay in `exports/diagrams/`.
+Without PlantUML the Word copy shows the diagram's source. Graphviz is optional, for large diagrams.
 
 ### New on a running project (`ba-discover`)
 

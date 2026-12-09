@@ -19,7 +19,7 @@ fit — they don't make cheating impossible: keep the approvals themselves (emai
 | | |
 |---|---|
 | **A full lifecycle** | Define (start, intake, elicit, scope, model, stories, UX, spec, review, handoff) → Deliver (refine, test & UAT, release) → change requests at any time |
-| **Formal documents** | `/ba-docs`: BRD, URD and end-user guides generated from the artifacts, cited and labelled, each with its own approval; a user guide only describes tested behaviour |
+| **Formal documents** | `/ba-docs`: BRD, URD, User Story documents (Vietnamese, English or Japanese, with use case, activity and sequence diagrams) and end-user guides generated from the artifacts, cited and labelled, each with its own approval; a user guide only describes tested behaviour |
 | **Learn an existing system** | `/ba-discover`: a shared, sourced knowledge base per system (landscape and who knows what, current processes and rules, data, glossary, open questions) with an onboarding brief; features cite verified pages |
 | **Talk, don't memorise commands** | Requests in English or Vietnamese are routed to the right stage (`reference/routing.md`); ambiguous ones get one clarifying question; every stage ends with the next step |
 | **Two ways to work** | The full **pipeline** for a feature, or **ad-hoc**: any of 12 skills on its own (intake, elicit, scope, model, stories, UX, spec, review, docs, UAT test design, handoff, discover) on the text or files you give, as a marked draft in `adhoc/` — no feature, no stage order, no gates. The content rules stay. `.ba/config.json` → `usage` sets what happens when a request doesn't say (default: ask once) |
@@ -32,7 +32,7 @@ fit — they don't make cheating impossible: keep the approvals themselves (emai
 | **Live RTM** | `ba rtm` keeps one row per acceptance criterion and test, with results, evidence and the person who recorded them; results without real evidence, or recorded by the assistant, fail the check; changed AC are re-tested; every result is kept in a result log |
 | **Mechanical checks** | `ba check`: IDs, grounding, Gherkin, ambiguity (English and Vietnamese), open items, governance, RTM, handoff, documents, gates, audit — in seconds |
 | **Tamper-evident audit trail** | Hash-chained log of decisions, approvals, gates and file changes, with the approver, the account that recorded it, the AI tool it ran from and the AI model |
-| **For stakeholders** | `ba status` (plain-language, English or Vietnamese), an HTML dashboard, an Excel export, KPIs, and **Word copies** of the BRD, URD and user guide (`ba export --doc`), with a cover that shows the approval as logged, in your house template's styles; pandoc used when installed |
+| **For stakeholders** | `ba status` (plain-language, English or Vietnamese), an HTML dashboard, an Excel export, KPIs, and **Word copies** of the BRD, URD, User Story document and user guide (`ba export --doc`), with a cover that shows the approval as logged, written into your house Word template, PlantUML diagrams drawn in; pandoc used when installed |
 | **Any AI tool** | Claude Code, GitHub Copilot, Cursor, Gemini CLI, Kiro (as steering files or as a **Kiro Power**), and any tool that reads `AGENTS.md` (Codex and others) |
 
 ## Install into a project

@@ -175,7 +175,8 @@ STAGE_INTENTS = {
     "ba-refine": "backlog refinement, Definition of Ready, split stories, sprint preparation",
     "ba-uat": "test results, UAT, defect or requirement gap or change request, acceptance decision",
     "ba-release": "release notes, known issues, handover, KPIs, lessons learned",
-    "ba-docs": "BRD, URD, user guide or user manual for end users; tài liệu BRD, URD, hướng dẫn sử dụng",
+    "ba-docs": "BRD, URD, User Story document, user guide or user manual, with diagrams; tài liệu BRD, URD, "
+                "User story, hướng dẫn sử dụng, có sơ đồ",
     "ba-discover": "new on the project, learn the existing system; mới vào dự án, tìm hiểu hệ thống cũ",
     "ba-change": "change request after drafting or approval, impact analysis",
     "ba-next": "what next? status",

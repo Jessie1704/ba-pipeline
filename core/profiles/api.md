@@ -34,7 +34,7 @@ An interface other software calls: REST/GraphQL/gRPC endpoints, partner APIs, in
 - Sandbox / test environment for consumers? Documentation format?
 
 ## 4. Model
-Domain model (resources and relationships), resource state machines, **sequence diagrams** (Mermaid `sequenceDiagram`)
+Domain model (resources and relationships), resource state machines, **sequence diagrams** (PlantUML sequence diagram)
 for each main interaction, permissions as consumer/scope × operation.
 
 ## 5. Stories

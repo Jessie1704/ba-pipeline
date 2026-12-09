@@ -27,7 +27,7 @@ def parts(path):
         for name in z.namelist():
             if name.endswith((".xml", ".rels")):
                 minidom.parseString(z.read(name))  # every part is well-formed XML
-        return {n: z.read(n).decode("utf-8") for n in z.namelist()}
+        return {n: z.read(n).decode("utf-8") if n.endswith((".xml", ".rels")) else z.read(n) for n in z.namelist()}
 
 
 class DocxCase(unittest.TestCase):
