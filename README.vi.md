@@ -9,11 +9,11 @@ lại; **con người quyết định**: cổng (gate) thuộc về một ngư�
 chính người đó. Công cụ phát hiện và cảnh báo những gì không khớp — không làm cho gian lận trở thành bất khả thi:
 hãy lưu bằng chứng phê duyệt (email, biên bản) như một nguồn.
 
-**Phiên bản:** 1.1.0 · **Giấy phép:** giữ mọi quyền (không cấp giấy phép mã nguồn mở) · **Thay đổi:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
+**Phiên bản:** 1.2.1 (`VERSION`) · **Giấy phép:** giữ mọi quyền (không cấp giấy phép mã nguồn mở) · **Thay đổi:** [CHANGELOG.md](CHANGELOG.md) · **Release notes:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
 · **English:** [README.md](README.md) · **Ghi công:** [CREDITS.md](CREDITS.md)
 
-> **Bạn là BA?** Đọc hướng dẫn sử dụng: [core/README.vi.md](core/README.vi.md). File này được cài vào mọi dự án ở
-> `.ba/core/README.vi.md`.
+> **Bạn là BA?** Đọc hướng dẫn sử dụng: [core/README.vi.md](core/README.vi.md)
+> ([English](core/README.md)). File này được cài vào mọi dự án ở `.ba/core/README.vi.md`.
 
 ## Bạn nhận được gì
 
@@ -52,7 +52,7 @@ python ba-pipeline/install.py status --target <dự-án>
 - **update** hiện changelog kể từ phiên bản của bạn, thay `core/` và `tools/`, giữ `.ba/local/` và cấu hình, nâng
   cấp `_status.md` của mọi feature (mỗi lần nâng cấp được ghi vào audit trail), từ chối hạ phiên bản trừ khi có
   `--force`. **Dự án đang dùng BA Copilot (0.x) nâng cấp tại chỗ.**
-- `--dry-run` để xem trước. Mở **phiên mới** trong công cụ AI sau khi cài.
+- `--dry-run` để xem trước init và update. Mở **phiên mới** trong công cụ AI sau khi cài.
 
 Sau đó mở dự án trong công cụ AI và nói *"bắt đầu một feature mới"* (hoặc `/ba-start`).
 
@@ -92,25 +92,73 @@ Khi sửa package, dựng lại power bằng `python tools/build_power.py` (có 
 ## Công cụ dòng lệnh
 
 ```bash
-python .ba/tools/ba.py check <feature>                   # kiểm tra tự động
+python .ba/tools/ba.py check <feature> [--only status,ids,ranges,register,ground,gherkin,tables,ambiguity,open,governance,rtm,handoff,docs,gates,audit]
 python .ba/tools/ba.py check --file <đường-dẫn>          # kiểm tra một file lẻ, ví dụ bản nháp ad-hoc
 python .ba/tools/ba.py adhoc [<skill> --topic "<chủ đề>"] # cài đặt ad-hoc; file cho bản nháp (hoặc lý do skill chỉ chạy trong pipeline)
-python .ba/tools/ba.py rtm <feature>                     # tạo/cập nhật rtm.md — ma trận truy vết sống
-python .ba/tools/ba.py kpi <feature>                     # KPI phát hành từ RTM và audit log
-python .ba/tools/ba.py status <feature> --lang vi        # trạng thái bằng lời thường
-python .ba/tools/ba.py status <feature> --html exports/<feature>.html   # dashboard một trang
-python .ba/tools/ba.py export <feature>                  # xuất Excel: câu hỏi, quyết định, cổng, AC, quy tắc, RTM
-python .ba/tools/ba.py export <feature> --doc brd        # xuất BRD ra Word (urd, user-guide; --docs: tất cả)
+python .ba/tools/ba.py turn <feature> [--events <file|->] [--gate --stage "<n Name>"]   # mỗi lượt một lần: sự kiện, số liệu, file thay đổi
+python .ba/tools/ba.py context <feature> <stage>         # stage cần gì (kể cả chế độ, cổng con người, RTM)
+python .ba/tools/ba.py rtm <feature>                     # tạo/cập nhật rtm.md, ma trận truy vết sống
+python .ba/tools/ba.py kpi <feature> [--json]            # KPI phát hành từ RTM và audit log
+python .ba/tools/ba.py status <feature> [--html FILE] [--lang en|vi]   # trạng thái bằng lời thường / dashboard một trang
+python .ba/tools/ba.py export <feature> [--out FILE.xlsx]               # xuất Excel: register, quyết định, cổng, AC, spec, RTM
+python .ba/tools/ba.py export <feature> --doc brd|urd|user-guide | --docs [--reference house.docx] [--engine auto|builtin|pandoc]
+                                                         # xuất tài liệu ra Word (exports/<feature>-<doc>-v<phiên-bản>.docx)
 python .ba/tools/ba.py export --file <đường-dẫn>         # xuất một file markdown bất kỳ (vd. bản nháp ad-hoc) ra Word
-python .ba/tools/ba.py approve <feature> --gate "8 Review" --as "<họ tên>" --decision D-NN   # người duyệt tự xác nhận
+python .ba/tools/ba.py approve <feature> --gate "8 Review" | --doc docs/brd.md | --mode quick --as "<họ tên>" --decision D-NN
+                                                         # người duyệt tự xác nhận, trong terminal của chính họ
+python .ba/tools/ba.py where [--save]                    # dự án đang dùng bản quy trình nào (bản cài cố định hay bản của power)
 python .ba/tools/ba.py discover <hệ-thống>               # tạo hoặc xem kho kiến thức knowledge/<hệ-thống>/
-python .ba/tools/ba.py audit verify --all                # kiểm tra audit log không bị sửa
+python .ba/tools/ba.py answers new|read <feature> …      # phiếu trả lời cho stakeholder
+python .ba/tools/ba.py questions archive <feature>       # chuyển câu hỏi đã đóng sang 02-closed.md
+python .ba/tools/ba.py audit event|sync|verify|hook …    # audit trail
 ```
 
-Danh sách đầy đủ: [README.md](README.md#tools).
+Cài đặt trong `.ba/config.json`:
+
+- `requirements_dir`, `tools`.
+- `usage` (`ask` · `pipeline` · `adhoc`): cách xử lý yêu cầu không nêu feature. Mặc định `ask`.
+- `allow_adhoc`: `false` để tắt ad-hoc. Do PO hoặc business owner quyết.
+- `adhoc_dir`: thư mục bản nháp ad-hoc. Mặc định `adhoc`.
+- `model` (tuỳ chọn): ghi vào mọi sự kiện. Đặt bằng `install.py --model`.
+- `human_gates`: cổng con người theo chế độ, ví dụ `{"standard": [3, 8, 9, 11]}`.
+- `knowledge_max_age_days`: mặc định 180.
+
+Biến môi trường: `BA_ROOT`, `BA_ACTOR`, `BA_MODEL`, `BA_VIA`, `BA_SESSION`.
+
+## Cấu trúc thư mục
+
+```
+core/                         quy trình — cài vào .ba/core/, bị thay khi cập nhật
+  README.md, README.vi.md     hướng dẫn sử dụng cho BA (tiếng Anh, tiếng Việt)
+  MANUAL.md                   quy tắc AI tuân theo (§0 ánh xạ thuật ngữ sang từng công cụ; §4a rào cản cho AI)
+  stages/ba-*.md              20 playbook (13 stage + docs, discover, change, next, step, profile, audit)
+  agents/requirements-reviewer.md
+  reference/                  ID, audit, kiểm tra, định tuyến (ví dụ tiếng Anh và tiếng Việt)
+  templates/                  template theo stage; docs/ (BRD, URD, hướng dẫn sử dụng); knowledge/ (kho kiến thức hệ thống)
+  checklists/ profiles/ glossary.md
+tools/ba.py                   kiểm tra, RTM, KPI, trạng thái, xuất file, audit trail
+tools/adapters.py             file riêng cho từng công cụ (Claude Code, AGENTS.md, Copilot, Cursor, Gemini, Kiro)
+tools/build_power.py          dựng kiro-power/ (Kiro Power) từ package
+kiro-power/                   Kiro Power: plugin.json, POWER.md, skills/ (22, playbook nằm sẵn bên trong), package/ (quy trình)
+install.py                    init · update · status (ghim phiên bản, override, migration)
+adapters/CAPABILITIES.md      mỗi công cụ nhận gì; độ tin cậy của định dạng; cách hạ cấp an toàn
+examples/requirements/expense-claims/   pilot hư cấu, dùng làm test fixture
+tests/                        239 test
+```
+
+## Phát triển
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Test chạy trên bản sao tạm của `examples/`. Giữ `ba check` của ví dụ không có FAIL. Nếu cố ý đổi một quy tắc, sửa
+ví dụ và test cùng lúc. Giữ line ending LF (`.gitattributes` đặt `-text`; `core.autocrlf` phải tắt) để audit log
+chuỗi hash của ví dụ vẫn verify được sau khi clone.
 
 ## Tình trạng và giới hạn
 
 Quy trình đã được chạy thử trên một feature hư cấu với câu trả lời stakeholder giả lập, chưa chạy với stakeholder
 thật và team giao hàng thật; các stage giao hàng (refinement, UAT, phát hành) đã có test cho
-phần công cụ nhưng chưa có kinh nghiệm thực tế. Xem *Known limitations* trong [RELEASE_NOTES.md](RELEASE_NOTES.md).
+phần công cụ nhưng chưa có kinh nghiệm thực tế. Ba vòng review độc lập đã được xử lý trước bản phát hành này. Xem
+*Known limitations* trong [RELEASE_NOTES.md](RELEASE_NOTES.md).

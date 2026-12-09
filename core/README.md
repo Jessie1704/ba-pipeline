@@ -219,8 +219,8 @@ buy/configure (SaaS), data migration — plus 12 suggestions to install and your
 
 Set *Language* in `_status.md` → *Preferences* (`en`, `vi`, …). Questions, documents, packs and chat follow it.
 IDs (`US-003`), section headings, column names, canonical values (`Blocking`, `Open`, `Pass`) and the Gherkin
-keywords `Given/When/Then` stay in English — the checks read them. The ambiguity check knows Vietnamese vague
-words too (*nhanh, thân thiện, phù hợp, v.v.*).
+keywords `Given/When/Then` stay in English — the checks read them. Business terms stay as the business says them.
+The ambiguity check knows Vietnamese vague words too (*nhanh, thân thiện, phù hợp, v.v., nên…*).
 
 ## 10. Quality: how the workflow keeps requirements honest
 
@@ -327,7 +327,7 @@ non-functional need · `MSG` message · `SCR` screen · `TS` test scenario · `C
 | `rtm` says "out of date" | Run `python .ba/tools/ba.py rtm <feature>` |
 | `audit verify` says FAILED | A log was edited or a line removed. Restore it from git and find out why — never "repair" it |
 | Kiro creates a "spec" | Use a normal chat session, not Kiro's Spec mode |
-| Kiro Power: *Check for updates* does nothing; Kiro's *Kiro - Powers* log says "No name was provided for author" | Kiro's copy of the repository has no git author: `git -C ~/.kiro/powers/repos/kiro-power config user.name "Kiro power updater"` and `… config user.email "kiro-power-updater@localhost"` (on Windows `~` is `%USERPROFILE%`), then check again. Since 1.2.1 the power does this itself whenever it is used; the command is only needed right after a fresh install |
+| Kiro Power: *Check for updates* does nothing; Kiro's *Kiro - Powers* log says "No name was provided for author" | Kiro's copy of the repository has no git author: `git -C ~/.kiro/powers/repos/kiro-power config user.name "Kiro power updater"` and `… config user.email "kiro-power-updater@localhost"` (on Windows `~` is `%USERPROFILE%`), then check again. Since 1.2.1 the power does this itself whenever it is used; right after a fresh install, use the power in one chat first and check again, or run the command |
 | Kiro Power: "can't find the package" | Run `python "<folder of the power>/package/tools/ba.py" where --save` once in the project; the folder is where Kiro keeps powers (`~/.kiro/powers/installed/…`) or where you cloned the repository |
 | "Mode cell says … but the last change approved …" | The Mode changes only with the PO's or business owner's decision: log `settings.changed` "Mode: …" with their `D-` (or `ba approve --mode`) |
 
