@@ -1,12 +1,14 @@
 ---
 name: ba-handoff
-description: Generate role-specific deliverables from a reviewed requirements feature — PO approval one-pager, AI coding agent build brief, QA test pack, designer brief (UI features), plain-language team summary, traceability and the live RTM — in requirements/<slug>/handoff/, plus Excel and dashboard copies for stakeholders. Optionally push stories to Jira/Azure DevOps if a connector is available. Use when review has passed, or when the BA asks to "hand off", "package", "send to dev/PO/QA". Tiếng Việt: bàn giao — gói tài liệu cho PO, dev/AI agent, QA, designer, team; RTM; xuất Excel. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature.
+description: Handoff packs from a reviewed feature: PO one-pager, AI agent brief, QA pack, designer brief, team summary, RTM, Excel. Use for: hand off, package for dev/QA/PO; bàn giao, đóng gói cho dev, QA, PO. Also runs ad-hoc, no feature needed (dùng lẻ được).
 ---
 
 # /ba-handoff — One source, every audience
 
 > **Start:** `ba context <slug> ba-handoff` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "9 Handoff"`.
+> **Pilot:** if `ba context` lists the `consistency-checker` sub-agent, run it before generating the packs (MANUAL
+> §7a); a Critical finding stops the handoff until it is fixed or decided (`D-`).
 >
 > **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
 > `ba turn`; never write in a feature. Get the file from `ba adhoc ba-handoff --topic "…"`, frame it with

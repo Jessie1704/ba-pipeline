@@ -46,6 +46,8 @@ project) turns ad-hoc off: `ba adhoc <skill>` refuses, and you offer the workflo
 | `ba-profile` | changes the project's governed profiles | — |
 | `ba-step` | runs a stage a feature's approach adds | — |
 
+`ba-help` works the same either way: it reads the routing table and writes nothing.
+
 ## The draft
 
 1. `ba adhoc <skill> --topic "<a few words>"` → the file to write (`adhoc/<date>-<skill>-<topic>.md`; folder set by

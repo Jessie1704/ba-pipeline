@@ -1,8 +1,8 @@
 ---
 name: ba-elicit
-description: "Gap analysis and elicitation for a requirements feature. Systematically finds what is missing, vague or contradictory using 12 gap lenses, then produces prioritised questions grouped by stakeholder (ready to send), interview/workshop agendas, and records answers as decisions. Use after intake, when answers come back from stakeholders, or when the BA asks \"what am I missing?\". Tiếng Việt: tìm khoảng trống, đặt câu hỏi cho stakeholder theo từng người, ghi nhận câu trả lời. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
+description: "Gap analysis with 12 lenses, questions per stakeholder, record answers. Use for: what am I missing, questions for X, here are the answers; còn thiếu gì, câu hỏi cho stakeholder, đây là câu trả lời, điền phiếu xong. Also runs ad-hoc, no feature needed (dùng lẻ được)."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   package: ba-pipeline
 ---
 

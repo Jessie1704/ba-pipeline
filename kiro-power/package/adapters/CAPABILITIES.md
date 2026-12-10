@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|
 | **Instructions** (always loaded) | `CLAUDE.md` block, imports `@.ba/core/MANUAL.md` | `AGENTS.md` block | `.github/copilot-instructions.md` block (Copilot also reads `AGENTS.md`) | `.cursor/rules/ba-pipeline.mdc` (`alwaysApply`) | `GEMINI.md` block, imports `@./.ba/core/MANUAL.md` | `.kiro/steering/ba-pipeline.md` (`inclusion: always`), includes `#[[file:.ba/core/MANUAL.md]]` |
 | **Stage commands** (`/ba-intake` …) | Skills `.claude/skills/ba-*/SKILL.md` | — say "run intake"; the instructions map requests to stages | Prompt files `.github/prompts/ba-*.prompt.md` | Commands `.cursor/commands/ba-*.md` | Commands `.gemini/commands/ba-*.toml` | Type `#ba-intake` … (manual steering `.kiro/steering/ba-*.md`) or say "run intake" |
-| **Independent reviewer** | Sub-agent `.claude/agents/requirements-reviewer.md` (read-only tools) | Tool's sub-agent if any, else new chat (MANUAL §7) | Custom agent `.github/agents/requirements-reviewer.agent.md`; else new chat | New chat or background agent (MANUAL §7) | New session (MANUAL §7) | New session (MANUAL §7) |
+| **Independent reviewer** (+ pilot sub-agents, MANUAL §7a) | Sub-agents `.claude/agents/requirements-reviewer.md`, `source-extractor.md`, `consistency-checker.md` (read-only tools) | Tool's sub-agent if any, else new chat (MANUAL §7) | Custom agents `.github/agents/*.agent.md` (reviewer + pilots); else new chat | New chat or background agent (MANUAL §7) | New session (MANUAL §7) | New session (MANUAL §7) |
 | **Automatic file audit** | `PostToolUse` hook → `ba audit hook` (merged into `.claude/settings.json`) | `ba turn` per turn | `ba turn` per turn | `ba turn` per turn | `ba turn` per turn | `ba turn` per turn |
 | **Protect audit logs & core** | Deny rules in `.claude/settings.json` | Instruction only | Instruction only | Instruction only | Instruction only | Instruction only |
 | **Runs `ba` tooling** | Yes (shell) | If the tool can run shell commands | Agent mode | Agent | Yes (shell) | Yes (agent runs shell commands, asks first) |
@@ -36,7 +36,7 @@ agent doesn't appear, check the tool's docs and adjust `tools/adapters.py` (one 
 | `.kiro/steering/*.md` (`inclusion: always / manual`, `#[[file:…]]`) | Medium — not yet tried in Kiro | Steering panel lists the files; `#ba-intake` appears in chat suggestions; the manual's content is included |
 
 **Kiro Power:** besides the steering files, the repository ships a self-contained Kiro Power in `kiro-power/`
-(Agent Plugins layout: `plugin.json`, 22 skills with their playbooks inline, `POWER.md`, and the workflow in
+(Agent Plugins layout: `plugin.json`, 23 skills with their playbooks inline, `POWER.md`, and the workflow in
 `package/`). Import it from GitHub (`.../tree/main/kiro-power`) or from a folder; nothing is installed in the project —
 the skills find `package/` (marker file `ba-pipeline.package`) and run `package/tools/ba.py`; `ba where --save`
 records the path in `.ba/config.json`. The optional `ba-setup` skill pins a copy in `.ba/` with `install.py`.

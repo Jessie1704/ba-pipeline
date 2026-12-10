@@ -39,7 +39,8 @@ Pipeline và đề xuất bắt đầu bằng `ba-start`.
 2. **Đưa tài liệu:** bỏ ghi chú, email, tài liệu vào `requirements/<feature>/sources/`, hoặc dán vào chat.
 3. **Intake:** chạy `ba-intake`. AI liệt kê dữ kiện kèm nguồn, phát hiện mâu thuẫn, đề xuất *hướng tiếp cận*.
 4. **Câu hỏi:** chạy `ba-elicit`. Bạn nhận câu hỏi chia theo từng stakeholder, mỗi câu có phương án và khuyến nghị.
-5. Khi phân vân: `ba-next` cho biết việc nên làm tiếp theo; `python .ba/tools/ba.py status <feature>` cho bản
+5. Khi phân vân: `ba-help` (hoặc `ba help "<việc muốn làm>"`) cho biết muốn làm việc gì thì dùng lệnh nào;
+   `ba-next` cho biết việc nên làm tiếp theo trong một feature; `python .ba/tools/ba.py status <feature>` cho bản
    tóm tắt trạng thái bằng lời thường, có thể gửi thẳng cho stakeholder.
 
 ## 3. Gọi một stage trong công cụ của bạn
@@ -133,7 +134,7 @@ rồi gõ tên để xác nhận. Lệnh bị từ chối khi chạy trong termi
 hãy dùng Windows Terminal, PowerShell hoặc Terminal của macOS. Lệnh này cũng duyệt tài liệu (`--doc docs/brd.md`, gắn với đúng nội dung lúc duyệt) hoặc việc
 đổi chế độ (`--mode quick`). Công cụ AI không chạy thay được.
 
-**Bất cứ lúc nào:** `ba-next` (làm gì tiếp?), `ba-change` (yêu cầu thay đổi — kể cả phát sinh từ UAT), `ba-docs`
+**Bất cứ lúc nào:** `ba-help` (muốn làm X thì dùng lệnh nào), `ba-next` (làm gì tiếp?), `ba-change` (yêu cầu thay đổi — kể cả phát sinh từ UAT), `ba-docs`
 (tài liệu chính thức: BRD, URD, User Story, hướng dẫn sử dụng), `ba-discover` (tìm hiểu hệ thống đang chạy), `ba-audit` (ai quyết
 định gì, khi nào), `ba-profile` (điều chỉnh quy trình), `ba-step` (stage bổ sung do profile thêm vào).
 
@@ -171,6 +172,14 @@ hiện tại"*). Stage này xây kho kiến thức dùng chung, có nguồn, tro
 **ai nắm gì**, quy trình và quy tắc đang chạy hôm nay (kể cả cách làm vòng), dữ liệu chính, thuật ngữ, câu hỏi mở theo
 từng người — kèm bản tóm tắt đọc trong 10 phút. Chủ hệ thống xác nhận từng trang; các feature sau dẫn lại trang đã
 xác nhận thay vì hỏi lại, và `ba discover <hệ-thống>` cho biết trang nào đã cũ.
+
+### Một bộ dữ kiện chung cho mọi feature (`context/`)
+
+Những gì đúng cho cả dự án — ai quyết định gì, danh sách stakeholder, thuật ngữ nghiệp vụ, chuẩn tài liệu của đơn vị,
+quy định, NFR nền — đặt trong `context/` (`ba project-context --init` tạo sẵn các trang). Người phụ trách điền và xác
+nhận; mỗi trang ghi stage nào cần nó, và `ba context` chỉ đưa cho stage đó đúng các trang này, chỉ phần đã điền. Trang
+*Draft* được coi là giả định, trang *Verified* là nguồn; nguồn của feature mâu thuẫn với trang thì thành câu hỏi cho
+người phụ trách trang. Nhờ vậy AI làm việc trên cùng một bộ dữ kiện ở mọi phiên, không dựa vào trí nhớ.
 
 ## 5. Chế độ: nhẹ hay chặt tuỳ công việc
 
@@ -291,6 +300,8 @@ requirements/<feature>/
 exports/              bản Excel, Word và dashboard (ba export, ba status --html)
 .ba/core/             quy trình (bị thay khi cập nhật — đừng sửa)
 .ba/local/            template, profile, checklist, glossary riêng của bạn (ghi đè core)
+context/              dữ kiện chung cho mọi feature: quyền quyết định, stakeholder, thuật ngữ, chuẩn (ba project-context)
+knowledge/<hệ-thống>/ hệ thống đang chạy hôm nay vận hành thế nào (ba-discover)
 ```
 
 **Bảng ID:** `SRC` nguồn · `G` mục tiêu · `Q` câu hỏi · `A` giả định · `D` quyết định · `R` rủi ro · `IS` hạng mục

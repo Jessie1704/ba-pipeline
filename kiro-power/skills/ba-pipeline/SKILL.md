@@ -2,7 +2,7 @@
 name: ba-pipeline
 description: "Business analysis and requirements work with BA Pipeline: new features or requests, meeting notes, stakeholder questions and answers, scope, process models, user stories with acceptance criteria, UX, specifications, reviews, handoff packs, BRD/URD/user guides, refinement, UAT, release, change requests, learning an existing system, audit questions - in the full workflow or ad-hoc (one skill, no feature). Use for any requirements task when no more specific ba-* skill was named, and read it once per session before any ba-* skill. Tiếng Việt: mọi việc phân tích nghiệp vụ và requirements — feature mới, ghi chú họp, câu hỏi cho stakeholder, phạm vi, user story, đặc tả, review, bàn giao, BRD/URD, UAT, phát hành, thay đổi."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # BA Pipeline — start here
@@ -60,6 +60,7 @@ skill of this power with its playbook inside (`ba-start`, `ba-intake`, …). Uns
 | `ba-discover` | new on the project, learn the existing system; mới vào dự án, tìm hiểu hệ thống cũ |
 | `ba-change` | change request after drafting or approval, impact analysis |
 | `ba-next` | what next? status |
+| `ba-help` | which command for what I want to do; dùng lệnh nào, trợ giúp |
 | `ba-step` | an extra stage from a profile: vendor evaluation, threat model, cutover plan… |
 | `ba-profile` | list, install or create approach profiles; change one feature's plan |
 | `ba-audit` | who approved or decided what and when, why was it skipped, audit report |
@@ -118,7 +119,7 @@ standard mode (§8): you prepare them, the approver closes them.
 | 11 | `/ba-uat` | `11-uat.md`, RTM results | 👤 Every AC tested with evidence; acceptance decision by the approver |
 | 12 | `/ba-release` | `12-release.md` | 👤 Scope reconciled with the RTM; known issues owned; handover accepted |
 
-Cross-cutting: `/ba-next`, `/ba-change` (change requests — from drafting to after release), `/ba-docs` (formal
+Cross-cutting: `/ba-help` (which command for what the BA wants; `ba help "<words>"`), `/ba-next`, `/ba-change` (change requests — from drafting to after release), `/ba-docs` (formal
 documents: BRD, URD, User Story, user guide — 👤 approved by their approver), `/ba-discover` (learn an existing system into a
 shared `knowledge/` base before or between features), `/ba-audit`, `/ba-profile`, `/ba-step <id>` (extra stages a
 profile adds). Stages are iterative; every return is recorded in
@@ -167,6 +168,7 @@ foundations (missing ones are questions), governance, the register files, gates 
 sections, open questions and assumptions. Show it in the chat too (chat only if the BA says not to save). Run
 `ba check --file <path>` and fix its FAILs. Skills that run ad-hoc, their minimum input and what they leave out:
 `reference/adhoc.md`; start, next, refine, release, change, audit, profile and step run only in the pipeline.
+Ad-hoc has no `ba context`: read `ba project-context --stage <skill>` instead, when the project has `context/`.
 
 **From ad-hoc to the pipeline.** A draft is never approved work: give it to `/ba-intake` as a source, and the stages
 re-derive and re-check what they take from it.
@@ -180,6 +182,14 @@ re-derive and re-check what they take from it.
 `.ba/core/` is replaced on update — never edit it; the project's own files go in `.ba/local/`. Ad-hoc drafts (§1a)
 go in `adhoc/`, outside features and the audit trail.
 Create features with `/ba-start`, never by hand.
+
+**Project context** — `context/` (`ba project-context --init`): the organisation's standing facts every feature
+shares — decision rights, stakeholders, business glossary, document standards, regulations, NFR baselines. People
+own it; `ba context` gives each stage only the pages its `stages:` line names, filled-in part only. A *Verified* page
+is a source (cite it once as `SRC-`); a *Draft* page is an assumption (`A-`). A feature source that contradicts a
+page is a `Q-` for the page's owner — never pick one silently. Never edit `context/` unless the BA asks, and never set
+a page *Verified*. `knowledge/<system>/` is one existing system as it runs today; `context/` is what holds across
+systems.
 
 ## 3. IDs
 
@@ -278,6 +288,20 @@ Use the first option available: (1) a sub-agent with read-only access; (2) a new
 the independent requirements reviewer. Read `.ba/core/agents/requirements-reviewer.md` and follow it exactly for
 `requirements/<slug>/`. Do not edit any files."*; (3) another tool or model. Review in the conversation that
 wrote the requirements caps the verdict at *Conditional*, and `08-review.md` says so.
+
+## 7a. Pilot sub-agents (off unless `.ba/config.json` → `pilot_agents: true`)
+
+Two read-only helpers that work in their own context, so the main conversation keeps less in mind. `ba context`
+lists them for the stages that use them only when the pilot is on; otherwise the stage does the work itself.
+
+| Sub-agent | Used by | Delegate when | You then |
+|-----------|---------|---------------|----------|
+| `agents/source-extractor.md` | `/ba-intake`, `/ba-discover` | the sources are more than ~15 pages or 3 files | write the stage file from its extract; check 3 of its quotes against the source before you rely on it; anything without a quote is not a fact |
+| `agents/consistency-checker.md` | `/ba-review` (before the reviewer), `/ba-handoff` (before the packs), `/ba-change` (after applying) | always, when the pilot is on | fix or ask about each finding; record what you changed |
+
+Give a helper the slug, the files and the `ba context` output; never ask it to edit. Where the tool has no
+sub-agents, skip the helper (the stage covers the same ground) — never open a new chat just for it. The pilot
+is measured with `tests/evals/subagents-pilot.md` before it becomes the default.
 
 ## 8. Stage entry protocol
 

@@ -38,7 +38,8 @@ BA Pipeline and suggest starting with `ba-start`.
 2. **Give it the material:** put your notes, emails and documents in `requirements/<feature>/sources/`, or paste them.
 3. **Intake:** run `ba-intake`. It lists facts with their source, spots contradictions, and proposes an *approach*.
 4. **Questions:** run `ba-elicit`. You get questions grouped by stakeholder, each with options and a recommendation.
-5. Whenever you're unsure: `ba-next` tells you the single best next step; `python .ba/tools/ba.py status <feature>`
+5. Whenever you're unsure: `ba-help` (or `ba help "<what you want>"`) tells you which command fits what you want to do;
+   `ba-next` tells you the single best next step in a feature; `python .ba/tools/ba.py status <feature>`
    gives a plain-language status you can paste to stakeholders.
 
 ## 3. How to run a stage in your tool
@@ -134,7 +135,7 @@ and types their name to confirm. It is refused inside an AI tool's terminal (inc
 terminal: use Windows Terminal, PowerShell or macOS Terminal. It also approves a document (`--doc docs/brd.md`, pinned to its content) or a
 mode change (`--mode quick`). The AI tool can't run it for them.
 
-**Anytime:** `ba-next` (what now?), `ba-change` (a change request — also from UAT), `ba-docs` (formal documents:
+**Anytime:** `ba-help` (which command for what I want to do), `ba-next` (what now?), `ba-change` (a change request — also from UAT), `ba-docs` (formal documents:
 BRD, URD, User Story, user guide), `ba-discover` (learn an existing system), `ba-audit` (who decided what, when), `ba-profile`
 (adapt the workflow), `ba-step` (an extra stage a profile adds).
 
@@ -172,6 +173,15 @@ current system"*). It builds a shared, sourced knowledge base in `knowledge/<sys
 and **who knows what**, today's processes and rules (as they really work, including workarounds), key data, the
 glossary, open questions by person — plus a 10-minute onboarding brief. The system owner verifies each page;
 later features cite the verified pages instead of asking again, and `ba discover <system>` shows what is stale.
+
+### One set of facts for every feature (`context/`)
+
+What holds across the whole project — who decides what, the stakeholders, the business glossary, the house document
+standards, regulations, NFR baselines — goes in `context/` (`ba project-context --init` creates the pages). People
+fill and verify them; each page says which stages need it, and `ba context` gives a stage only those pages, filled-in
+part only. A *Draft* page counts as an assumption, a *Verified* page as a source, and a feature source that
+contradicts a page becomes a question for its owner. The AI works from the same facts in every session instead of
+from memory.
 
 ## 5. Modes: as light or as strict as the work needs
 
@@ -287,6 +297,8 @@ requirements/<feature>/
 exports/              Excel, Word and dashboard copies (ba export, ba status --html)
 .ba/core/             the workflow (replaced on update — don't edit)
 .ba/local/            your own templates, profiles, checklists, glossary (override core)
+context/              facts every feature shares: decision rights, stakeholders, glossary, standards (ba project-context)
+knowledge/<system>/   how one existing system works today (ba-discover)
 ```
 
 **ID cheat sheet:** `SRC` source · `G` goal · `Q` question · `A` assumption · `D` decision · `R` risk · `IS` scope

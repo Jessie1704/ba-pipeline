@@ -250,7 +250,7 @@ EVENT_TYPES = {
     "gate.failed", "gate.reopened", "check.run", "question.raised", "question.answered", "assumption.confirmed",
     "assumption.rejected", "decision.recorded", "review.scored", "approval.recorded", "cr.logged", "cr.decided",
     "cr.applied", "handoff.generated", "profile.changed", "correction", "rtm.updated", "result.recorded",
-    "uat.round", "release.completed", "docs.generated", "draft.reviewed", "knowledge.updated", "settings.changed",
+    "uat.round", "release.completed", "docs.generated", "draft.reviewed", "knowledge.updated", "context.updated", "settings.changed",
     "files.bulk-edit", "ba.installed", "ba.updated", "template.migrated", "note"}
 STAGE_EVENTS = ("stage.", "gate.")  # must name a feature and a numbered stage ("3 Scope")
 PLACEHOLDER_MODELS = {"x", "ai", "model", "test", "none", "unknown", "n/a", "-", "llm", "tbd"}
@@ -745,7 +745,10 @@ def pending_changes(root, feature=None):
             candidates.append(base / "config.json")
         if (root / KNOWLEDGE_DIR).is_dir():  # system knowledge bases (/ba-discover) belong to the workspace
             candidates += [p for p in (root / KNOWLEDGE_DIR).rglob("*") if p.is_file() and not p.name.endswith(".lock")]
-        prefix = (".ba/", KNOWLEDGE_DIR + "/")
+        ctx = context_dir(root)
+        if ctx.is_dir():  # project context (ba project-context) belongs to the workspace too
+            candidates += [p for p in ctx.rglob("*") if p.is_file() and not p.name.endswith(".lock")]
+        prefix = (".ba/", KNOWLEDGE_DIR + "/", ctx.relative_to(root).as_posix() + "/")
     else:
         folder = requirements_dir(root) / feature
         candidates = [p for p in folder.rglob("*") if p.is_file() and "_audit" not in p.relative_to(folder).parts
@@ -803,7 +806,8 @@ def cmd_audit_sync(root, args):
 
 
 KNOWLEDGE_DIR = "knowledge"
-TRACKED = re.compile(r"^(requirements|profiles|templates|checklists|systems|knowledge)/|^glossary\.md$|^\.ba/(local/|config\.json$)"
+CONTEXT_DIR = "context"  # project context: the organisation's standing facts (ba project-context)
+TRACKED = re.compile(r"^(requirements|profiles|templates|checklists|systems|knowledge|context)/|^glossary\.md$|^\.ba/(local/|config\.json$)"
                      r"|^(CLAUDE|AGENTS|GEMINI)\.md$|^\.claude/(skills|agents|hooks)/|^\.claude/settings(\.local)?\.json$")
 
 
@@ -1089,6 +1093,10 @@ PIPELINE_ONLY = {
 }
 
 
+# Skills that work the same with or without a feature (they write no draft).
+ANY_MODE = {"ba-help": "works anywhere - it only reads the routing table and writes nothing"}
+
+
 def adhoc_settings(root):
     config = load_config(root)
     usage = str(config.get("usage", "ask")).lower()
@@ -1112,12 +1120,16 @@ def cmd_adhoc(root, args):
         print(f"drafts go to: {s['dir']}/")
         print(f"ad-hoc skills: {', '.join(ADHOC_STAGES)}")
         print(f"workflow only: {', '.join(PIPELINE_ONLY)}")
+        print(f"any time: {', '.join(ANY_MODE)}")
         return 0
     skill = args.skill if args.skill.startswith("ba-") else "ba-" + args.skill
     if not s["allowed"]:
         print(f"REFUSED  ad-hoc use is turned off for this project (.ba/config.json -> allow_adhoc: false, a decision of "
               f"the PO or business owner). Use the workflow: /ba-start, then {skill}.")
         return 1
+    if skill in ANY_MODE:
+        print(f"{skill} needs no draft file: it {ANY_MODE[skill].split(' - ', 1)[-1]}.")
+        return 0
     if skill in PIPELINE_ONLY:
         print(f"REFUSED  {skill} runs only in the workflow: {PIPELINE_ONLY[skill]}.")
         return 1
@@ -2053,6 +2065,14 @@ def cmd_context(root, args):
                                                      f"you**: prepare the evidence, ask, log gate.passed with actor = "
                                                      f"approver and refs = the D-/SRC-" if label and stage_number(label)
                                                      in gates_h else ""))
+    pilots = PILOT_AGENTS.get(stage, [])
+    if pilots and load_config(root).get("pilot_agents") is True:
+        out.append("## Pilot sub-agents (on: .ba/config.json -> pilot_agents; MANUAL §7a)\n"
+                   + "\n".join(f"- `{name}` ({core_dir().as_posix()}/agents/{name}.md): {when}" for name, when in pilots))
+    project = context_for_stage(root, stage)
+    if project:
+        out.append("## Project context (context/ - the organisation's standing facts; cite the page as a SRC-, "
+                   "raise a Q- when a feature source contradicts it)\n" + "\n\n".join(project))
     if stage in ("ba-start", "ba-intake", "ba-elicit", "ba-model", "ba-spec", "ba-discover", "ba-docs"):
         kb = knowledge_summary(root)
         if kb:
@@ -3503,6 +3523,299 @@ def cmd_discover(root, args):
     return 0
 
 
+# --------------------------------------------------------------------------- project context: the organisation's standing facts
+
+PILOT_AGENTS = {  # MANUAL §7a: stage -> [(sub-agent, when to use it)], listed by ba context only when the pilot is on
+    "ba-intake": [("source-extractor", "let it read the sources when they are more than ~15 pages or 3 files; write "
+                                        "step 2 from its extract and check 3 quotes")],
+    "ba-discover": [("source-extractor", "let it read long or many documents; write the pages from its extract")],
+    "ba-review": [("consistency-checker", "run it before the reviewer; pass its findings to the reviewer")],
+    "ba-handoff": [("consistency-checker", "run it before the packs; a Critical finding stops the handoff")],
+    "ba-change": [("consistency-checker", "run it after applying the change to find old values left behind")],
+}
+CONTEXT_MAX_LINES = 60  # per page in ba context; the rest stays in the file (.ba/config.json -> context_max_lines)
+
+
+def context_dir(root):
+    return root / str(load_config(root).get("context_dir") or CONTEXT_DIR).strip("/\\")
+
+
+def context_pages(root):
+    """[(path, meta, body)] for context/*.md except README.md. meta: stages (set or {'all'}), status, owner, updated."""
+    folder = context_dir(root)
+    pages = []
+    for path in sorted(folder.glob("*.md")) if folder.is_dir() else []:
+        if path.name.lower() == "readme.md":
+            continue
+        text = path.read_text(encoding="utf-8-sig")
+        meta, body = {}, text
+        m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+        if m:
+            body = text[m.end():]
+            for line in m.group(1).splitlines():
+                if ":" in line:
+                    key, value = line.split(":", 1)
+                    meta[key.strip().lower()] = value.strip()
+        raw = meta.get("stages", "all").strip("[] ")
+        meta["stages"] = {s.strip() if s.strip().startswith("ba-") or s.strip() == "all" else "ba-" + s.strip()
+                          for s in raw.split(",") if s.strip()} or {"all"}
+        meta.setdefault("status", "Draft")
+        pages.append((path, meta, body.strip()))
+    return pages
+
+
+def context_compact(body):
+    """The filled-in part of a context page: no comments, no empty rows, no tables or headings left with nothing."""
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    lines = []
+    for line in body.splitlines():
+        if line.startswith("|") and not re.match(r"^\|[\s:-]*\|", line):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if sum(1 for c in cells if c) < 2:  # an unfilled row: just the label, or nothing
+                continue
+        lines.append(line.rstrip())
+    keep = []
+    for i, line in enumerate(lines):  # a table header with no data row under it
+        if line.startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:-]*\|", lines[i + 1]):
+            if not (i + 2 < len(lines) and lines[i + 2].startswith("|")):
+                continue
+        if re.match(r"^\|[\s:-]*\|", line) and not (keep and keep[-1].startswith("|")):
+            continue
+        keep.append(line)
+    out = []
+    for i, line in enumerate(keep):  # a heading followed only by blank lines and the next heading
+        if line.startswith("#"):
+            rest = next((l for l in keep[i + 1:] if l.strip()), "#")
+            if rest.startswith("#") and (rest.count("#") <= line.split(" ")[0].count("#") or not rest.strip("# ")):
+                continue
+        out.append(line)
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+    return text if re.search(r"^(?!#)\S", text, re.M) else ""
+
+
+def context_for_stage(root, stage):
+    """The context pages a stage needs, filled-in part only, each cut to context_max_lines. Draft pages are marked:
+    the AI uses them as assumptions, not facts."""
+    limit = int(load_config(root).get("context_max_lines", CONTEXT_MAX_LINES))
+    out = []
+    for path, meta, body in context_pages(root):
+        if "all" not in meta["stages"] and stage not in meta["stages"]:
+            continue
+        text = context_compact(body)
+        if not text:
+            continue  # still the template: nothing to say
+        rel = path.relative_to(root).as_posix()
+        verified = meta["status"].lower().startswith("verified")
+        head = (f"### {rel} ({meta['status']}" + (f", owner {meta['owner']}" if meta.get("owner") else "")
+                + (f", updated {meta['updated']}" if meta.get("updated") else "") + ")"
+                + ("" if verified else " - not verified: use it as an assumption (A-), not as a fact"))
+        lines = text.splitlines()
+        shown = lines[:limit]
+        more = len(lines) - len(shown)
+        out.append(head + "\n" + "\n".join(shown)
+                   + (f"\n… {more} more lines - open {rel} only if this stage needs them" if more > 0 else ""))
+    return out
+
+
+def cmd_project_context(root, args):
+    """context/: the organisation's standing facts every feature shares (standards, people, terms, rules)."""
+    folder = context_dir(root)
+    rel = folder.relative_to(root).as_posix()
+    if args.init:
+        templates = core_dir() / "templates" / "context"
+        local = root / ".ba" / "local" / "templates" / "context"
+        created = []
+        folder.mkdir(parents=True, exist_ok=True)
+        for page in sorted(templates.glob("*.md")):
+            target = folder / page.name
+            if target.exists():
+                continue
+            source = local / page.name if (local / page.name).is_file() else page
+            write_lf(target, source.read_text(encoding="utf-8"))
+            created.append(page.name)
+        if created:
+            append_events(audit_log_path(root, None), [{
+                "source": "skill", "type": "context.updated", "actor": actor_default(), "reported_by": actor_default(),
+                "via": via_default(), "tool": f"ba-pipeline {version_text()}",
+                "summary": f"{rel}/ created from templates: {', '.join(created)} (all Draft)"}])
+            record_changes(root, None, pending_changes(root, None))
+        print(f"{rel}/: " + (f"created {', '.join(created)}" if created else "every page already exists - nothing changed"))
+        print("Fill the pages with the BA lead (sources, not memory); the owner sets status: Verified.")
+        return 0
+    if args.stage:
+        stage = args.stage if args.stage.startswith("ba-") else "ba-" + args.stage
+        parts = context_for_stage(root, stage)
+        print(f"# Project context for {stage}\n\n" + ("\n\n".join(parts) if parts else
+              f"(nothing in {rel}/ for {stage})"))
+        return 0
+    pages = context_pages(root)
+    if not pages:
+        print(f"no project context yet - `ba project-context --init` creates {rel}/ from templates")
+        return 0
+    print(f"{rel}/  (read by ba context for the stages listed; Draft pages count as assumptions)")
+    for path, meta, body in pages:
+        stages = "all" if "all" in meta["stages"] else ", ".join(sorted(meta["stages"]))
+        print(f"  {path.name:22} {meta['status']:10} {len(body.splitlines()):4} lines  stages: {stages}")
+    return 0
+
+
+# --------------------------------------------------------------------------- help: which command for what the BA wants
+
+HELP_STOP = set("""a an the i to my me of and or is it this that for on in at be we our you
+tôi mình thì cho của là có không được và để với này đó các những một ra nhé giúp""".split())
+HELP_PHASES = (("Define", ["ba-start", "ba-intake", "ba-elicit", "ba-scope", "ba-model", "ba-stories", "ba-ux",
+                           "ba-spec", "ba-review", "ba-handoff"]),
+               ("Deliver", ["ba-refine", "ba-uat", "ba-release"]),
+               ("Any time", ["ba-docs", "ba-discover", "ba-change", "ba-next", "ba-help", "ba-step", "ba-profile",
+                             "ba-audit"]))
+
+
+def help_norm(text, accents=True):
+    """Lower case, words only. Without accents (đ → d) when the BA typed none: 'tai lieu' matches 'tài liệu', but a
+    query with accents keeps them, so 'biên bản' does not match 'bàn giao'."""
+    text = unicodedata.normalize("NFC", text).lower()
+    if not accents:
+        text = unicodedata.normalize("NFD", text.replace("đ", "d"))
+        text = "".join(c for c in text if unicodedata.category(c) != "Mn")
+    return " ".join(re.findall(r"\w+", text))
+
+
+def help_tokens(text, accents=True):
+    return [w for w in help_norm(text, accents).split() if w not in HELP_STOP]
+
+
+def help_rows(root):
+    """[{en, vi, target, phrases, ambiguous}] from reference/routing.md."""
+    path = resolve(root, "reference/routing.md")
+    rows, ambiguous = [], False
+    for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else []:
+        if line.startswith("## "):
+            ambiguous = "mbiguous" in line
+            continue
+        if not line.startswith("|") or re.match(r"^\|\s*-", line):
+            continue
+        cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if cells[0].startswith(("The BA says", "Request")):
+            continue
+        en, vi, target = (cells + ["", "", ""])[:3] if not ambiguous else (cells[0], "", cells[-1])
+        phrases = re.findall(r"[\"“]([^\"”]+)[\"”]", en + " " + vi) or [en]
+        rows.append({"en": en, "vi": vi, "target": target, "phrases": phrases, "ambiguous": ambiguous,
+                     "stages": re.findall(r"`(ba-[a-z]+)`", target)})
+    return rows
+
+
+def help_score(query, phrases, weight, accents):
+    """Best score of the query against a row's example phrases. A whole phrase inside the query scores highest;
+    otherwise the shared words count, rare words (\"URD\", \"wireframe\") more than common ones (\"tài liệu\")."""
+    q, qt, best, hit = f" {help_norm(query, accents)} ", set(help_tokens(query, accents)), 0.0, ""
+    for phrase in phrases:
+        clean = phrase.replace("…", " ").replace("/", " ")
+        norm, toks = help_norm(clean, accents), set(help_tokens(clean, accents))
+        if not toks:
+            continue
+        if f" {norm} " in q:
+            score = 2 + len(toks) + sum(weight(w) for w in toks)
+        else:
+            shared = toks & qt
+            score = sum(weight(w) for w in shared) * (len(shared) / len(toks)) ** 0.5 if shared else 0
+        if score > best:
+            best, hit = score, phrase
+    return best, hit
+
+
+def stage_summary(name):
+    path = core_dir() / "stages" / f"{name}.md"
+    if not path.is_file():
+        return ""
+    m = re.search(r"^description: (.*)$", path.read_text(encoding="utf-8"), re.M)
+    return m.group(1).split(" Use for:")[0].split(" Use when")[0].strip() if m else ""
+
+
+def adhoc_inputs(root):
+    path = resolve(root, "reference/adhoc.md")
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    return {m.group(1): plain(m.group(2)) for m in re.finditer(r"^\| `(ba-[a-z]+)` \|\s*([^|]+)\|", text, re.M)}
+
+
+def help_stage_lines(root, name, inputs):
+    if name in ADHOC_STAGES:
+        mode = f"ad-hoc: yes (no feature needed) · minimum input: {inputs.get(name, '—')}"
+    elif name in ANY_MODE:
+        mode = f"ad-hoc: {ANY_MODE[name]}"
+    else:
+        mode = f"ad-hoc: no - {PIPELINE_ONLY.get(name, 'needs a feature')}; start with /ba-start"
+    return [f"   does: {stage_summary(name)}", f"   {mode}"]
+
+
+def cmd_help(root, args):
+    """Which skill or command fits what the BA wants to do: `ba help "<words>"`, or the whole guide."""
+    rows = help_rows(root)
+    by_stage = {}
+    for r in rows:
+        if not r["ambiguous"] and len(r["stages"]) == 1:
+            by_stage.setdefault(r["stages"][0], r)
+    query = " ".join(args.query or []).strip()
+    if not query:
+        print("BA Pipeline - what to type for what you want (say it in your own words, or type the /command)")
+        for phase, names in HELP_PHASES:
+            print(f"\n{phase}")
+            for name in names:
+                r = by_stage.get(name)
+                en = r["phrases"][0] if r else ""
+                vi = next((p for p in r["phrases"] if p in r["vi"] and p != en), "") if r else ""
+                print(f"  /{name:<12} {one_line_text(stage_summary(name), 95)}")
+                if r:
+                    print(f"  {'':13} e.g. \"{en}\"" + (f" · \"{vi}\"" if vi else ""))
+        print("\nCommands (no stage): ba status <feature> [--html] · ba export <feature> [--doc brd|urd|user-guide] · "
+              "ba rtm <feature> · ba kpi <feature> · ba adhoc · ba where")
+        print('Look something up: ba help "<what you want to do>"   e.g.  ba help "tôi muốn viết URD"')
+        return 0
+    accents = help_norm(query) != help_norm(query, accents=False)
+    df = {}
+    for r in rows:
+        for w in {w for p in r["phrases"] for w in help_tokens(p.replace("/", " "), accents)}:
+            df[w] = df.get(w, 0) + 1
+    weight = lambda w: 1.0 / df.get(w, 1)  # noqa: E731 - a word in one row weighs 1, in four rows 0.25
+    scored = []
+    for r in rows:
+        score, hit = help_score(query, r["phrases"], weight, accents)
+        if score >= 0.5:
+            scored.append((score, hit, r))
+    if not scored:  # fall back on the skills' own descriptions
+        qt = set(help_tokens(query, accents))
+        for name in ADHOC_STAGES.keys() | PIPELINE_ONLY.keys() | ANY_MODE.keys():
+            overlap = len(qt & set(help_tokens(stage_summary(name), accents)))
+            if overlap:
+                scored.append((overlap, "", {"target": f"`{name}`", "stages": [name], "ambiguous": False}))
+    if not scored:
+        print(f'No match for "{query}". Run `ba help` for the whole guide, or describe the result you want '
+              f"(a document, questions, stories, a review…).")
+        return 1
+    scored.sort(key=lambda x: -x[0])
+    top = scored[0][0]
+    shown, seen, inputs = 0, set(), adhoc_inputs(root)
+    print(f'For "{query}":')
+    for score, hit, r in scored:
+        if shown == 3 or score < top * 0.6:
+            break
+        key = r["target"]
+        if key in seen:
+            continue
+        seen.add(key)
+        shown += 1
+        if r["ambiguous"]:
+            print(f"{shown}. Ambiguous - ask the BA: {plain(r['target'])}")
+            continue
+        name = r["stages"][0] if len(r["stages"]) == 1 and r["target"].startswith("`ba-") else ""
+        print(f"{shown}. {'/' + name if name else plain(r['target'])}" + (f'   (matched "{hit}")' if hit else ""))
+        if name:
+            for line in help_stage_lines(root, name, inputs):
+                print(line)
+    if shown > 1:
+        print("More than one fits: pick by the result you want; if unsure, the AI asks one question before starting.")
+    return 0
+
+
 # --------------------------------------------------------------------------- where: which copy of the workflow is in use
 
 PACKAGE_MARKER = "ba-pipeline.package"  # file at the root of the copy bundled in the Kiro Power
@@ -3744,6 +4057,14 @@ def main(argv=None):
     p_verify.add_argument("--all", action="store_true")
     audit.add_parser("hook", help="post-edit hook (JSON on stdin)")
 
+    p_pctx = sub.add_parser("project-context", help="context/: the organisation's standing facts (standards, people, "
+                                                    "terms, rules) that ba context gives every stage")
+    p_pctx.add_argument("--init", action="store_true", help="create context/ from the templates (keeps existing pages)")
+    p_pctx.add_argument("--stage", help="print what one stage gets (for ad-hoc work, which has no ba context)")
+
+    p_help = sub.add_parser("help", help='which skill or command fits what you want to do: ba help "<words>"')
+    p_help.add_argument("query", nargs="*", help="what you want to do, in English or Vietnamese")
+
     sub.add_parser("version", help="print the BA Pipeline version")
 
     args = parser.parse_args(argv)
@@ -3753,7 +4074,8 @@ def main(argv=None):
         print(version_text())
         return 0
     simple = {"adhoc": cmd_adhoc, "rtm": cmd_rtm, "kpi": cmd_kpi, "status": cmd_status, "export": cmd_export, "discover": cmd_discover,
-              "approve": cmd_approve, "where": cmd_where}
+              "approve": cmd_approve, "where": cmd_where, "help": cmd_help,
+              "project-context": cmd_project_context}
     if args.command in simple:
         return simple[args.command](root, args)
     if args.command == "check":

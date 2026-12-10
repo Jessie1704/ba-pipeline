@@ -6,7 +6,7 @@ keywords: ["business analysis", "BA", "requirements", "user story", "acceptance 
 author: "Jessie1704"
 ---
 
-# BA Pipeline 1.3.0
+# BA Pipeline 1.4.0
 
 AI-assisted business analysis from the first request to the release: build-ready requirements with human gates, an independent review, a live traceability matrix and a tamper-evident audit trail. Tiếng Việt: quy trình BA có AI hỗ trợ từ yêu cầu đầu tiên đến phát hành.
 
@@ -31,7 +31,7 @@ AI-assisted business analysis from the first request to the release: build-ready
 - Drafts stay drafts until a named person reviews them; secrets and personal data stay out of prompts.
 
 ## Skills in this power
-`ba-pipeline` (entry, manual and routing) · `ba-start` · `ba-intake` · `ba-elicit` · `ba-scope` · `ba-model` · `ba-stories` · `ba-ux` · `ba-spec` · `ba-review` · `ba-handoff` · `ba-refine` · `ba-uat` · `ba-release` · `ba-docs` · `ba-discover` · `ba-change` · `ba-next` · `ba-step` · `ba-profile` · `ba-audit` · `ba-setup`
+`ba-pipeline` (entry, manual and routing) · `ba-start` · `ba-intake` · `ba-elicit` · `ba-scope` · `ba-model` · `ba-stories` · `ba-ux` · `ba-spec` · `ba-review` · `ba-handoff` · `ba-refine` · `ba-uat` · `ba-release` · `ba-docs` · `ba-discover` · `ba-change` · `ba-next` · `ba-help` · `ba-step` · `ba-profile` · `ba-audit` · `ba-setup`
 (optional pin)
 
 Documentation: `package/core/README.md` (English), `package/core/README.vi.md` (tiếng Việt). All rights reserved by the

@@ -1,8 +1,8 @@
 ---
 name: ba-scope
-description: "Define the problem, measurable goals, success metrics, in-scope and out-of-scope items, assumptions, constraints, dependencies and risks for a requirements feature in 03-scope.md. Use after intake/elicitation, or when the BA needs to align with the Product Owner on what is being built and why. Tiếng Việt: vấn đề, mục tiêu đo được, trong và ngoài phạm vi, MVP, PO xác nhận. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
+description: "Problem, measurable goals, in/out of scope, MVP, risks in 03-scope.md, PO confirmation. Use for: goals, scope, MVP, PO confirmed scope; mục tiêu, phạm vi, trong/ngoài phạm vi, MVP, PO đã chốt. Also runs ad-hoc, no feature needed (dùng lẻ được)."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   package: ba-pipeline
 ---
 

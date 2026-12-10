@@ -1,8 +1,8 @@
 ---
 name: ba-step
-description: "Run an extra stage that an approach profile adds to the workflow (for example vendor evaluation, fit-gap analysis, threat model, data profiling, cutover plan, experiment plan, autonomy review). Use when _status.md lists an extra stage as next, or the BA names one with /ba-step <stage-id>. Tiếng Việt: chạy stage bổ sung do profile thêm vào (đánh giá nhà cung cấp, threat model, cutover…)."
+description: Run an extra stage a profile adds (vendor evaluation, fit-gap, threat model, data profiling, cutover plan). Use when _status.md lists one or the BA names /ba-step <id>; chạy stage bổ sung do profile thêm vào.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   package: ba-pipeline
 ---
 

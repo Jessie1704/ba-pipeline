@@ -34,7 +34,7 @@ class AdapterCase(unittest.TestCase):
 
 class GenerateTests(AdapterCase):
     def test_every_stage_has_a_command_in_every_tool(self):
-        self.assertEqual(len(STAGES), 20)
+        self.assertEqual(len(STAGES), 21)
         self.generate()
         for name in STAGES:
             for rel in (f".claude/skills/{name}/SKILL.md", f".github/prompts/{name}.prompt.md",

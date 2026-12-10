@@ -1,6 +1,6 @@
 ---
 name: ba-refine
-description: Backlog refinement and sprint preparation for a handed-off feature — prepare the stories and open questions, let the PO explain value and order, let Dev/Tech Lead check feasibility and dependencies and QA check testability, record the team's split and estimate, and check the Definition of Ready per story in 10-refinement.md. Use after handoff when stories go into a sprint, when a story is too big for one sprint, or when the BA asks "are these stories ready?". Tiếng Việt: refinement và chuẩn bị sprint — kiểm tra Definition of Ready, tách story, ghi ước lượng của team.
+description: Backlog refinement: Definition of Ready per story, team split and estimates in 10-refinement.md. Use for: refinement, is this story ready, sprint planning; refinement, story sẵn sàng chưa, chuẩn bị sprint.
 ---
 
 # /ba-refine — Make stories ready for a sprint

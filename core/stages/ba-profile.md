@@ -1,6 +1,6 @@
 ---
 name: ba-profile
-description: Manage approach profiles — list available profiles, install a suggested one from the catalogue, create a custom profile through a short interview, edit or retire one, validate profile files, override the approach for a single feature, or learn improvements from completed features. Use when the BA wants a new type of project/solution handled differently, says "we also do X kinds of projects", wants to change which stages or documents a type produces, or wants to tweak one feature's plan. Tiếng Việt: quản lý profile theo loại công việc; thay đổi kế hoạch của một feature.
+description: Manage approach profiles: list, install, create, edit, validate; override one feature's stage plan. Use for: we also do X kind of projects, skip UX for this feature; loại dự án khác, đổi kế hoạch stage, bỏ UX cho feature này.
 ---
 
 # /ba-profile — Define how each kind of work is analysed

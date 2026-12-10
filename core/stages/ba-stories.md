@@ -1,6 +1,6 @@
 ---
 name: ba-stories
-description: Write epics and user stories with Gherkin acceptance criteria, edge cases, priorities (MoSCoW), dependencies and a story map for a requirements feature in 05-stories.md. Use after modelling, or when the BA asks to create, split, refine or prioritise user stories / backlog items. Tiếng Việt: viết epic, user story và tiêu chí chấp nhận Gherkin. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature.
+description: Epics and user stories with Gherkin acceptance criteria, MoSCoW, story map in 05-stories.md. Use for: user stories, acceptance criteria, split a story, backlog; viết user story, tiêu chí chấp nhận, tách story. Also runs ad-hoc, no feature needed (dùng lẻ được).
 ---
 
 # /ba-stories — Backlog that can be built and tested

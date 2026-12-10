@@ -58,7 +58,7 @@ Sau đó mở dự án trong công cụ AI và nói *"bắt đầu một feature
 
 ## Kiro: dùng dạng Kiro Power (không cần cài)
 
-Repo có sẵn một **Kiro Power** tự chứa trong [`kiro-power/`](kiro-power/) (định dạng Agent Plugins: `plugin.json`, 22 skill,
+Repo có sẵn một **Kiro Power** tự chứa trong [`kiro-power/`](kiro-power/) (định dạng Agent Plugins: `plugin.json`, 23 skill,
 kèm `POWER.md` cho định dạng power cũ của Kiro). Quy trình chạy từ thư mục `package/` của power; dự án chỉ chứa dữ liệu.
 
 1. Trong Kiro: bảng **Powers** → **Add Custom Power** → **Import power from GitHub** →
@@ -108,6 +108,8 @@ python .ba/tools/ba.py approve <feature> --gate "8 Review" | --doc docs/brd.md |
                                                          # người duyệt tự xác nhận, trong terminal của chính họ
 python .ba/tools/ba.py where [--save]                    # dự án đang dùng bản quy trình nào (bản cài cố định hay bản của power)
 python .ba/tools/ba.py discover <hệ-thống>               # tạo hoặc xem kho kiến thức knowledge/<hệ-thống>/
+python .ba/tools/ba.py project-context [--init | --stage <stage>]   # context/: dữ kiện chung cho mọi feature
+python .ba/tools/ba.py help ["<việc muốn làm>"]          # muốn làm việc này thì dùng lệnh nào
 python .ba/tools/ba.py answers new|read <feature> …      # phiếu trả lời cho stakeholder
 python .ba/tools/ba.py questions archive <feature>       # chuyển câu hỏi đã đóng sang 02-closed.md
 python .ba/tools/ba.py audit event|sync|verify|hook …    # audit trail

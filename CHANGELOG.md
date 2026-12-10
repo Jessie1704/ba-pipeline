@@ -4,6 +4,34 @@ All notable changes to BA Pipeline and to its predecessors, BA Guardian Angel (1
 follow semantic versioning: a **major** bump changes artifact formats or the audit log in a way existing features
 must migrate; **minor** adds stages, checks or profiles; **patch** fixes wording and bugs.
 
+## 1.4.0 — 2026-12-10 — Help, shorter skill descriptions, project context, pilot sub-agents
+
+### Added
+- **`/ba-help` and `ba help "<words>"`** — which skill or command fits what the BA wants to do, in English or
+  Vietnamese (with or without accents): what it does, whether it runs ad-hoc, the minimum input. It reads
+  `reference/routing.md`, so the answer and the AI's own routing come from the same table. `ba help` alone prints
+  the whole guide by phase. Works with no feature and writes nothing.
+- **Project context, `context/`** (`ba project-context --init`): decision rights, stakeholders, business glossary,
+  document standards, regulations and NFR baselines that hold for every feature. Each page names the stages that need
+  it; `ba context` gives a stage only those pages, filled-in part only, cut to `context_max_lines` (60). *Draft* pages
+  are assumptions, *Verified* pages sources; a contradiction with a feature source becomes a question. Changes are
+  recorded in the workspace audit log (`context.updated`, file hashes). `ba project-context --stage <stage>` serves
+  ad-hoc work. `/ba-start` offers to set it up once.
+- **Pilot sub-agents, off by default** (`.ba/config.json` → `pilot_agents: true`, MANUAL §7a):
+  `source-extractor` reads long or many sources for `/ba-intake` and `/ba-discover` in its own context and returns
+  facts with verbatim quotes and locations; `consistency-checker` finds the same fact stated differently across a
+  feature's files for `/ba-review`, `/ba-handoff` and `/ba-change`. Generated for Claude Code (`.claude/agents/`) and
+  GitHub Copilot (`.github/agents/`). `tests/evals/subagents-pilot.md` and `tests/evals/seed_inconsistencies.py`
+  (8 known inconsistencies `ba check` can't see) measure them before they become the default.
+- **Trigger check:** `tests/evals/routing-cases.json` — 32 plain-language requests (Vietnamese and English) with the
+  skill that should take them; `ba help` must rank it first (automatic test), and `tests/evals/README.md` gives the
+  manual check in Claude Code or Kiro.
+
+### Changed
+- **Skill descriptions cut to ≤ 400 characters each (5,400 in all, was 12,150)**, with the Vietnamese trigger words
+  next to the English ones instead of at the end. Claude Code shares one budget among all skill descriptions and cuts
+  what doesn't fit — the Vietnamese tail went first. The full detail stays in the stage files.
+
 ## 1.3.0 — 2026-12-09 — Diagrams, User Story document, house Word templates, three languages
 
 ### Added

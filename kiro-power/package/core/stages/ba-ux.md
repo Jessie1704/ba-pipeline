@@ -1,6 +1,6 @@
 ---
 name: ba-ux
-description: UI/UX design step for a requirements feature, run only when the feature has a user interface. Checks applicability, then produces user journeys, screen inventory, navigation map, low-fidelity wireframes, screen states, content/microcopy, responsive and accessibility notes in 06-ux.md, plus an optional clickable HTML prototype. Use after stories are drafted, or when the BA asks for screens, wireframes, mock-ups, user journeys or a prototype. Tiếng Việt: màn hình, wireframe, hành trình người dùng, prototype, mọi trạng thái màn hình. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature.
+description: Screens for UI features: journeys, screen inventory, wireframes, all screen states, microcopy, optional HTML prototype in 06-ux.md. Use for: screens, wireframe, mock-up, prototype; màn hình, wireframe, giao diện, prototype. Also runs ad-hoc, no feature needed (dùng lẻ được).
 ---
 
 # /ba-ux — Design the experience (only if there is one)

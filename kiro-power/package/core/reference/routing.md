@@ -2,7 +2,7 @@
 
 Summary in MANUAL §0. The BA may type a command (`/ba-uat`, `#ba-uat`) or just talk. Match the request to the
 first row that fits. If two rows fit, ask one question with the options; never start a stage that writes files on a
-guess. A named stage always wins.
+guess. A named stage always wins. `ba help "<the BA's words>"` looks a request up in this table.
 
 **Pipeline or ad-hoc first** (MANUAL §1a, `reference/adhoc.md`): a named feature → pipeline; "ad-hoc", "just draft",
 "no workflow" / "làm nhanh", "dùng lẻ", "không cần quy trình", or no feature in the project → ad-hoc; otherwise
@@ -26,6 +26,7 @@ guess. A named stage always wins.
 | "release notes", "handover to support", "lessons learned", "close the release" | "release notes", "bàn giao vận hành", "bài học kinh nghiệm", "đóng release" | `ba-release` |
 | "they want to change X", "new requirement after approval" | "khách muốn đổi X", "yêu cầu mới sau khi đã duyệt" | `ba-change` |
 | "I'm new on this project", "learn the existing system", "how does the current system work?" | "tôi mới vào dự án", "tìm hiểu hệ thống cũ", "hệ thống hiện tại chạy thế nào?" | `ba-discover` |
+| "help", "which command should I use?", "how do I …?", "what can this tool do?" | "trợ giúp", "dùng lệnh nào?", "muốn làm … thì làm sao?", "tool này làm được gì?" | `ba-help` (or the command `ba help "<words>"`) |
 | "what next?", "status of the feature", "where are we?" | "làm gì tiếp?", "tình hình feature thế nào?", "đang ở bước nào?" | `ba-next` |
 | "status for the PO", "dashboard", "export to Excel", "KPIs", "traceability matrix" | "báo cáo trạng thái cho PO", "dashboard", "xuất Excel", "KPI", "ma trận truy vết / RTM" | `ba status`, `ba status --html`, `ba export`, `ba kpi`, `ba rtm` (commands, no stage) |
 | "the BRD in Word", "send the URD as a .docx", "export the user guide to Word" | "xuất BRD ra Word", "gửi URD dạng file Word", "xuất hướng dẫn sử dụng ra Word" | `ba export <slug> --doc <brd\|urd\|user-guide>` (`--docs` for all; `--file <path>` for an ad-hoc draft) — the command, no stage; if the document doesn't exist yet, `ba-docs` first |

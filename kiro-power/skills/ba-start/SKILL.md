@@ -1,8 +1,8 @@
 ---
 name: ba-start
-description: "Start a new requirements feature or resume an existing one. Triages the request (new feature, enhancement, defect, technical change, compliance, process-only), proposes the mode (quick, standard, controlled) and language, and creates requirements/<feature-slug>/ with _status.md and sources/ — or summarises where an existing feature stands. Use when the BA begins work on a new request, feature, epic or project, or says \"continue\", \"resume\", \"where was I\". Tiếng Việt: bắt đầu hoặc tiếp tục một feature, phân loại yêu cầu, chọn chế độ và ngôn ngữ."
+description: "Start a new requirements feature or resume one: triage, mode, language, requirements/<slug>/. Use for: new feature, new request, continue, where was I; feature mới, yêu cầu mới, bắt đầu, tiếp tục, đang làm đến đâu."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   package: ba-pipeline
 ---
 
@@ -95,6 +95,10 @@ stage, then follow this playbook exactly.
    7. If the request changes an **existing system** and `ba context` lists no knowledge base for it — or the BA is
       new to the project — offer `/ba-discover <system>` first: a day spent learning the system saves rounds of
       questions later. Never block the feature on it.
+   8. If the project has no `context/` (`ba project-context` says so) and this is not its first and only feature,
+      offer once: *"Shall I set up the project context — decision rights, stakeholders, glossary, document
+      standards — so every feature uses the same facts?"* (`ba project-context --init`; MANUAL §2). People fill and
+      verify it; never block the feature on it.
 
 4. **Note a first guess, don't decide yet.** Record in `_status.md` → *Initial notes from /ba-start* the BA's
    view of the type of work and the kind of solution (web, mobile, API, integration, batch, data, AI…).

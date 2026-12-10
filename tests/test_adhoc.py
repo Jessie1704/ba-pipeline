@@ -125,8 +125,9 @@ class AdhocCommand(AdhocCase):
 
     def test_every_stage_is_ad_hoc_or_workflow_only(self):
         names = {n for n, _ in adapters.stages()}
-        self.assertEqual(set(ba.ADHOC_STAGES) | set(ba.PIPELINE_ONLY), names)
+        self.assertEqual(set(ba.ADHOC_STAGES) | set(ba.PIPELINE_ONLY) | set(ba.ANY_MODE), names)
         self.assertFalse(set(ba.ADHOC_STAGES) & set(ba.PIPELINE_ONLY))
+        self.assertFalse((set(ba.ADHOC_STAGES) | set(ba.PIPELINE_ONLY)) & set(ba.ANY_MODE))
 
 
 class CheckFile(AdhocCase):

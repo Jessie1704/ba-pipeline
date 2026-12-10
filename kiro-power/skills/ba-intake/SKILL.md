@@ -1,8 +1,8 @@
 ---
 name: ba-intake
-description: "Ingest raw inputs (meeting notes, transcripts, emails, tickets, screenshots, existing documents, pasted text) for a requirements feature and extract facts, actors, goals, pain points, constraints and contradictions into 01-intake.md, then determine the analysis approach (solution type profiles such as web app, mobile app, API, integration, batch, data, AI feature) that decides which stages run and which documents are produced. Use when the BA shares new material or says \"here are my notes\". Tiếng Việt: tiếp nhận ghi chú, email, tài liệu, ảnh chụp; trích xuất dữ kiện có nguồn, chọn hướng tiếp cận. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature."
+description: "Take in raw inputs and extract sourced facts, actors, goals, constraints into 01-intake.md; pick the approach profile. Use for: here are my notes, minutes, email, documents, screenshots; đây là ghi chú, biên bản họp, email, tài liệu, ảnh chụp, dùng hướng nào. Also runs ad-hoc, no feature needed (dùng lẻ được)."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   package: ba-pipeline
 ---
 
@@ -41,6 +41,8 @@ stage, then follow this playbook exactly.
 
 > **Start:** `ba context <slug> ba-intake` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "1 Intake"`.
+> **Pilot:** if `ba context` lists the `source-extractor` sub-agent and the sources are long or many, let it read
+> them (MANUAL §7a) and write step 2 from its extract.
 >
 > **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
 > `ba turn`; never write in a feature. Get the file from `ba adhoc ba-intake --topic "…"`, frame it with

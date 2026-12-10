@@ -50,6 +50,7 @@ corrects. `ba audit verify <slug>` (or `--all`) checks the chain.
 | `docs.generated` | `/ba-docs`: a document version is issued (summary: file and version) |
 | `draft.reviewed` | a person reviewed an AI draft (decision `accepted` · `accepted-with-changes` · `rejected`; feeds the AI acceptance KPI) |
 | `knowledge.updated` | `/ba-discover`: a knowledge base is created, extended or verified (workspace log) |
+| `context.updated` | `ba project-context`: the project context (`context/`) is created, or a page is verified or changed by its owner (workspace log) |
 | `note` | anything else worth recording |
 | `uat.round` | `/ba-uat`: a UAT round started or finished (summary: build, totals) |
 | `release.completed` | `/ba-release`: handover accepted (refs: the `D-`) |

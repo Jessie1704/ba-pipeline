@@ -65,7 +65,7 @@ def stages():
     """[(name, description)] for every core stage, in workflow order."""
     order = ["ba-start", "ba-intake", "ba-elicit", "ba-scope", "ba-model", "ba-stories", "ba-ux", "ba-spec",
              "ba-review", "ba-handoff", "ba-refine", "ba-uat", "ba-release", "ba-docs", "ba-discover", "ba-change",
-             "ba-next", "ba-step", "ba-profile", "ba-audit"]
+             "ba-next", "ba-help", "ba-step", "ba-profile", "ba-audit"]
     found = {p.stem: frontmatter(p) for p in sorted((CORE / "stages").glob("ba-*.md"))}
     names = [n for n in order if n in found] + sorted(n for n in found if n not in order)
     return [(n, found[n].get("description", n)) for n in names]
@@ -73,6 +73,23 @@ def stages():
 
 def reviewer():
     return frontmatter(CORE / "agents" / "requirements-reviewer.md")
+
+
+def agents():
+    """[(name, description)] for every sub-agent in core/agents/, the reviewer first, then the pilots."""
+    found = {p.stem: frontmatter(p) for p in sorted((CORE / "agents").glob("*.md"))}
+    names = (["requirements-reviewer"] if "requirements-reviewer" in found else []) + sorted(
+        n for n in found if n != "requirements-reviewer")
+    return [(n, found[n].get("description", n)) for n in names]
+
+
+def agent_body(name):
+    if name == "requirements-reviewer":
+        return ("Read `.ba/core/agents/requirements-reviewer.md` and follow it exactly — it defines your role, what to "
+                "read, the\npersonas, severities and the return format. Conventions are in `.ba/core/MANUAL.md`. You did "
+                "not write these\nrequirements; never edit any file.")
+    return (f"Read `.ba/core/agents/{name}.md` and follow it exactly — it defines your role, what to read and the return "
+            f"format.\nConventions are in `.ba/core/MANUAL.md`. Never edit any file.")
 
 
 def yaml_value(text):
@@ -180,6 +197,7 @@ STAGE_INTENTS = {
     "ba-discover": "new on the project, learn the existing system; mới vào dự án, tìm hiểu hệ thống cũ",
     "ba-change": "change request after drafting or approval, impact analysis",
     "ba-next": "what next? status",
+    "ba-help": "which command for what I want to do; dùng lệnh nào, trợ giúp",
     "ba-step": "an extra stage from a profile: vendor evaluation, threat model, cutover plan…",
     "ba-profile": "list, install or create approach profiles; change one feature's plan",
     "ba-audit": "who approved or decided what and when, why was it skipped, audit report",
@@ -237,17 +255,15 @@ description: {yaml_value(desc)}
 
 {stage_instruction(name)}
 """)
-    meta = reviewer()
-    w.owned(".claude/agents/requirements-reviewer.md", f"""---
-name: requirements-reviewer
-description: {yaml_value(meta.get('description', 'Independent requirements reviewer'))}
+    for name, desc in agents():
+        w.owned(f".claude/agents/{name}.md", f"""---
+name: {name}
+description: {yaml_value(desc)}
 tools: Read, Glob, Grep
 ---
 <!-- {MARK} -->
 
-Read `.ba/core/agents/requirements-reviewer.md` and follow it exactly — it defines your role, what to read, the
-personas, severities and the return format. Conventions are in `.ba/core/MANUAL.md`. You did not write these
-requirements; never edit any file.
+{agent_body(name)}
 """)
     hook = ('P=python3; command -v python3 >/dev/null 2>&1 || P=python; '
             '"$P" "$CLAUDE_PROJECT_DIR/.ba/tools/ba.py" audit hook')
@@ -282,13 +298,16 @@ mode: agent
 
 Request: ${{input:request:What should this stage do? (feature, files, answers…)}}
 """)
-    w.owned(".github/agents/requirements-reviewer.agent.md", f"""---
-description: {yaml_value(reviewer().get('description', 'Independent requirements reviewer'))}
+    for name, desc in agents():
+        lead = ("You are the independent requirements reviewer. Read `.ba/core/agents/requirements-reviewer.md` and "
+                "follow it\nexactly. Conventions are in `.ba/core/MANUAL.md`. You did not write these requirements; "
+                "never edit any file." if name == "requirements-reviewer" else agent_body(name))
+        w.owned(f".github/agents/{name}.agent.md", f"""---
+description: {yaml_value(desc)}
 ---
 <!-- {MARK} -->
 
-You are the independent requirements reviewer. Read `.ba/core/agents/requirements-reviewer.md` and follow it
-exactly. Conventions are in `.ba/core/MANUAL.md`. You did not write these requirements; never edit any file.
+{lead}
 """)
 
 

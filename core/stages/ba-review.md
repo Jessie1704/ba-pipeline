@@ -1,12 +1,14 @@
 ---
 name: ba-review
-description: Independent quality gate for a requirements feature. Delegates to the requirements-reviewer agent to score all artifacts against the quality rubric and Definition of Ready, lists defects by severity with fixes, and writes 08-review.md. Use before handoff, before PO sign-off, or whenever the BA asks "is this good enough?" / "review my requirements". Tiếng Việt: review độc lập, chấm điểm, danh sách lỗi có bằng chứng, walkthrough với Dev và QA. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature.
+description: Independent quality review by the requirements-reviewer sub-agent: score, defects with fixes, 08-review.md. Use for: review my requirements, is this good enough; review giúp, đủ tốt chưa, chấm điểm tài liệu. Also runs ad-hoc, no feature needed (dùng lẻ được).
 ---
 
 # /ba-review — Fresh-eyes quality gate
 
 > **Start:** `ba context <slug> ba-review` (instead of reading whole files), then the stage card (MANUAL §8).
 > Each turn ends with `ba turn <slug> --events …`; the stage ends with `ba turn … --gate --stage "8 Review"`.
+> **Pilot:** if `ba context` lists the `consistency-checker` sub-agent, run it first (MANUAL §7a) and give its
+> findings to the reviewer as input; they count as defects at the severity it gives unless the reviewer disagrees.
 >
 > **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
 > `ba turn`; never write in a feature. Get the file from `ba adhoc ba-review --topic "…"`, frame it with

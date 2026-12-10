@@ -1,6 +1,6 @@
 ---
 name: ba-discover
-description: Learn an existing system before (or between) features — for a BA joining a project that is already running, or before changing a legacy system. Builds a shared, sourced knowledge base in knowledge/<system>/ (system landscape and who knows what, current processes, business rules as they work today, key data, integrations, glossary, known problems, open questions) and a short onboarding brief, has the system owner confirm it, and lets every later feature cite it. Use when the BA says "I'm new on this project", "how does the current system work?", "learn the existing system", or before intake on a change to an existing system with little documentation. Tiếng Việt: tìm hiểu hệ thống đang chạy — BA mới vào dự án, xây kho kiến thức có nguồn về hệ thống cũ cho các feature sau dùng chung. Also runs ad-hoc, without a feature, on text or files the BA gives (draft in adhoc/). Dùng lẻ (ad-hoc) được, không cần feature.
+description: Learn an existing system into a sourced knowledge base in knowledge/<system>/ plus an onboarding brief. Use for: I'm new on this project, how does the current system work; tôi mới vào dự án, tìm hiểu hệ thống cũ, hệ thống hiện tại chạy thế nào. Also runs ad-hoc, no feature needed (dùng lẻ được).
 ---
 
 # /ba-discover <system> — Learn the system that already exists
@@ -8,6 +8,8 @@ description: Learn an existing system before (or between) features — for a BA 
 > **Start:** `ba discover <system>` (creates `knowledge/<system>/` from `templates/knowledge/` if it doesn't exist,
 > or prints its status and what is stale), then `ba context <any-feature> ba-discover` if a feature is in progress.
 > Events go to the workspace log: `ba audit event --type knowledge.updated --summary "<system>: …"` (no feature).
+> **Pilot:** with `.ba/config.json` → `pilot_agents: true` and long or many documents, let the `source-extractor`
+> sub-agent read them (MANUAL §7a) and write the pages from its extract.
 >
 > **Ad-hoc** (MANUAL §1a — no feature named, or the BA says ad-hoc): skip `ba context`, the stage card, gates and
 > `ba turn`; never write in a feature. Get the file from `ba adhoc ba-discover --topic "…"`, frame it with

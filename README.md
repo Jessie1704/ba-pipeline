@@ -58,7 +58,7 @@ Then open the project in your AI tool and say *"start a new feature"* (or `/ba-s
 ## Kiro: use it as a Kiro Power (no install)
 
 The repository ships a self-contained **Kiro Power** in [`kiro-power/`](kiro-power/) (Agent Plugins layout:
-`plugin.json`, 22 skills, plus `POWER.md` for Kiro's earlier power format). The workflow runs from the power's
+`plugin.json`, 23 skills, plus `POWER.md` for Kiro's earlier power format). The workflow runs from the power's
 `package/` folder; your project keeps only its data.
 
 1. In Kiro: **Powers** panel → **Add Custom Power** → **Import power from GitHub** →
@@ -109,6 +109,8 @@ python .ba/tools/ba.py approve <feature> --gate "8 Review" | --doc docs/brd.md |
                                                          # the approver confirms, in their own terminal
 python .ba/tools/ba.py where [--save]                    # which copy of the workflow this project uses (pinned or the power's)
 python .ba/tools/ba.py discover <system>                 # create or show knowledge/<system>/ (learn an existing system)
+python .ba/tools/ba.py project-context [--init | --stage <stage>]   # context/: facts every feature shares
+python .ba/tools/ba.py help ["<what you want to do>"]    # which skill or command fits (English or Vietnamese)
 python .ba/tools/ba.py answers new|read <feature> …      # answer forms for stakeholders
 python .ba/tools/ba.py questions archive <feature>       # move closed questions to 02-closed.md
 python .ba/tools/ba.py audit event|sync|verify|hook …    # the audit trail

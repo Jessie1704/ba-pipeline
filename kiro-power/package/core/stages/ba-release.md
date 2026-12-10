@@ -1,6 +1,6 @@
 ---
 name: ba-release
-description: Release, handover and improvement for an accepted feature — reconcile the release scope with the RTM row by row, update release notes, user guide, business-rule catalogue and FAQ with confirmed behaviour only, hand over known issues with owners, compute release KPIs, draft lessons learned for the BA to review, and feed improvements back into profiles. Writes 12-release.md. Use after the acceptance decision, at the end of a release, or when the BA asks for release notes, a handover pack or a retrospective. Tiếng Việt: phát hành, bàn giao và cải tiến — release notes, known issues có owner, KPI, bài học kinh nghiệm.
+description: Release and handover: reconcile scope with the RTM, release notes, known issues with owners, KPIs, lessons learned in 12-release.md. Use for: release notes, handover to support, retrospective; release notes, bàn giao vận hành, bài học kinh nghiệm.
 ---
 
 # /ba-release — Hand over what was really built
